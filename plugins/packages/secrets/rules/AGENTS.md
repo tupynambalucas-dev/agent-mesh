@@ -5,12 +5,13 @@ trigger: always_on
 # Secrets Domain Rules
 
 0. Autonomous Domain Mandate:
-   - When requested to query, create, update, rotate, scan, or audit secrets, machine credentials, API tokens, Infisical CLI profiles, or Infisical projects, the agent MUST autonomously engage the Secrets skills (`infisical-vault-operator`, `infisical-cli-operator`, `secret-rotation-operator`) and tools (`infisical_*` MCP tools and `infisical` CLI) without waiting for explicit skill invocations from the user.
+   - When requested to query, create, update, rotate, scan, or audit secrets, machine credentials, API tokens, Infisical CLI profiles, Infisical projects, `.env` / `.env.*.example` / `.dev.vars.example` templates, or `.gitignore` secret exclusion rules, the agent MUST autonomously engage the Secrets skills (`infisical-vault-operator`, `infisical-cli-operator`, `secret-rotation-operator`, `env-template-architect`) and tools (`infisical_*` MCP tools and `infisical` CLI) without waiting for explicit skill invocations from the user.
 
-1. Zero Plaintext Secret Leakage:
+1. Zero Plaintext Secret Leakage & Zero-`.env`-Commit Invariant:
    - Secret values and ephemeral JWT access tokens MUST never be echoed in terminal outputs, committed to Git repositories, or included in plain-text task descriptions.
+   - Active environment files (`.env`, `.env.local`, `.env.development`, `.env.staging`, `.env.prod`, `.env.production`, `.dev.vars`) MUST NEVER be committed in any repository. Root `.gitignore` files across all repositories MUST ignore all `.env`, `.env.*`, `*.env.*`, `.dev.vars`, `.dev.vars.*`, `*.pem`, and `*.key` files while permitting ONLY `*.example` templates (`!.env.example`, `!.env.*.example`, `!*.env.example`, `!.dev.vars.example`, `!.dev.vars.*.example`).
    - All secret references must use environment variable interpolation (`${VAR_NAME}`) or Infisical CLI in-memory injection (`infisical run -- ...`).
-   - Configuration template files (`.env.example`) MUST use `<YOUR_VARIABLE_NAME>` placeholders and adhere strictly to the enterprise structured format: boxed ASCII headers, numbered domain sections, inline operational comments (`# --`), and zero plain-text secret leakage.
+   - Configuration template files (`.env.example`, `.env.development.example`, `.env.staging.example`, `.env.prod.example`, `.dev.vars.example`) MUST use `<YOUR_VARIABLE_NAME>` placeholders and adhere strictly to the enterprise structured format (`agent-mesh/.env.example`): boxed ASCII headers, numbered domain sections, inline operational comments (`# --`), and zero plain-text secret leakage.
 
 2. Machine Identity & Dual CLI Authentication Standard:
    - Automated agents, MCP servers, Workers, and Kubernetes pods must authenticate using Infisical **Universal Auth** (Client ID + Client Secret) or **OIDC Auth** (for passwordless GitHub Actions) rather than static user tokens.
