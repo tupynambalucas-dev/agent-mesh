@@ -25,6 +25,7 @@ export const config = {
   HOST_URL: process.env.INFISICAL_HOST_URL || 'https://app.infisical.com',
   CLIENT_ID: process.env.INFISICAL_UNIVERSAL_AUTH_CLIENT_ID || process.env.INFISICAL_CLIENT_ID || '',
   CLIENT_SECRET: process.env.INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET || process.env.INFISICAL_CLIENT_SECRET || '',
-  PROJECT_ID: process.env.INFISICAL_PROJECT_ID || '134783dd-8a83-4dfc-9fd5-979b52bed86d',
+  PROJECT_ID: process.env.INFISICAL_PROJECT_ID || '',
   ENVIRONMENT: process.env.INFISICAL_ENVIRONMENT || 'dev',
+  MASK_SECRET_VALUES: process.env.INFISICAL_MASK_SECRET_VALUES === 'true',
 };
