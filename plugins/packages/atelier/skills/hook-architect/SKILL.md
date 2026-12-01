@@ -9,7 +9,7 @@ Specification for designing, authoring, and auditing lifecycle hooks across Goog
 
 ## 1. Multi-Harness Placement Invariant
 - **Source & Antigravity (`plugins/packages/<plugin>/hooks.json`)**: MUST live at the plugin root using relative paths (`./scripts/...`, no `${PLUGIN_ROOT}`). Native Antigravity loaders ignore `hooks/hooks.json`.
-- **Claude Code (`dist-plugins/<plugin>/hooks/hooks.json`)**: Compiled automatically by `scripts/build-plugins.cjs` with `${CLAUDE_PLUGIN_ROOT}` variable expansion.
+- **Claude Code (`dist-plugins/<plugin>/hooks/hooks.json`)**: Compiled automatically by `scripts/build-plugins.mts` with `${CLAUDE_PLUGIN_ROOT}` variable expansion.
 
 ## 2. Events & Schema
 | Event | Firing Trigger | Matcher | Structure |

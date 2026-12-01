@@ -1,23 +1,25 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const fs = require('fs');
-const path = require('path');
+interface PresetsDocument {
+  presets: Record<string, { plugins: string[] }>;
+}
 
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(import.meta.dirname, '..');
 const presetsPath = path.join(repoRoot, 'presets.json');
 const orgPluginsJsonPath = path.resolve(repoRoot, '..', '.agents', 'plugins.json');
 
 const arg = process.argv[2];
 if (!arg) {
-  console.error('Usage: node scripts/mesh-use.cjs <core|github|cloud|workspace|profile|all|core,github>');
+  console.error('Usage: node scripts/mesh-use.mts <core|github|cloud|workspace|profile|all|core,github>');
   process.exit(1);
 }
 
-const presetsDoc = JSON.parse(fs.readFileSync(presetsPath, 'utf8'));
+const presetsDoc = JSON.parse(fs.readFileSync(presetsPath, 'utf8')) as PresetsDocument;
 const requested = arg.split(',').map((s) => (s.startsWith('preset-') ? s : `preset-${s.trim()}`));
 
-const enabled = new Set();
+const enabled = new Set<string>();
 for (const key of requested) {
   const preset = presetsDoc.presets[key];
   if (!preset) {
@@ -27,7 +29,7 @@ for (const key of requested) {
   for (const p of preset.plugins) enabled.add(p);
 }
 
-const entry = { path: 'agent-mesh/plugins/packages' };
+const entry: { path: string; include_only?: string[] } = { path: 'agent-mesh/plugins/packages' };
 if (!requested.includes('preset-all')) {
   entry.include_only = Array.from(enabled).sort();
 }

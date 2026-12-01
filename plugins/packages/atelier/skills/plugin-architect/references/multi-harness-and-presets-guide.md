@@ -13,3 +13,10 @@
 2. **Local Antigravity Staging**: `pnpm mesh:install --preset <pack|all> --scope <user|project>` (atomic physical copy, zero symlinks).
 3. **Claude Code Native**: `claude plugin install preset-all@agent-mesh` (Meta-Plugin `dependencies`).
 4. **Enterprise CLI (`foundation/extensions/gh-tl`)**: `gh tl mesh init --preset <pack|all>` + `gh tl mesh sync` + `gh tl mesh doctor`.
+
+## 3. Node.js 22.18+/24+ Script Extension Policy
+| Artifact Category | Canonical Extension | Rationale (`nodejs.org/api/typescript.html` + `esbuild`/`tsup`) |
+| :--- | :---: | :--- |
+| Repo build/CI tooling (`scripts/*.mts`) | **`.mts`** | Native Node.js Type Stripping (Stability 2 in Node 24.12+, unflagged in Node 22.18+), zero `tsx`, `import.meta.dirname`, erasable TypeScript only. |
+| Distributable shims (`launcher.cjs`, `hooks/*.cjs`, `skills/*/scripts/*.cjs`) | **`.cjs`** | Node.js blocks `.ts`/`.mts` execution inside `node_modules/` by default; `.cjs` works inside/outside `node_modules/` regardless of `"type": "module"` with native `require.resolve`. |
+| Compiled MCP bundles (`mcp/servers/*/dist/bin.cjs`) | **`.cjs`** | Single-file `tsup`/`esbuild` (`noExternal: [/.*/]`) avoids ESM `Dynamic require` crashes with `fastify`/`googleapis`. |

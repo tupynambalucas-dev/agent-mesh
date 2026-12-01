@@ -25,7 +25,7 @@ Authoritative guide for designing, decomposing, and auditing atomic Agent Skills
      - `disable-model-invocation: true` for sensitive/explicit actions (e.g., publishing, destructive ops) to prevent accidental triggers and save catalog tokens.
      - `context: fork` (Claude Code) for heavy read-only auditors to isolate context.
 2. **Layer 2 — Body `SKILL.md` (On-Demand)**:
-   - Target **40 to 90 lines** (`<= 125` lines hard CI cap in `scripts/audit-token-budget.cjs`).
+   - Target **40 to 90 lines** (`<= 125` lines hard CI cap in `scripts/audit-token-budget.mts`).
    - Keep only invariants, decision trees, CLI commands, and relative links (`./references/...`, `./scripts/...`).
 3. **Layer 3 — `references/` & `scripts/` (Lazy Read)**:
    - Offload full YAML/JSON/README/ASCII templates to `references/`.

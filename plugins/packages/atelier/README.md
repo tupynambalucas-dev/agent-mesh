@@ -18,7 +18,7 @@ Enterprise multi-harness plugin for AI agent engineering: crafting hierarchical 
 | [**`skill-architect`**](./skills/skill-architect/SKILL.md) | Atomic SRP skills (40-90 lines, `description` <= 140 chars) with 3-layer Progressive Disclosure (`references/`, `scripts/`). | `skills/*/SKILL.md` |
 | [**`rule-architect`**](./skills/rule-architect/SKILL.md) | Token-efficient rules: single global `atelier/rules/AGENTS.md` + conditional `rules/<plugin>.md` (`trigger: glob\|model_decision`). | `rules/*.md` |
 | [**`hook-architect`**](./skills/hook-architect/SKILL.md) | Multi-harness lifecycle hooks (root `hooks.json` for Antigravity, compiled `hooks/hooks.json` for Claude Code). | `hooks.json` |
-| [**`plugin-architect`**](./skills/plugin-architect/SKILL.md) | Dual-Mode `org/` hot-reload, multi-harness compiler (`dist-plugins/`), single `dist/bin.cjs` MCP hygiene, and `presets.json`. | `plugin.json`, `presets.json`, `scripts/build-plugins.cjs` |
+| [**`plugin-architect`**](./skills/plugin-architect/SKILL.md) | Dual-Mode `org/` hot-reload, multi-harness compiler (`dist-plugins/`), single `dist/bin.cjs` MCP hygiene, and `presets.json`. | `plugin.json`, `presets.json`, `scripts/build-plugins.mts` |
 | [**`plan-architect`**](./skills/plan-architect/SKILL.md) | 3-state `pt-BR` plan suites (`pending/`, `completed/`, `superseded/`) with living `roadmap.md`, `manual-actions.md`, `report.md`, and Dual-Storage parity. | `.agents/plans/{pending,completed,superseded}/*` |
 
 ---

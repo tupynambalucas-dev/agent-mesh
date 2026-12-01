@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
+interface PresetsDocument {
+  presets: Record<string, { plugins: string[] }>;
+}
 
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(import.meta.dirname, '..');
 const presetsPath = path.join(repoRoot, 'presets.json');
 const distPluginsDir = path.join(repoRoot, 'dist-plugins');
 const srcPluginsDir = path.join(repoRoot, 'plugins', 'packages');
@@ -15,10 +17,10 @@ const presetArg = presetArgIdx > -1 ? process.argv[presetArgIdx + 1] : 'all';
 const scopeIdx = process.argv.indexOf('--scope');
 const scope = scopeIdx > -1 ? process.argv[scopeIdx + 1] : 'user';
 
-const presetsDoc = JSON.parse(fs.readFileSync(presetsPath, 'utf8'));
+const presetsDoc = JSON.parse(fs.readFileSync(presetsPath, 'utf8')) as PresetsDocument;
 const requested = presetArg.split(',').map((s) => (s.startsWith('preset-') ? s : `preset-${s.trim()}`));
 
-const plugins = new Set();
+const plugins = new Set<string>();
 for (const key of requested) {
   const preset = presetsDoc.presets[key];
   if (!preset) {
