@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "notifications",
+  "version": "1.0.0",
+  "description": "Discord Operations Control Plane (REST API v10) and tupynambalucas.dev Edge Notifications Worker dispatch.",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://docs.tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "notifications",
+    "discord",
+    "webhooks",
+    "cloudflare-email",
+    "edge-alerts"
+  ]
+}
