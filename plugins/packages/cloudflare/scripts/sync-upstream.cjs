@@ -19,6 +19,9 @@ const REFS_DEST = path.join(PLUGIN_ROOT, 'references');
 const MAX_BODY_BYTES = 20000;
 const MAX_LINES = 450;
 
+// Organization-authored local skills preserved across upstream syncs
+const LOCAL_SKILLS = new Set(['cloudflare-mcp-operator']);
+
 const ALLOWED_FRONTMATTER_KEYS = new Set([
   'name',
   'description',
@@ -224,8 +227,25 @@ function main() {
       throw new Error('Upstream repository does not contain a skills/ directory.');
     }
 
+    // Preserve organization-authored local skills across upstream wipes
+    const preservedLocalDir = path.join(tmpDir, '__preserved_local_skills');
+    fs.mkdirSync(preservedLocalDir, { recursive: true });
+    for (const localName of LOCAL_SKILLS) {
+      const localSrc = path.join(SKILLS_DEST, localName);
+      if (fs.existsSync(localSrc)) {
+        fs.cpSync(localSrc, path.join(preservedLocalDir, localName), { recursive: true });
+      }
+    }
+
     fs.rmSync(SKILLS_DEST, { recursive: true, force: true });
     fs.cpSync(srcSkillsDir, SKILLS_DEST, { recursive: true });
+
+    for (const localName of LOCAL_SKILLS) {
+      const backupSrc = path.join(preservedLocalDir, localName);
+      if (fs.existsSync(backupSrc)) {
+        fs.cpSync(backupSrc, path.join(SKILLS_DEST, localName), { recursive: true });
+      }
+    }
 
     walkAndSanitizeMarkdown(SKILLS_DEST);
 

@@ -6,7 +6,7 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 
 ## 1. Overview
 
-`@tupynambalucas-dev/plugin-cloudflare` combines 24 curated upstream Cloudflare engineering skills (adapted from `cloudflare/skills` under `Apache-2.0` to pass strict 24 KB / 500-line progressive-disclosure validation) with a sovereign zero-leak authentication bridge (`scripts/launcher.cjs`) to Cloudflare's Code Mode MCP server (`https://mcp.cloudflare.com/mcp`), exposing over 2,500 Cloudflare API endpoints in ~1,000 context tokens.
+`@tupynambalucas-dev/plugin-cloudflare` combines 24 curated upstream Cloudflare engineering skills (adapted from `cloudflare/skills` under `Apache-2.0` to pass strict 24 KB / 500-line progressive-disclosure validation) plus 1 organization-authored Code Mode MCP skill (`cloudflare-mcp-operator`) with a sovereign zero-leak authentication bridge (`scripts/launcher.cjs`) to Cloudflare's Code Mode MCP server (`https://mcp.cloudflare.com/mcp`), exposing over 2,500 Cloudflare API endpoints in ~1,000 context tokens.
 
 ---
 
@@ -33,6 +33,7 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 | [**`basin`**](./skills/basin/SKILL.md) | Analytics pipelines, Iceberg catalogs, and SQL queries with Basin Pipelines, Basin Catalog, and Basin SQL. |
 | [**`k2`**](./skills/k2/SKILL.md) | Durable K2 event streams with HTTP/Worker producers and subscription consumers. |
 | [**`cloudflare-email-service`**](./skills/cloudflare-email-service/SKILL.md) | Transactional Email Sending, Email Routing, and inbound Email Workers. |
+| [**`cloudflare-mcp-operator`**](./skills/cloudflare-mcp-operator/SKILL.md) | Code Mode API MCP execution (`search`, `execute`, `docs`, `whoami`), Email Routing/Sending REST automation, and token permission diagnostics. |
 | [**`turnstile-spin`**](./skills/turnstile-spin/SKILL.md) | Implementing and validating Cloudflare Turnstile widgets and server-side Siteverify integration. |
 | [**`web-perf`**](./skills/web-perf/SKILL.md) | Auditing Core Web Vitals (FCP, LCP, TBT, CLS), render-blocking chains, and edge caching. |
 | [**`cloudflare-one`**](./skills/cloudflare-one/SKILL.md) | Zero Trust Access, Gateway, WARP, Cloudflare Tunnel, Magic WAN, DLP, CASB, and service tokens. |
