@@ -1,6 +1,6 @@
 ---
 name: appsheet-prompt-architect
-description: Translates natural language requirements into relational schemas, deduces Ref parent-child relationships, derives key columns, and constructs deterministic AppSheet initialization URLs.
+description: "Translates requirements into AppSheet relational schemas, Ref keys, and deterministic app init URLs."
 ---
 
 # AppSheet Prompt Architect
@@ -22,7 +22,7 @@ Activate this skill when:
 ## 2. Operational Workflow
 
 ```
-[User Prompt] ──> [Entity Extraction] ──> [Relational Modeling] ──> [Column Dictionary] ──> [Initialization URL]
+[User Prompt] â”€â”€> [Entity Extraction] â”€â”€> [Relational Modeling] â”€â”€> [Column Dictionary] â”€â”€> [Initialization URL]
 ```
 
 ### Step 1: Extract Entities and Relationships

@@ -1,6 +1,6 @@
 ---
 name: token-broker-operator
-description: Operates, configures, and audits the Go Security Token Service (foundation/identity/broker) for ephemeral down-scoped GitHub App Installation Access Tokens, OIDC JWKS validation, and policy-as-code governance.
+description: "Operates and audits the Go Security Token Service (foundation/identity/broker) for ephemeral GitHub App tokens."
 ---
 
 # Token Broker Operator (`foundation/identity/broker`)

@@ -14,7 +14,7 @@
     "access": "public"
   },
   "type": "module",
-  "main": "dist/index.cjs",
+  "main": "dist/bin.cjs",
   "bin": {
     "mcp-playwright": "./scripts/launcher.cjs"
   },
@@ -22,7 +22,7 @@
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "dev": "tsx watch src/index.ts",
     "build": "tsup",
-    "start": "node dist/index.cjs",
+    "start": "node dist/bin.cjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

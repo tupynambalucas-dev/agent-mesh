@@ -1,0 +1,10 @@
+---
+trigger: model_decision
+description: "Apply when creating branches, pull requests, resolving merge conflicts, or following GitHub Flow."
+---
+
+# GitHub Flow Domain Rules
+
+1. **Single-Branch GitHub Flow**: Branch off `main` using Conventional Commit prefixes (`feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `ci/`, `perf/`, `test/`, `build/`, `style/`, `revert/`, `hotfix/`), plus `release/<major>.<minor>` only for just-in-time backports.
+2. **Protected Trunk**: Never push directly to `main` or `master`; all changes require PRs and passing status checks.
+3. **Context Discovery**: Before branching or committing, read the target repository's `AGENTS.md` and active `.agents/plans/pending/*/roadmap.md`, and verify live state via `git` and `gh`.

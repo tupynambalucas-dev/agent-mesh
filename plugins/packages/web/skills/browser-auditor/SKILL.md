@@ -1,6 +1,6 @@
 ---
 name: browser-auditor
-description: Inspects and pairs with the developer's active desktop browser session (via Playwright Extension or CDP loopback) to troubleshoot live errors, verify open tabs, evaluate forms, and assist visually without restarting browser processes.
+description: "Pairs with the active desktop browser session via Playwright Extension/CDP to debug live tabs and forms."
 ---
 
 # Browser Desktop Inspector

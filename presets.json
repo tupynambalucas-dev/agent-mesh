@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/presets.schema.json",
+  "version": "1.0.0",
+  "presets": {
+    "preset-core": {
+      "description": "Base organizational governance, secrets management, and upstream documentation research.",
+      "defaultEnabled": true,
+      "plugins": ["atelier", "secrets", "research"]
+    },
+    "preset-github": {
+      "description": "GitHub Flow, repository governance, CI/CD Actions, releases, and organization security.",
+      "defaultEnabled": true,
+      "plugins": ["github-flow", "github-repo", "github-actions", "github-releases", "github-org"]
+    },
+    "preset-cloud": {
+      "description": "Cloudflare Workers platform engineering and machine identity portal.",
+      "defaultEnabled": false,
+      "plugins": ["cloudflare", "identity"]
+    },
+    "preset-workspace": {
+      "description": "AppSheet, Google Workspace, browser automation, and Docusaurus documentation.",
+      "defaultEnabled": false,
+      "plugins": ["appsheet", "gwork", "web", "docusaurus"]
+    },
+    "preset-profile": {
+      "description": "Developer GitHub profile README architecture and LinkedIn career workflows.",
+      "defaultEnabled": false,
+      "plugins": ["profile"]
+    },
+    "preset-all": {
+      "description": "Complete organizational meta-pack combining all 15 plugins across all 5 domain packs.",
+      "defaultEnabled": false,
+      "includes": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile"],
+      "plugins": [
+        "atelier", "secrets", "research",
+        "github-flow", "github-repo", "github-actions", "github-releases", "github-org",
+        "cloudflare", "identity",
+        "appsheet", "gwork", "web", "docusaurus",
+        "profile"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: browser-operator
-description: Automates browser sessions, page navigation, form interactions, UI clicking, dialog handling, and screenshot capture using Playwright MCP. Trigger when interacting with web applications, inspecting live interfaces, or running end-to-end visual flows.
+description: "Automates headless browser navigation, forms, clicking, dialogs, and screenshots via Playwright MCP."
 ---
 
 # Browser Automator

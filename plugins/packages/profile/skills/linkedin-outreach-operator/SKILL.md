@@ -1,6 +1,6 @@
 ---
 name: linkedin-outreach-operator
-description: Identifies hiring managers and recruiters, drafts hyper-personalized connection notes and InMail messages, coordinates recruiter conversation threads, and enforces human-in-the-loop confirmation before message dispatch.
+description: "Drafts personalized recruiter notes and InMail threads with mandatory human confirmation before dispatch."
 ---
 
 # LinkedIn Outreach Operator

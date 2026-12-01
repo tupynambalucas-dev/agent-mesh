@@ -35,5 +35,11 @@ jobs:
       - name: Build MCP Packages
         uses: ./.github/actions/build-mcp
 
+      - name: Audit Token Budget & Rule Hygiene
+        run: pnpm plugins:audit-tokens
+
+      - name: Compile Multi-Harness Plugin Artifacts
+        run: pnpm plugins:build
+
       - name: Validate Antigravity Domain Plugins
         uses: ./.github/actions/validate-plugins
