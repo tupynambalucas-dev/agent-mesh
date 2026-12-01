@@ -1,66 +1,39 @@
 ---
 name: rule-architect
-description: Authors and audits Antigravity and Claude Code rule files (rules/AGENTS.md, rules/*.md), configuring trigger modes, context budgets, and autonomous domain mandates.
+description: "Authors token-efficient plugin rules (atelier rules/AGENTS.md vs domain rules/<plugin>.md with glob/model_decision triggers)."
 ---
 
-# Rule Architect
+# Rule Architect (`rule-architect`)
 
-This skill defines the authoritative specifications for authoring, auditing, and maintaining AI agent rule files within Antigravity plugins and workspace roots.
+Governs token-efficient rule authoring across Google Antigravity and Claude Code, preventing `always_on` context bloat and cross-plugin duplication.
 
----
+## 1. Critical Filename Invariant (`AGENTS.md` vs `<plugin>.md`)
+Per official Antigravity documentation (`antigravity.google/docs/rules/`), files named `AGENTS.md` or `GEMINI.md` **ignore YAML frontmatter** and are always injected unconditionally (`always_on`).
+- **Global Rules (`atelier/rules/AGENTS.md` ONLY)**: Single Source of Truth for cross-cutting organizational invariants (SSH signing, Conventional Commits, Zero-Emoji, Secret Hygiene, Language Policy, 3-Layer Ceiling, `.agents/plans/` lifecycle). No frontmatter; keep `<= 1,200` tokens.
+- **Domain Plugin Rules (`plugins/packages/<plugin>/rules/<plugin>.md`)**: ALL other plugins MUST name their rule file `rules/<plugin>.md` (NEVER `rules/AGENTS.md`) and declare conditional YAML frontmatter.
 
-## 1. Rule Locations and Architecture
+## 2. Conditional Trigger Modes (Zero Unnecessary Always-On Cost)
+1. **File-Bounded Domains (`trigger: glob`)**:
+   ```yaml
+   ---
+   trigger: glob
+   globs: "wrangler.*, cloudflare.config.ts, **/workers/**"
+   description: "Cloudflare Workers, bindings, CLI selection, and API token guardrails."
+   ---
+   ```
+   *(Antigravity uses comma-separated `globs:` string; Claude Code `.claude/rules/*.md` uses `paths:` YAML array.)*
+2. **Intent-Driven Domains (`trigger: model_decision`)**:
+   ```yaml
+   ---
+   trigger: model_decision
+   description: "Apply when designing, querying, mutating, or automating Google AppSheet apps or Studio UI."
+   ---
+   ```
+   Keep `description` <= 140 chars so the always-on rule index stays lean.
+3. **Explicit Mention Only (`trigger: manual`)**: Loaded only when referenced via `@`.
 
-Antigravity discovers and ingests rules from two primary locations:
-
-1. **Plugin Rules (`plugins/packages/<name>/rules/AGENTS.md`)**:
-   - Merged automatically into the active agent context whenever the plugin is discovered or enabled.
-   - Recommended format: a consolidated `rules/AGENTS.md` file per plugin.
-2. **Directory-Based Context Routers and Rules (`AGENTS.md`)**:
-   - Reside directly in workspace folders. Loaded as the agent navigates or opens files within that directory.
-
----
-
-## 2. Trigger Modes & Frontmatter Schema
-
-Rules files support YAML frontmatter to control injection behavior:
-
-```markdown
----
-trigger: always_on
----
-```
-
-### Supported Trigger Types
-- **`always_on`**: Unconditionally injected into the system prompt `<user_rules>` block at session initialization. Use for essential non-negotiable policies and Autonomous Domain Mandates.
-- **`model_decision`**: Subject to progressive disclosure; the agent evaluates rule titles and decides dynamically when to load the full rule content into context.
-- **Conditional / Glob-based**: Triggered when modifying files matching specific globs (e.g., `globs: ["**/*.k8s.yaml"]`).
-
----
-
-## 3. The Autonomous Domain Mandate Pattern (Rule 0)
-
-Every domain plugin MUST include an **Autonomous Domain Mandate** as Rule 0 in its `rules/AGENTS.md`:
-
-```markdown
-0. Autonomous Domain Mandate:
-   - When requested to [domain actions], the agent MUST autonomously engage the [domain] skills ([skill-a], [skill-b]) and tools ([tool-1], [tool-2]) without waiting for explicit skill or tool invocations from the user.
-```
-
-*Purpose*: Eliminates prompt friction. When a user asks a high-level question (e.g. "search documentation on X"), the agent autonomously triggers the appropriate plugin tools without the user needing to specify low-level tool names.
-
----
-
-## 4. Size Limits and Context Budget
-
-- **Per-File Size Limit**: Capped at `24 KB` (`24,000` bytes). Exceeding this limit results in truncation on line boundaries.
-- **Aggregate Rules Budget**: Always-on rules share a `20,000`-token rules budget (`defaultRulesBudget`). Over-budget rules are demoted to on-demand file path pointers. Keep rules concise, imperative, and focused.
-- **Deduplication**: Rules are deduplicated by canonical file path. A rule file is never injected twice in the same turn.
-
----
-
-## 5. Reference Links
-
-- [Antigravity Customizations & Plugins](../../references/antigravity-customizations-and-plugins.md)
-- [Enterprise Naming Conventions Standard](../../references/naming-conventions-standard.md)
-- [Agent Plugins Standard Spec (v1.0.0)](../../references/agent-plugins-standard-spec.md)
+## 3. Anti-Duplication & Token Budget Invariants
+- **Zero Duplication**: Never repeat Zero-Emoji, SSH signing, `.env.example`, or `.agents/plans/` rules inside domain plugins—they are inherited once from `atelier/rules/AGENTS.md`.
+- **No Verbose `Rule 0` Skill Lists**: Do not paste paragraphs listing every skill/MCP tool inside rules; the skill catalog and MCP registry already advertise them.
+- **Hard Budgets**: Per-file cap 24 KB; Antigravity aggregate `defaultRulesBudget` 20,000 tokens; `agent-mesh` CI cap `<= 3,500` always-on tokens via `pnpm plugins:audit-tokens`.
+- **Claude Code Comments**: Use HTML comments (`<!-- maintainer note -->`) for human notes (stripped before context injection).
