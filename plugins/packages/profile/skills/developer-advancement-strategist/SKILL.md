@@ -1,6 +1,6 @@
 ---
 name: developer-advancement-strategist
-description: Formulates career advancement and professional visibility strategies for software engineers, synchronizing developer positioning across GitHub profile repositories, open-source portfolios, and LinkedIn, establishing cohesive personal branding for independent developers and contract engineers.
+description: "Aligns engineering career positioning across GitHub profiles, OSS portfolios, and LinkedIn."
 ---
 
 # Developer Advancement Strategist

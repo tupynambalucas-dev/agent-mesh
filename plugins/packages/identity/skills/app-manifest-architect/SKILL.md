@@ -1,6 +1,6 @@
 ---
 name: app-manifest-architect
-description: Authors, standardizes, and audits 4-Tier GitHub App and Google Cloud declarative manifests (manifest.json), Canonical Markdown App Descriptions (description.md), and Archetype D README.md files in foundation/identity/apps/.
+description: "Authors and audits 4-Tier GitHub App and GCP manifests, descriptions, and READMEs in foundation/identity/apps/."
 ---
 
 # App Manifest Architect

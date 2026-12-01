@@ -1,6 +1,6 @@
 ---
 name: linkedin-application-auditor
-description: Inspects multi-step LinkedIn Easy Apply modal forms, pre-fills screening answers, selects matching candidate resumes from $PLUGIN_DATA/resumes/, formats structured application review diffs, and enforces safety confirmation gates before submission.
+description: "Inspects LinkedIn Easy Apply forms, pre-fills answers, selects resumes, and enforces human confirmation gates."
 ---
 
 # LinkedIn Application Auditor

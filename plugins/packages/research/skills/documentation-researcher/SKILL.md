@@ -1,6 +1,6 @@
 ---
 name: documentation-researcher
-description: Queries live, official framework and library documentation, APIs, types, and release changes using Context7. Trigger when researching library methods, framework APIs, SDK usage, or version upgrades.
+description: "Queries official framework and library documentation, APIs, and types using Context7."
 ---
 
 # Documentation Researcher
@@ -25,7 +25,7 @@ Do NOT activate this skill when:
 ## 2. Operational Workflows
 
 ```
-[Target Library] ──> resolve-library-id ──> [Library ID] ──> query-docs ──> [Structured Synthesis]
+[Target Library] â”€â”€> resolve-library-id â”€â”€> [Library ID] â”€â”€> query-docs â”€â”€> [Structured Synthesis]
 ```
 
 ### Step 1: Identify Library Identifier

@@ -1,6 +1,6 @@
 ---
 name: linkedin-job-operator
-description: Queries and filters active LinkedIn job postings, calculates semantic fit scores (0-100) against candidate profile and resumes, triages opportunities into actionable tiers, and manages discovery queues.
+description: "Queries and triages LinkedIn job postings with semantic fit scoring against candidate resumes."
 ---
 
 # LinkedIn Job Operator

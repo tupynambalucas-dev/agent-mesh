@@ -1,6 +1,6 @@
 ---
 name: linkedin-profile-architect
-description: Optimizes LinkedIn candidate profiles, rewrites headlines for ATS keyword searchability, formulates experience bullets using the STAR framework, and performs market-fit gap analyses against target engineering job requirements.
+description: "Optimizes LinkedIn headlines, ATS keywords, and STAR experience bullets against target engineering roles."
 ---
 
 # LinkedIn Profile Architect

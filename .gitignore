@@ -4,7 +4,7 @@ node_modules/
 
 # Builds & Caches
 dist/
-!mcp/servers/*/dist/
+dist-plugins/
 build/
 .turbo/
 .eslintcache
@@ -26,5 +26,6 @@ keys/
 *.log
 npm-debug.log*
 pnpm-debug.log*
-# Agent Plans Container (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
+# Agent Plans & Local References (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/
+.agents/references/

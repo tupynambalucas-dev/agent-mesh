@@ -1,6 +1,6 @@
 ---
 name: router-architect
-description: Authors and audits hierarchical AGENTS.md context routers, enforcing parent-child XML context inheritance, AAIF instruction budgeting (<150 lines), progressive disclosure, and bounded context rules across monorepos.
+description: "Authors and audits hierarchical AGENTS.md context routers under the 3-layer bounded context ceiling."
 ---
 
 # Agent Router Architect
@@ -29,7 +29,7 @@ Every local `AGENTS.md` file within a nested bounded context (Layer 2 and Layer 
 
 Every `AGENTS.md` file MUST follow a deterministic section layout:
 
-1. **Title & Operational Scope**: Canonical H1 title `# <Bounded Context or Package Name> Agent Context Router` and concise 1–2 sentence summary defining the exact operational boundary.
+1. **Title & Operational Scope**: Canonical H1 title `# <Bounded Context or Package Name> Agent Context Router` and concise 1â€“2 sentence summary defining the exact operational boundary.
 2. **Architectural Boundaries & Ubiquitous Language**: Bullet list of domain-specific terms, entities, and non-negotiable architectural invariants (e.g., clean root, socket activation, sparse VHD).
 3. **Navigation Table (Subsystems or Packages)**: Structured table linking child packages or domain components with their documentation and agent routers:
    ```markdown
@@ -51,7 +51,7 @@ Frontier LLMs reliably track ~150-200 instructions before attention degrades. To
 
 ### The Progressive Disclosure Pattern (Routing vs. Inlining)
 An `AGENTS.md` file is a **router**, not an encyclopedia:
-- **Do**: Point the agent to domain skills, schema files, test suites, or Diátaxis documentation hubs (`references/`) via clickable relative links.
+- **Do**: Point the agent to domain skills, schema files, test suites, or DiÃ¡taxis documentation hubs (`references/`) via clickable relative links.
 - **Do**: State non-negotiable operational invariants.
 - **Don't**: Paste thousands of lines of API types, database schemas, or full tutorial texts directly into `AGENTS.md`.
 - **Don't**: Re-summarize package-level internal details in the root router.

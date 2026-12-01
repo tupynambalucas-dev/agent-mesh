@@ -6,97 +6,149 @@
     "url": "https://tupynambalucas.dev"
   },
   "metadata": {
-    "description": "Official Tupynamba Lucas Enterprise Agent Mesh Marketplace providing domain plugins, governance rules, and smart MCP tools."
+    "description": "Official Tupynamba Lucas Enterprise Agent Mesh Marketplace providing modular domain plugins, token-efficient rules, MCP servers, and corporate presets."
   },
   "plugins": [
     {
+      "name": "preset-core",
+      "description": "Core organizational governance, secrets management, and documentation research pack.",
+      "version": "1.0.0",
+      "source": "./plugins/packages/atelier",
+      "dependencies": ["atelier", "secrets", "research"]
+    },
+    {
+      "name": "preset-github",
+      "description": "Complete GitHub Flow, repository governance, CI/CD Actions, releases, and org security pack.",
+      "version": "1.0.0",
+      "source": "./plugins/packages/github-flow",
+      "dependencies": ["github-flow", "github-repo", "github-actions", "github-releases", "github-org"]
+    },
+    {
+      "name": "preset-cloud",
+      "description": "Cloudflare Workers platform engineering and machine identity portal pack.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/cloudflare",
+      "dependencies": ["cloudflare", "identity"]
+    },
+    {
+      "name": "preset-workspace",
+      "description": "AppSheet, Google Workspace, browser automation, and Docusaurus documentation pack.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/web",
+      "dependencies": ["appsheet", "gwork", "web", "docusaurus"]
+    },
+    {
+      "name": "preset-profile",
+      "description": "Developer GitHub profile README and LinkedIn career advancement pack.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/profile",
+      "dependencies": ["profile"]
+    },
+    {
+      "name": "preset-all",
+      "description": "Complete organizational meta-pack installing all 15 plugins across all 5 domain packs.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/atelier",
+      "dependencies": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile"]
+    },
+    {
       "name": "github-org",
-      "description": "Enterprise GitHub organization governance, team RBAC, branch protection rulesets, security alert triage, and app provisioning.",
+      "description": "GitHub organization governance, RBAC, rulesets, security alerts, and app provisioning.",
       "version": "1.0.0",
       "source": "./plugins/packages/github-org"
     },
     {
       "name": "github-repo",
-      "description": "Enterprise repository governance, root file standards, README architecture, licensing, monorepo catalogs, TSConfig solution architecture, and Mani multi-repository orchestration.",
-      "version": "1.1.0",
+      "description": "Repository governance, README architecture, monorepo catalogs, TSConfig project refs, and Mani.",
+      "version": "1.2.0",
       "source": "./plugins/packages/github-repo"
     },
     {
       "name": "github-flow",
-      "description": "Developer GitHub assistant for Git workflows, Conventional Commits, Pull Requests, and Actions CI/CD triage.",
+      "description": "Git workflows, Conventional Commits, Pull Requests, and Actions CI/CD triage.",
       "version": "1.0.0",
       "source": "./plugins/packages/github-flow"
     },
     {
       "name": "github-actions",
-      "description": "GitHub Actions CI/CD automation engine, workflow authoring, composite actions, runner diagnostics, and security hardening.",
-      "version": "1.1.0",
+      "description": "GitHub Actions workflows, composite actions, and CI run diagnostics.",
+      "version": "1.2.0",
       "source": "./plugins/packages/github-actions"
     },
     {
       "name": "github-releases",
-      "description": "Enterprise release engineering, SemVer, Release Please, Changesets, git-cliff, Keep a Changelog curation, and package publishing.",
-      "version": "1.1.0",
+      "description": "Release engineering, git-cliff, Release Please Manifest Mode, and package publishing.",
+      "version": "1.2.0",
       "source": "./plugins/packages/github-releases"
     },
     {
       "name": "secrets",
-      "description": "Enterprise Infisical secret vault management, environment sync, and zero-downtime rotation.",
-      "version": "1.0.0",
+      "description": "Infisical secret vault, CLI runtime injection, leak scanning, and .env templates.",
+      "version": "1.1.0",
       "source": "./plugins/packages/secrets"
     },
     {
       "name": "atelier",
-      "description": "Authoritative AI Agent Atelier for crafting context routers, modular skills, lifecycle hooks, rules, and plugin manifests.",
-      "version": "1.0.0",
+      "description": "AI Agent Atelier for context routers, modular skills, rules, hooks, plans, and plugins.",
+      "version": "1.1.0",
       "source": "./plugins/packages/atelier"
     },
     {
       "name": "docusaurus",
-      "description": "Sovereign Docusaurus documentation architecture, MDX v3 authoring, and Diataxis compliance.",
+      "description": "Docusaurus documentation architecture, MDX v3 authoring, and Diataxis compliance.",
       "version": "1.0.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/docusaurus"
     },
     {
       "name": "gwork",
-      "description": "Enterprise Google Workspace automation across Drive, Sheets, and Docs.",
+      "description": "Google Workspace automation across Drive, Sheets, and Docs.",
       "version": "1.0.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/gwork"
     },
     {
       "name": "appsheet",
-      "description": "Google AppSheet prompt-to-app schema generation, REST API v2 operations, and UI/UX design.",
+      "description": "Google AppSheet schema generation, REST API v2 operations, and UI automation.",
       "version": "1.0.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/appsheet"
     },
     {
       "name": "research",
-      "description": "Autonomous technical research via Context7 live docs and Firecrawl deep web exploration.",
+      "description": "Technical research via Context7 live docs and Firecrawl deep web exploration.",
       "version": "1.0.0",
       "source": "./plugins/packages/research"
     },
     {
       "name": "web",
-      "description": "Universal web automation, headless Playwright testing, developer desktop browser pairing, and extraction.",
+      "description": "Web automation, headless Playwright testing, desktop browser pairing, and extraction.",
       "version": "1.0.0",
       "source": "./plugins/packages/web"
     },
     {
       "name": "profile",
-      "description": "Autonomous developer profile optimization, GitHub profile README architecture, career positioning, and LinkedIn talent discovery.",
+      "description": "Developer profile optimization, GitHub profile READMEs, and LinkedIn career tools.",
       "version": "1.0.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/profile"
     },
     {
       "name": "cloudflare",
-      "description": "Enterprise Cloudflare platform engineering plugin providing 24 curated Workers, Zero Trust, storage, and AI skills paired with Cloudflare's Code Mode API MCP server.",
+      "description": "Cloudflare Workers, Zero Trust, storage, and AI skills paired with Cloudflare Code Mode MCP.",
       "version": "1.0.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/cloudflare"
     },
     {
       "name": "identity",
-      "description": "Sovereign Machine Identity, GitHub App 4-Tier Manifest Architecture, Canonical Markdown Descriptions, Cloudflare Zero Trust Identity Portal, and Go Token Broker governance.",
-      "version": "1.0.0",
+      "description": "4-Tier GitHub App manifests, Cloudflare Zero Trust Identity Portal, and Go Token Broker.",
+      "version": "1.1.0",
+      "defaultEnabled": false,
       "source": "./plugins/packages/identity"
     }
   ]

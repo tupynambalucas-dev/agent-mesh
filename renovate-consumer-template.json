@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["custom.jsonata"],
+  "customManagers": [
+    {
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/(^|/)\\.agent-mesh\\.json$/"],
+      "matchStrings": [
+        "$each(plugins, function($v, $k) { { \"depName\": $k, \"packageName\": \"tupynambalucas-dev/agent-mesh\", \"currentValue\": $v.version, \"extractVersion\": \"^\" & $k & \"--v(?<version>.*)$\" } })"
+      ],
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}

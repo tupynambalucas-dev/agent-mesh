@@ -1,0 +1,65 @@
+name: Release Multi-Harness Plugin Artifacts
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '*--v*'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-plugins:
+    name: Build, Checksum & Publish Immutable Plugin Archives
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Setup Node.js & pnpm
+        uses: ./.github/actions/setup-pnpm-env
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build MCP Servers (dist/bin.cjs only)
+        run: pnpm mcp:build
+
+      - name: Audit Token Budget & Compile Multi-Harness Plugins
+        run: |
+          pnpm plugins:audit-tokens
+          pnpm plugins:build
+
+      - name: Package Deterministic Zip Archives & SHA-256 Checksums
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          cp presets.json release-assets/presets.json
+          for dir in dist-plugins/*; do
+            name=$(basename "$dir")
+            (cd "$dir" && zip -r -X "../../release-assets/${name}.zip" .)
+          done
+          (cd release-assets && sha256sum *.zip presets.json > checksums.txt)
+
+      - name: Create Draft Release, Upload Assets & Publish
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" --draft --title "Agent Mesh $TAG" --generate-notes
+          gh release upload "$TAG" release-assets/*.zip release-assets/presets.json release-assets/checksums.txt --clobber
+          gh release edit "$TAG" --draft=false

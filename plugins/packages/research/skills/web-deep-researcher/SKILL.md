@@ -1,6 +1,6 @@
 ---
 name: web-deep-researcher
-description: Executes deep web scraping, crawling, site mapping, and structured markdown extraction using Firecrawl. Trigger when researching public documentation sites, articles, technical specifications, or competitive benchmarks on the web.
+description: "Executes deep web search, scraping, site mapping, and markdown extraction via Firecrawl."
 ---
 
 # Web Deep Researcher
