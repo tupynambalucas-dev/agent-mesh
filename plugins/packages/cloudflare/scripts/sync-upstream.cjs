@@ -20,7 +20,10 @@ const MAX_BODY_BYTES = 20000;
 const MAX_LINES = 450;
 
 // Organization-authored local skills preserved across upstream syncs
-const LOCAL_SKILLS = new Set(['cloudflare-mcp-operator']);
+const LOCAL_SKILLS = new Set([
+  'cloudflare-mcp-operator',
+  'cloudflare-email-sending-operator'
+]);
 
 const ALLOWED_FRONTMATTER_KEYS = new Set([
   'name',
