@@ -13,7 +13,7 @@
     "access": "public"
   },
   "scripts": {
-    "prepare": "lefthook install",
+    "hooks:install": "lefthook install",
     "// Pipeline Tasks (Turborepo)": "-------------------------------------------",
     "build": "turbo run build",
     "dev": "turbo run dev",
