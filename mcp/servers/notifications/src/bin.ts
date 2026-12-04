@@ -24,29 +24,47 @@ const TOOLS = [
   },
   {
     name: 'discord_create_category',
-    description: 'Create a Discord channel category (type 4) in the guild (requires MANAGE_CHANNELS).',
+    description: 'Create a Discord channel category (type 4) in the guild with optional private RBAC overwrites (requires MANAGE_CHANNELS).',
     inputSchema: {
       type: 'object',
       required: ['name'],
       properties: {
         guildId: { type: 'string' },
-        name: { type: 'string', description: 'Category name (e.g. Operations).' },
+        name: { type: 'string', description: 'Category name (e.g. Operations, Community).' },
         position: { type: 'number' },
+        denyEveryoneView: {
+          type: 'boolean',
+          description: 'When true, denies VIEW_CHANNEL (1024) for @everyone so the category is private to staff/bots.',
+        },
+        permissionOverwrites: {
+          type: 'array',
+          description: 'Optional Discord permission_overwrites array ({ id, type, allow?, deny? }).',
+          items: { type: 'object' },
+        },
         reason: { type: 'string' },
       },
     },
   },
   {
     name: 'discord_create_text_channel',
-    description: 'Create a Discord text channel (type 0) optionally under a category (requires MANAGE_CHANNELS).',
+    description: 'Create a Discord text channel (type 0) optionally under a category with optional RBAC overwrites (requires MANAGE_CHANNELS).',
     inputSchema: {
       type: 'object',
       required: ['name'],
       properties: {
         guildId: { type: 'string' },
-        name: { type: 'string', description: 'Lowercase kebab-case channel name (e.g. identity-alerts).' },
+        name: { type: 'string', description: 'Lowercase kebab-case channel name (e.g. identity-alerts, pull-requests).' },
         parentId: { type: 'string', description: 'Optional parent category channel ID.' },
         topic: { type: 'string' },
+        denyEveryoneView: {
+          type: 'boolean',
+          description: 'When true, denies VIEW_CHANNEL (1024) for @everyone.',
+        },
+        permissionOverwrites: {
+          type: 'array',
+          description: 'Optional Discord permission_overwrites array ({ id, type, allow?, deny? }).',
+          items: { type: 'object' },
+        },
         reason: { type: 'string' },
       },
     },
@@ -125,7 +143,7 @@ const TOOLS = [
       type: 'object',
       required: ['channel', 'title', 'summary'],
       properties: {
-        channel: { type: 'string', enum: ['contact', 'identity', 'security', 'deploys'] },
+        channel: { type: 'string', enum: ['contact', 'identity', 'prs', 'security', 'deploys'] },
         severity: { type: 'string', enum: ['info', 'warning', 'critical', 'success'] },
         title: { type: 'string' },
         summary: { type: 'string' },
@@ -162,15 +180,27 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
       return discordApiRequest({ method: 'GET', path: `/guilds/${guildId}/channels` });
     }
     case 'discord_create_category': {
+      const overwriteSchema = z.object({
+        id: z.string().min(1),
+        type: z.union([z.literal(0), z.literal(1)]),
+        allow: z.string().optional(),
+        deny: z.string().optional(),
+      });
       const parsed = z
         .object({
           guildId: z.string().optional(),
           name: z.string().min(1).max(100),
           position: z.number().int().optional(),
+          denyEveryoneView: z.boolean().optional(),
+          permissionOverwrites: z.array(overwriteSchema).optional(),
           reason: z.string().optional(),
         })
         .parse(args);
       const guildId = resolveGuildId(parsed.guildId);
+      const overwrites = [...(parsed.permissionOverwrites ?? [])];
+      if (parsed.denyEveryoneView && !overwrites.some((o) => o.id === guildId && o.type === 0)) {
+        overwrites.push({ id: guildId, type: 0, deny: '1024' });
+      }
       return discordApiRequest({
         method: 'POST',
         path: `/guilds/${guildId}/channels`,
@@ -178,21 +208,34 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
           name: parsed.name,
           type: 4,
           ...(parsed.position !== undefined ? { position: parsed.position } : {}),
+          ...(overwrites.length > 0 ? { permission_overwrites: overwrites } : {}),
         },
         reason: parsed.reason,
       });
     }
     case 'discord_create_text_channel': {
+      const overwriteSchema = z.object({
+        id: z.string().min(1),
+        type: z.union([z.literal(0), z.literal(1)]),
+        allow: z.string().optional(),
+        deny: z.string().optional(),
+      });
       const parsed = z
         .object({
           guildId: z.string().optional(),
           name: z.string().min(1).max(100),
           parentId: z.string().optional(),
           topic: z.string().max(1024).optional(),
+          denyEveryoneView: z.boolean().optional(),
+          permissionOverwrites: z.array(overwriteSchema).optional(),
           reason: z.string().optional(),
         })
         .parse(args);
       const guildId = resolveGuildId(parsed.guildId);
+      const overwrites = [...(parsed.permissionOverwrites ?? [])];
+      if (parsed.denyEveryoneView && !overwrites.some((o) => o.id === guildId && o.type === 0)) {
+        overwrites.push({ id: guildId, type: 0, deny: '1024' });
+      }
       return discordApiRequest({
         method: 'POST',
         path: `/guilds/${guildId}/channels`,
@@ -201,6 +244,7 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
           type: 0,
           ...(parsed.parentId ? { parent_id: parsed.parentId } : {}),
           ...(parsed.topic ? { topic: parsed.topic } : {}),
+          ...(overwrites.length > 0 ? { permission_overwrites: overwrites } : {}),
         },
         reason: parsed.reason,
       });
