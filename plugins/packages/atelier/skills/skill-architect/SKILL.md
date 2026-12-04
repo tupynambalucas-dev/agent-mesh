@@ -1,56 +1,40 @@
 ---
 name: skill-architect
-description: Designs, refines, and validates Agent Skills (SKILL.md), authoring frontmatter schemas, closed role vocabulary, single-responsibility instructions, and evaluation test cases.
+description: "Designs atomic, token-efficient Agent Skills (SKILL.md) with 3-layer Progressive Disclosure, references/, and scripts/."
 ---
 
-# Agent Skill Architect
+# Agent Skill Architect (`skill-architect`)
 
-This skill guides the design, authoring, and evaluation of modular Agent Skills across Antigravity and cross-vendor runtimes.
+Authoritative guide for designing, decomposing, and auditing atomic Agent Skills across Google Antigravity, Claude Code, and Agent Plugins 1.0.0.
 
----
+## 1. Atomic Single-Responsibility Rule (SRP)
+- **One Skill = One Cohesive Workflow**: Never bundle 2+ workflows triggered at different moments (e.g., authoring vs debugging, or two separate engines) into one monolithic `SKILL.md`. Decompose into atomic skills so the model loads only what the task needs.
+- **Directory Anatomy (Strictly 1 Level Under `skills/`)**:
+  ```text
+  skills/<skill-name>/
+  ├── SKILL.md       # Core decision flow & invariants (40-90 lines, <1,200 tokens)
+  ├── references/    # Bulky templates, schemas, cheat-sheets (loaded on demand)
+  └── scripts/       # Deterministic validators/helpers executed without prompt bloat
+  ```
 
-## 1. Skill Folder Anatomy
+## 2. Three-Layer Token Budget (Enforced by CI)
+1. **Layer 1 — Frontmatter (`name` + `description`, Always-On Catalog)**:
+   - `name`: 1-64 chars, lowercase hyphenated, exact folder match, closed role suffix (`{architect, operator, auditor, researcher, extractor, dev, debugger, scanner}` or domain noun), no `anthropic`/`claude`.
+   - `description`: **80 to 140 characters** (CI warning > 180 chars). State what it does and when to trigger; zero filler lists.
+   - Optional controls:
+     - `disable-model-invocation: true` for sensitive/explicit actions (e.g., publishing, destructive ops) to prevent accidental triggers and save catalog tokens.
+     - `context: fork` (Claude Code) for heavy read-only auditors to isolate context.
+2. **Layer 2 — Body `SKILL.md` (On-Demand)**:
+   - Target **40 to 90 lines** (`<= 125` lines hard CI cap in `scripts/audit-token-budget.mts`).
+   - Keep only invariants, decision trees, CLI commands, and relative links (`./references/...`, `./scripts/...`).
+3. **Layer 3 — `references/` & `scripts/` (Lazy Read)**:
+   - Offload full YAML/JSON/README/ASCII templates to `references/`.
+   - Offload repetitive PowerShell/bash checks to executable scripts in `scripts/` (0755).
 
-Each skill must be housed in its own isolated directory:
-
-```plaintext
-skills/<skill-name>/
-├── SKILL.md                 # Mandatory: Frontmatter + core operational instructions
-├── references/              # Optional: In-depth technical specifications and cheat-sheets
-└── scripts/                 # Optional: Executable automation and verification helpers
+## 3. Validation Gates
+Before opening any PR that adds or edits skills, run:
+```bash
+pnpm plugins:audit-tokens
+pnpm plugins:validate
 ```
-
----
-
-## 2. Frontmatter & Naming Standard
-
-The `SKILL.md` file MUST begin with a clean YAML frontmatter block:
-
-```yaml
----
-name: skill-name
-description: Clear, action-oriented summary explaining when the agent should activate this skill. Include specific triggers, file types, and domain keywords.
----
-```
-
-### Naming & Validation Rules:
-- **Exact Directory Match**: Directory name MUST equal the `name` field in YAML frontmatter.
-- **Closed Role Vocabulary**: Suffix MUST belong to `{architect, operator, auditor, researcher, extractor}`.
-- **Constraints**: 1 to 64 characters, lowercase alphanumeric and hyphens, no leading/trailing hyphens, no consecutive `--`.
-- **Reserved Words**: Cannot contain `anthropic` or `claude`.
-
----
-
-## 3. Instruction Authoring Principles
-
-- **Single Responsibility**: Each skill focuses on one capability. Break large skills into specialized sub-skills.
-- **Actionable Steps**: Provide explicit workflows, code templates, and commands rather than abstract guidelines.
-- **Zero Emojis**: Maintain a clean, professional, senior engineering tone across all headings and content.
-
----
-
-## 4. Reference Links
-
-- [Enterprise Naming Conventions Standard](../../references/naming-conventions-standard.md)
-- [Agent Plugins Standard Spec (v1.0.0)](../../references/agent-plugins-standard-spec.md)
-- [Antigravity Customizations & Plugins](../../references/antigravity-customizations-and-plugins.md)
+Zero errors, zero warnings, zero Unicode emojis, and relative forward-slash links only.

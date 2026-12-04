@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const fs = require('fs');
-const path = require('path');
-
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(import.meta.dirname, '..');
 const packagesDir = path.join(repoRoot, 'plugins', 'packages');
 
 const MAX_ALWAYS_ON_RULE_TOKENS = 3500;
@@ -15,14 +13,13 @@ let alwaysOnBytes = 0;
 let conditionalBytes = 0;
 let totalSkills = 0;
 let totalDescChars = 0;
-const errors = [];
-const warnings = [];
+const errors: string[] = [];
+const warnings: string[] = [];
 
 for (const plugin of fs.readdirSync(packagesDir).sort()) {
   const pluginDir = path.join(packagesDir, plugin);
   if (!fs.statSync(pluginDir).isDirectory()) continue;
 
-  // 1. Audit rules/
   const rulesDir = path.join(pluginDir, 'rules');
   if (fs.existsSync(rulesDir)) {
     for (const file of fs.readdirSync(rulesDir)) {
@@ -49,7 +46,6 @@ for (const plugin of fs.readdirSync(packagesDir).sort()) {
     }
   }
 
-  // 2. Audit skills/
   const skillsDir = path.join(pluginDir, 'skills');
   if (fs.existsSync(skillsDir)) {
     for (const skill of fs.readdirSync(skillsDir).sort()) {

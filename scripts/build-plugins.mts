@@ -1,16 +1,32 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const fs = require('fs');
-const path = require('path');
+interface PluginManifest {
+  name?: string;
+  version?: string;
+  description?: string;
+}
 
-const repoRoot = path.resolve(__dirname, '..');
+interface McpServerConfig {
+  url?: string;
+  command?: string;
+  args?: string[];
+  env?: Record<string, string>;
+  [key: string]: unknown;
+}
+
+interface McpConfig {
+  mcpServers?: Record<string, McpServerConfig>;
+}
+
+const repoRoot = path.resolve(import.meta.dirname, '..');
 const packagesDir = path.join(repoRoot, 'plugins', 'packages');
 const outRoot = path.join(repoRoot, 'dist-plugins');
 
-const OPT_IN_PLUGINS = new Set(['cloudflare', 'appsheet', 'gwork', 'profile']);
+const OPT_IN_PLUGINS = new Set<string>(['cloudflare', 'appsheet', 'gwork', 'profile']);
 
-function copyRecursive(src, dst) {
+function copyRecursive(src: string, dst: string): void {
   if (!fs.existsSync(src)) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
@@ -25,12 +41,12 @@ function copyRecursive(src, dst) {
   }
 }
 
-function readJsonSafe(filePath) {
+function readJsonSafe<T>(filePath: string): T | null {
   if (!fs.existsSync(filePath)) return null;
-  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
 }
 
-function writeJson(filePath, obj) {
+function writeJson(filePath: string, obj: unknown): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, JSON.stringify(obj, null, 2) + '\n', 'utf8');
 }
@@ -46,80 +62,68 @@ for (const plugin of fs.readdirSync(packagesDir).sort()) {
   const dstDir = path.join(outRoot, plugin);
   fs.mkdirSync(dstDir, { recursive: true });
 
-  const rootPlugin = readJsonSafe(path.join(srcDir, 'plugin.json')) || {};
-  const pkgJson = readJsonSafe(path.join(srcDir, 'package.json')) || {};
-  const mcpConfig = readJsonSafe(path.join(srcDir, 'mcp_config.json'));
-  const hooksJson = readJsonSafe(path.join(srcDir, 'hooks.json'));
+  const rootPlugin = readJsonSafe<PluginManifest>(path.join(srcDir, 'plugin.json')) ?? {};
+  const pkgJson = readJsonSafe<PluginManifest>(path.join(srcDir, 'package.json')) ?? {};
+  const mcpConfig = readJsonSafe<McpConfig>(path.join(srcDir, 'mcp_config.json'));
+  const hooksJson = readJsonSafe<Record<string, unknown>>(path.join(srcDir, 'hooks.json'));
 
   const name = rootPlugin.name || plugin;
   const version = rootPlugin.version || pkgJson.version || '1.0.0';
   const description = rootPlugin.description || pkgJson.description || `Enterprise ${name} plugin.`;
 
-  // 1. Agent Plugins 1.0.0 closed-schema root plugin.json
-  const spec10Plugin = {
+  writeJson(path.join(dstDir, 'plugin.json'), {
     $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
     name,
     version,
     description,
     license: 'Apache-2.0',
-    repository: 'https://github.com/tupynambalucas-dev/agent-mesh'
-  };
-  writeJson(path.join(dstDir, 'plugin.json'), spec10Plugin);
+    repository: 'https://github.com/tupynambalucas-dev/agent-mesh',
+  });
 
-  // 2. Google Antigravity .antigravity-plugin/plugin.json
-  const agyPlugin = {
+  writeJson(path.join(dstDir, '.antigravity-plugin', 'plugin.json'), {
     name,
     version,
     description,
-    ...(OPT_IN_PLUGINS.has(plugin) ? { disabled: true } : {})
-  };
-  writeJson(path.join(dstDir, '.antigravity-plugin', 'plugin.json'), agyPlugin);
+    ...(OPT_IN_PLUGINS.has(plugin) ? { disabled: true } : {}),
+  });
 
-  // 3. Claude Code .claude-plugin/plugin.json
-  const claudePlugin = {
+  writeJson(path.join(dstDir, '.claude-plugin', 'plugin.json'), {
     name,
     version,
     description,
     license: 'Apache-2.0',
-    repository: 'https://github.com/tupynambalucas-dev/agent-mesh'
-  };
-  writeJson(path.join(dstDir, '.claude-plugin', 'plugin.json'), claudePlugin);
+    repository: 'https://github.com/tupynambalucas-dev/agent-mesh',
+  });
 
-  // 4. Multi-harness MCP configs
-  if (mcpConfig && mcpConfig.mcpServers) {
-    // Antigravity mcp_config.json
+  if (mcpConfig?.mcpServers) {
     writeJson(path.join(dstDir, 'mcp_config.json'), mcpConfig);
 
-    // Claude Code .mcp.json (rewrite ${PLUGIN_ROOT} -> ${CLAUDE_PLUGIN_ROOT})
     const claudeMcp = JSON.parse(
       JSON.stringify(mcpConfig).replace(/\$\{PLUGIN_ROOT\}/g, '${CLAUDE_PLUGIN_ROOT}')
-    );
+    ) as McpConfig;
     writeJson(path.join(dstDir, '.mcp.json'), claudeMcp);
 
-    // Agent Plugins 1.0.0 mcp.json with explicit $schema and type
-    const specServers = {};
+    const specServers: Record<string, McpServerConfig> = {};
     for (const [srvName, cfg] of Object.entries(mcpConfig.mcpServers)) {
       specServers[srvName] = {
         type: cfg.url ? 'streamable-http' : 'stdio',
-        ...cfg
+        ...cfg,
       };
     }
     writeJson(path.join(dstDir, 'mcp.json'), {
       $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
-      mcpServers: specServers
+      mcpServers: specServers,
     });
   }
 
-  // 5. Multi-harness Hooks
   if (hooksJson) {
     writeJson(path.join(dstDir, 'hooks.json'), hooksJson);
     const claudeHooks = JSON.parse(
       JSON.stringify(hooksJson).replace(/\$\{PLUGIN_ROOT\}/g, '${CLAUDE_PLUGIN_ROOT}')
-    );
+    ) as Record<string, unknown>;
     writeJson(path.join(dstDir, 'hooks', 'hooks.json'), claudeHooks);
   }
 
-  // 6. Copy shared content assets once (rules/, skills/, scripts/, README.md)
   for (const sub of ['rules', 'skills', 'scripts', 'README.md']) {
     copyRecursive(path.join(srcDir, sub), path.join(dstDir, sub));
   }
