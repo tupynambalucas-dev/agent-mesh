@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "notifications": {
+      "command": "node",
+      "args": ["./scripts/launcher.cjs", "notifications"]
+    }
+  }
+}

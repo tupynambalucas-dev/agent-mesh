@@ -1,23 +1,22 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
 # lefthook.yml - tupynambalucas-dev/agent-mesh
-# Authoritative Git Hook Configuration (Evil Martians Lefthook)
+# Authoritative Git Hook Configuration (Evil Martians Lefthook v2)
 
 pre-commit:
   parallel: true
-  commands:
-    typecheck:
-      run: pnpm -r --filter=... exec tsc --noEmit
+  jobs:
+    - name: typecheck
+      run: pnpm turbo run typecheck --filter=[HEAD]
+    - name: token-audit
+      glob: "plugins/packages/**/*.{md,json}"
+      run: pnpm plugins:audit-tokens
 
 commit-msg:
-  commands:
-    commitlint:
-      run: npx --no -- commitlint --edit {1}
+  jobs:
+    - name: commitlint
+      run: pnpm dlx --package @commitlint/cli --package @commitlint/config-conventional commitlint --extends @commitlint/config-conventional --edit {1}
 
 pre-push:
-  commands:
-    prevent-main-push:
-      run: |
-        BRANCH=$(git branch --show-current)
-        if [ "$BRANCH" = "main" ]; then
-          echo "[ERROR] Direct push to main branch is strictly blocked."
-          exit 1
-        fi
+  jobs:
+    - name: prevent-main-push
+      run: node -e "const {execFileSync}=require('node:child_process');const b=execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim();if(b==='main'||b==='master'){console.error('[ERROR] Direct push to '+b+' branch is strictly blocked.');process.exit(1);}"
