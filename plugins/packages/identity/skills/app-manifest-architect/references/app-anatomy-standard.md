@@ -10,7 +10,7 @@ Every identity under `foundation/identity/apps/{github,gcloud}/<slug>/` follows 
 
 ```text
 Slug:       <scope-prefix>-<name>[-<env-suffix>]
-Portal URL: https://apps.tupynambalucas.dev/apps/<slug>
+Portal URL: https://identity-portal.tupynambalucas.dev/apps/<slug>
 ```
 
 | Level | Scope Prefix | Ownership | Branding / App Name | GCP Project (`<= 30 chars`) | Example |
@@ -68,12 +68,12 @@ Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app
   "scope": "org",
   "github": {
     "name": "tupynambalucas-org-<role>",
-    "url": "https://apps.tupynambalucas.dev/apps/org-<role>",
+    "url": "https://identity-portal.tupynambalucas.dev/apps/org-<role>",
     "hook_attributes": {
-      "url": "https://apps.tupynambalucas.dev/webhooks/github",
+      "url": "https://identity-portal.tupynambalucas.dev/webhooks/github",
       "active": false
     },
-    "redirect_url": "https://apps.tupynambalucas.dev/api/github/callback",
+    "redirect_url": "https://identity-portal.tupynambalucas.dev/api/github/callback",
     "public": false,
     "default_permissions": {
       "metadata": "read"
@@ -103,9 +103,9 @@ Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app
     "support_email": "tupynambalucas@gmail.com",
     "enabled_apis": ["drive.googleapis.com"],
     "branding": {
-      "homepage_url": "https://apps.tupynambalucas.dev/apps/org-<domain>",
-      "privacy_policy_url": "https://apps.tupynambalucas.dev/privacy",
-      "terms_of_service_url": "https://apps.tupynambalucas.dev/terms",
+      "homepage_url": "https://identity-portal.tupynambalucas.dev/apps/org-<domain>",
+      "privacy_policy_url": "https://identity-portal.tupynambalucas.dev/privacy",
+      "terms_of_service_url": "https://identity-portal.tupynambalucas.dev/terms",
       "authorized_domains": ["tupynambalucas.dev"]
     },
     "scopes": [

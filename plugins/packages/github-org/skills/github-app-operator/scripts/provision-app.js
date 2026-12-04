@@ -120,10 +120,10 @@ const declarative = tryLoadDeclarativeManifest(profile);
 
 const MANIFEST = {
   name: declarative?.name || selected.appName,
-  url: declarative?.url || 'https://apps.tupynambalucas.dev',
+  url: declarative?.url || 'https://identity-portal.tupynambalucas.dev',
   description: declarative?.description || selected.description,
   hook_attributes: declarative?.hook_attributes || {
-    url: 'https://apps.tupynambalucas.dev/webhooks/github',
+    url: 'https://identity-portal.tupynambalucas.dev/webhooks/github',
     active: false,
   },
   redirect_url: `http://localhost:${PORT}/callback`,
