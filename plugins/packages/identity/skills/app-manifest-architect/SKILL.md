@@ -38,9 +38,9 @@ Every app directory MUST follow [references/app-anatomy-standard.md](./reference
 ## 3. GitHub App Manifest Guardrails
 
 1. **Standard URLs**:
-   - `url`: `"https://apps.tupynambalucas.dev/apps/<slug>"`
-   - `redirect_url`: `"https://apps.tupynambalucas.dev/api/github/callback"`
-   - `hook_attributes.url`: `"https://apps.tupynambalucas.dev/webhooks/github"` (`active: true` ONLY for `org-guardian`).
+   - `url`: `"https://identity-portal.tupynambalucas.dev/apps/<slug>"`
+   - `redirect_url`: `"https://identity-portal.tupynambalucas.dev/api/github/callback"`
+   - `hook_attributes.url`: `"https://identity-portal.tupynambalucas.dev/webhooks/github"` (`active: true` ONLY for `org-guardian`).
 2. **Forbidden Fields & Values**:
    - NEVER include `"installation"` or `"installation_repositories"` in `default_events`.
    - NEVER include `"team_discussions"` in `default_permissions`.

@@ -13,7 +13,7 @@ Use this skill when verifying or dispatching alerts through the sovereign Cloudf
 | :--- | :--- | :--- |
 | `notifications_health` | `GET /api/health` | Verify Worker liveness and bound channels (`email`, `discord*`, `turnstile`, `apiKey`). |
 | `notifications_dispatch_alert` | `POST /api/notify` | Dispatch structured platform alert to `contact`, `identity`, `security`, or `deploys` (Discord and/or Cloudflare Email Service). |
-| `notifications_dispatch_app_change` | `POST /api/notify/app-change` | Dispatch strict Zero-Leakage drift pointer linking to `https://apps.tupynambalucas.dev/apps/<slug>/drift`. |
+| `notifications_dispatch_app_change` | `POST /api/notify/app-change` | Dispatch strict Zero-Leakage drift pointer linking to `https://identity-portal.tupynambalucas.dev/apps/<slug>/drift`. |
 
 ## Guardrails
 

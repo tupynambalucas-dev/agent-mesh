@@ -1,11 +1,11 @@
 ---
 name: identity-portal-dev
-description: "Develops the Cloudflare Identity Portal (apps.tupynambalucas.dev): Workers, SSG, Zod v4 SSOT, and Manifest Flow."
+description: "Develops the Cloudflare Identity Portal (identity-portal.tupynambalucas.dev): Workers, SSG, Zod v4 SSOT, and Manifest Flow."
 ---
 
 # Identity Portal Developer (`identity-portal-dev`)
 
-Governs development of `foundation/identity/portal/{core,web,api}` (`apps.tupynambalucas.dev`).
+Governs development of `foundation/identity/portal/{core,web,api}` (`identity-portal.tupynambalucas.dev`).
 
 ## 1. Core Invariants
 1. **Zod v4 SSOT**: Define all app manifests and status contracts strictly in `@tupynambalucas-dev/identity-portal-core`.

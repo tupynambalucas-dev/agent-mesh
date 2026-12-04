@@ -27,7 +27,7 @@ export async function discordApiRequest<T = unknown>(options: DiscordRequestOpti
   const token = resolveBotToken();
   const headers: Record<string, string> = {
     Authorization: `Bot ${token}`,
-    'User-Agent': 'tupynambalucas-ops-bot (https://apps.tupynambalucas.dev, 1.0.0)',
+    'User-Agent': 'tupynambalucas-ops-bot (https://identity-portal.tupynambalucas.dev, 1.0.0)',
   };
 
   if (options.body !== undefined) {
