@@ -1,13 +1,13 @@
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="subsystem-rules" />
   <system-instruction>
-    AGENT: You are operating in the mcp-notifications server package (Layer 3). Read "../../AGENTS.md" before editing.
+    AGENT: You are operating in the mcp-communications server package (Layer 3). Read "../../AGENTS.md" before editing.
   </system-instruction>
 </context-hierarchy>
 
-# MCP Server: `@tupynambalucas-dev/mcp-notifications` (`tupynambalucas.dev`)
+# MCP Server: `@tupynambalucas-dev/mcp-communications` (`tupynambalucas.dev`)
 
-Stateless MCP server (`dist/bin.cjs`) exposing Discord REST API v10 channel/webhook management and Edge Notifications Worker dispatch tools for `tupynambalucas.dev`.
+Stateless MCP server (`dist/bin.cjs`) exposing Discord REST API v10 channel/RBAC/webhook management and Edge Notifications Worker dispatch tools for `tupynambalucas.dev`.
 
 ## Guardrails
 

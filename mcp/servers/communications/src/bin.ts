@@ -312,7 +312,7 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
 
 async function main(): Promise<void> {
   const server = new Server(
-    { name: 'notifications-mcp', version: '1.0.0' },
+    { name: 'communications-mcp', version: '1.0.0' },
     { capabilities: { tools: {} } }
   );
 

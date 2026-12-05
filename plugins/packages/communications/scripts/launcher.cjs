@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Sovereign Plugin MCP Launcher - notifications plugin
+ * Sovereign Plugin MCP Launcher - communications plugin
  * Enterprise Standard for @tupynambalucas-dev
  */
 
@@ -9,7 +9,7 @@ const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const PLUGIN_NAME = 'notifications';
+const PLUGIN_NAME = 'communications';
 
 function loadEnvCascade() {
   const candidates = [
@@ -64,17 +64,17 @@ function resolveMcpBin(pkgName, monorepoDir) {
   return null;
 }
 
-const targetService = process.argv[2] || 'notifications';
+const targetService = process.argv[2] || 'communications';
 const forwardedArgs = process.argv.slice(3);
 
-if (targetService !== 'notifications') {
+if (targetService !== 'communications') {
   process.stderr.write(`[launcher:${PLUGIN_NAME}] Error: Unknown service '${targetService}'.\n`);
   process.exit(1);
 }
 
-const binPath = resolveMcpBin('@tupynambalucas-dev/mcp-notifications', 'notifications');
+const binPath = resolveMcpBin('@tupynambalucas-dev/mcp-communications', 'communications');
 if (!binPath) {
-  process.stderr.write(`[launcher:${PLUGIN_NAME}] Error: Could not locate mcp-notifications dist/bin.cjs.\n`);
+  process.stderr.write(`[launcher:${PLUGIN_NAME}] Error: Could not locate mcp-communications dist/bin.cjs.\n`);
   process.exit(1);
 }
 

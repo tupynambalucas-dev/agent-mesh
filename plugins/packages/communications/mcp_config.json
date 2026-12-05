@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "communications": {
+      "command": "node",
+      "args": ["./scripts/launcher.cjs", "communications"]
+    }
+  }
+}
