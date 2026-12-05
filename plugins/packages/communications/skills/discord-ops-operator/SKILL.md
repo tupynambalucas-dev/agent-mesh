@@ -1,11 +1,11 @@
 ---
 name: discord-ops-operator
-description: Provision and audit Discord categories, RBAC channels, and scoped webhooks on tupynambalucas.dev via @tupynambalucas-dev/mcp-notifications (REST API v10).
+description: Provision and audit Discord categories, RBAC channels, and scoped webhooks on tupynambalucas.dev via @tupynambalucas-dev/mcp-communications (REST API v10).
 ---
 
 # Discord Operations Operator (`tupynambalucas.dev`)
 
-Use this skill to manage the hybrid `tupynambalucas.dev` Discord server (public `Community` + private `Operations` RBAC) using the stateless `notifications` MCP server (`tupynambalucas-ops-bot`, declared in `foundation/identity/apps/discord/ops-bot/manifest.json`, permission bitfield `536890384`).
+Use this skill to manage the hybrid `tupynambalucas.dev` Discord server (public `Community` + private `Operations` RBAC) using the stateless `communications` MCP server (`tupynambalucas-org-communications`, declared in `foundation/identity/apps/discord/org-communications/manifest.json`, permission bitfield `536890384`).
 
 ## Canonical Hybrid Server Topology (`tupynambalucas.dev`)
 
