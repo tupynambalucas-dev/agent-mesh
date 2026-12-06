@@ -1,7 +1,7 @@
 {
   "name": "@tupynambalucas-dev/mcp-communications",
   "version": "1.0.0",
-  "description": "Enterprise Model Context Protocol server for Discord REST API v10 communications control plane and tupynambalucas.dev Edge Notifications Worker dispatch.",
+  "description": "Sovereign stateless MCP server for the tupynambalucas-notifications Cloudflare Edge Worker (notify.tupynambalucas.dev).",
   "author": "Tupynamba Lucas Development Team <contact@tupynambalucas.dev>",
   "license": "Apache-2.0",
   "homepage": "https://docs.tupynambalucas.dev",
@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "catalog:mcp-stack",
+    "@tupynambalucas-dev/mcp-core-communications": "workspace:*",
     "zod": "catalog:shared"
   },
   "devDependencies": {

@@ -92,6 +92,25 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  mcp/core/communications:
+    dependencies:
+      zod:
+        specifier: catalog:shared
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.5
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.3
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   mcp/core/github:
     dependencies:
       '@octokit/auth-app':
@@ -153,6 +172,40 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:mcp-stack
         version: 1.32.2(zod@3.25.76)
+      '@tupynambalucas-dev/mcp-core-communications':
+        specifier: workspace:*
+        version: link:../../core/communications
+      zod:
+        specifier: catalog:shared
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.5
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.3
+      tsup:
+        specifier: 'catalog:'
+        version: 9.0.0(tsx@4.23.15)(typescript@6.0.3)
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  mcp/servers/discord:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: catalog:mcp-stack
+        version: 1.32.2(zod@3.25.76)
+      '@tupynambalucas-dev/mcp-core-communications':
+        specifier: workspace:*
+        version: link:../../core/communications
+      fastify:
+        specifier: catalog:mcp-stack
+        version: 5.12.7
       zod:
         specifier: catalog:shared
         version: 3.25.76
@@ -396,6 +449,37 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  mcp/servers/meta:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: catalog:mcp-stack
+        version: 1.32.2(zod@3.25.76)
+      '@tupynambalucas-dev/mcp-core-communications':
+        specifier: workspace:*
+        version: link:../../core/communications
+      fastify:
+        specifier: catalog:mcp-stack
+        version: 5.12.7
+      zod:
+        specifier: catalog:shared
+        version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.5
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.3
+      tsup:
+        specifier: 'catalog:'
+        version: 9.0.0(tsx@4.23.15)(typescript@6.0.3)
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   mcp/servers/playwright:
     dependencies:
       '@modelcontextprotocol/sdk':
@@ -464,6 +548,8 @@ importers:
         version: 6.0.3
 
   plugins/packages/communications: {}
+
+  plugins/packages/discord: {}
 
   plugins/packages/docusaurus:
     devDependencies:
@@ -536,6 +622,8 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+
+  plugins/packages/meta: {}
 
   plugins/packages/profile:
     devDependencies:

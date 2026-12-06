@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "communications": {
+    "edge": {
       "type": "stdio",
       "command": "node",
       "args": ["./scripts/launcher.cjs", "communications"]
