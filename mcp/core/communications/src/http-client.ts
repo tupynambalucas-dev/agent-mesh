@@ -29,12 +29,20 @@ export function redactSecrets(input: string): string {
   return out;
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 function buildUrl(
   baseUrl: string,
   path: string,
   query?: Record<string, string | number | boolean | undefined>,
 ): string {
-  const normalizedBase = baseUrl.replace(/\/+$/, '');
+  const normalizedBase = stripTrailingSlashes(baseUrl);
   const normalizedPath = path.startsWith('http://') || path.startsWith('https://')
     ? path
     : `${normalizedBase}${path.startsWith('/') ? path : `/${path}`}`;

@@ -17,7 +17,8 @@ import {
 const DEFAULT_BASE_URL = 'https://notify.tupynambalucas.dev';
 
 function createEdgeClient() {
-  const baseUrl = (process.env.NOTIFICATIONS_BASE_URL?.trim() || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  let baseUrl = process.env.NOTIFICATIONS_BASE_URL?.trim() || DEFAULT_BASE_URL;
+  while (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
   const publicClient = createRestClient({ baseUrl });
   const authClient = createRestClient({
     baseUrl,
