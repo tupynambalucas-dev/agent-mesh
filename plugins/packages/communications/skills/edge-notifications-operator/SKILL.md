@@ -1,11 +1,11 @@
 ---
 name: edge-notifications-operator
-description: Operate and test the tupynambalucas-notifications Cloudflare Edge Worker (notify.tupynambalucas.dev) for liveness checks, platform alerts, and zero-leakage app drift pointers.
+description: Operate tupynambalucas-communications-notifications (notify.tupynambalucas.dev) for liveness checks, platform alerts, and zero-leakage app drift pointers.
 ---
 
 # Edge Notifications Operator (`notify.tupynambalucas.dev`)
 
-Use this skill when verifying or dispatching alerts through the sovereign Cloudflare Worker `tupynambalucas-notifications` (`platform/communications/notifications/`).
+Use this skill when verifying or dispatching alerts through the sovereign Cloudflare Worker `tupynambalucas-communications-notifications` (`platform/communications/notifications/`).
 
 ## Endpoints & MCP Tools
 
@@ -19,4 +19,4 @@ Use this skill when verifying or dispatching alerts through the sovereign Cloudf
 
 - Never transmit raw diffs, permissions, scopes, or credentials in `notifications_dispatch_app_change`; the Worker enforces `.strict()` validation and rejects leaked keys.
 - Emit zero Unicode emojis in titles, summaries, and embeds.
-- If future Discord slash commands are enabled on `tupynambalucas-ops-bot`, host the stateless HTTP Interactions endpoint (`X-Signature-Ed25519`) directly at `POST /api/discord/interactions` on `notify.tupynambalucas.dev`.
+- Host future Discord slash commands (`X-Signature-Ed25519`) in the dedicated `tupynambalucas-communications-discord` Worker (`platform/communications/discord/`) rather than `tupynambalucas-communications-notifications` so this hub stays stateless and free of `DISCORD_BOT_TOKEN` and `DISCORD_PUBLIC_KEY`.

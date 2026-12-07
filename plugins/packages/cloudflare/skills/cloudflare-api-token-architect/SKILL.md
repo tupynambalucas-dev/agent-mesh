@@ -16,13 +16,16 @@ Authoritative standard for naming, scoping, vaulting, and rotating Cloudflare AP
 
 ## 2. Canonical Enterprise Naming Convention
 
-Use deterministic lowercase kebab-case (`<= 48` chars): `<plane>-<repo-or-scope>-<service>-<action>`
+Map every deployable Cloudflare project and API token deterministically from its monorepo Bounded Context (`<repo>/<context>/<component>`):
+
+- **Cloudflare Worker / Pages (`<= 45` chars, RFC 1035 DNS label `[a-z0-9-]`)**: `<brand>-<context>[-<component>]` (e.g., `tupynambalucas-identity-portal`, `tupynambalucas-communications-notifications`, `tupynambalucas-docs`), tagged via Workers V2 API with `["repo:<repo>", "context:<context>", "tier:edge"]`.
+- **Cloudflare API Token (`<= 48` chars, lowercase kebab-case)**: `<plane>-<repo-or-scope>-<context>[-<component>]-<action>`.
 
 | Plane | Cloudflare Token Name Pattern | GitHub Actions Secret Name | Infisical Vault Path |
 | :--- | :--- | :--- | :--- |
-| **CI/CD Deploy** | `ci-<repo>-<service>-deploy` | `CLOUDFLARE_<SERVICE>_API_TOKEN` | `/<domain>/<service>` |
+| **CI/CD Deploy** | `ci-<repo>-<context>[-<component>]-deploy` | `CLOUDFLARE_<CONTEXT>[_<COMPONENT>]_API_TOKEN` | `/<context>/<component>` |
 | **MCP / Ops** | `ops-<scope>-<tool>` | *(Local / Infisical only — never in CI)* | `/infra/cloudflare` |
-| **Runtime App** | `app-<service>-<capability>` | *(Worker Secret — never in GitHub Actions)* | `/<domain>/<service>` |
+| **Runtime App** | `app-<context>-<capability>` | *(Worker Secret — never in GitHub Actions)* | `/<context>/<component>` |
 | **Audit / RO** | `audit-<scope>-readonly` | `CLOUDFLARE_<SCOPE>_READ_TOKEN` | `/security/audit` |
 
 ## 3. Per-Worker Least-Privilege Scoping (Cloudflare 2026 Model)

@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: "Apply when operating tupynambalucas-notifications (notify.tupynambalucas.dev) for liveness checks, platform alerts, or zero-leakage app drift pointers."
+description: "Apply when operating tupynambalucas-communications-notifications (notify.tupynambalucas.dev) for liveness checks, platform alerts, or zero-leakage app drift pointers."
 ---
 
 # Communications Edge Domain Rules
