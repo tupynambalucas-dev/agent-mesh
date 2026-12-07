@@ -8,11 +8,11 @@ Reference guide for `cloudflare-api-token-architect` based on official Cloudflar
 
 | Service / Consumer | Repository | Cloudflare Token Name | Type | GitHub Actions Secret | Minimum Permissions |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `tupynambalucas-communications-notifications` | `platform` | `ci-platform-communications-notifications-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_NOTIFICATIONS_API_TOKEN` | Per-Worker `Editor` (`tupynambalucas-communications-notifications`) + `Account Settings: Read` + `Zone (tupynambalucas.dev): Workers Routes Edit, Zone Read` |
-| `tupynambalucas-identity-portal` | `foundation` | `ci-foundation-identity-portal-deploy` | `cfat_*` | `CLOUDFLARE_IDENTITY_PORTAL_API_TOKEN` | Per-Worker `Editor` (`tupynambalucas-identity-portal`) + `Workflows: Edit` + `Account Settings: Read` + `Zone (tupynambalucas.dev): Workers Routes Edit, Zone Read` |
+| `tupynambalucas-communications-notifications` | `platform` | `ci-platform-communications-notifications-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_NOTIFICATIONS_API_TOKEN` | Per-Worker `Individual Workers Editor` (`tupynambalucas-communications-notifications`) + `Account Settings: Read` + `Zone (tupynambalucas.dev): Workers Routes Write, Zone Read` |
+| `tupynambalucas-identity-portal` | `foundation` | `ci-foundation-identity-portal-deploy` | `cfat_*` | `CLOUDFLARE_IDENTITY_PORTAL_API_TOKEN` | Per-Worker `Individual Workers Editor` (`tupynambalucas-identity-portal`, natively covers `PUT /workflows/{name}`) + `Account Settings: Read` + `Zone (tupynambalucas.dev): Workers Routes Write, Zone Read` |
 | `tupynambalucas-docs` (Pages) | `docs` | `ci-docs-pages-deploy` | `cfat_*` | `CLOUDFLARE_PAGES_API_TOKEN` | `Account -> Cloudflare Pages: Edit` + `Account Settings: Read` |
-| Future `tupynambalucas-communications-discord` | `platform` | `ci-platform-communications-discord-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_DISCORD_API_TOKEN` | Per-Worker `Editor` (`tupynambalucas-communications-discord`) + `Account Settings: Read` + `Zone: Workers Routes Edit, Zone Read` |
-| Future `tupynambalucas-communications-meta` | `platform` | `ci-platform-communications-meta-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_META_API_TOKEN` | Per-Worker `Editor` (`tupynambalucas-communications-meta`) + `Account Settings: Read` + `Zone: Workers Routes Edit, Zone Read` |
+| Future `tupynambalucas-communications-discord` | `platform` | `ci-platform-communications-discord-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_DISCORD_API_TOKEN` | Per-Worker `Individual Workers Editor` (`tupynambalucas-communications-discord`) + `Account Settings: Read` + `Zone: Workers Routes Write, Zone Read` |
+| Future `tupynambalucas-communications-meta` | `platform` | `ci-platform-communications-meta-deploy` | `cfat_*` | `CLOUDFLARE_COMMUNICATIONS_META_API_TOKEN` | Per-Worker `Individual Workers Editor` (`tupynambalucas-communications-meta`) + `Account Settings: Read` + `Zone: Workers Routes Write, Zone Read` |
 | Local AI Agent MCP (`plugin-cloudflare`) | `agent-mesh` *(local only)* | `ops-agent-mesh-mcp-cloudflare` | `cfat_*` | *(Never stored in GitHub Actions)* | Scoped operational permissions for Email Routing/Sending, DNS, Workers/R2 inspection — **never** `Account API Tokens Write` |
 
 ---
@@ -30,7 +30,7 @@ Reference guide for `cloudflare-api-token-architect` based on official Cloudflar
 
 ## 3. Rotation & Zero-Downtime Migration Checklist
 
-1. Create the new atomic `cfat_*` token with an explicit expiration (`180` days recommended) and save it in Infisical.
+1. Create the new atomic `cfat_*` token with an explicit expiration (`90` to `180` days recommended) and save it in Infisical (`Platform Infrastructure` `/communications/*` or `Organization & Identity` `/portal`).
 2. Add the service-scoped GitHub Actions secret (`CLOUDFLARE_<CONTEXT>[_<COMPONENT>]_API_TOKEN`) to the target repository or protected `production` Environment.
 3. Update the workflow to prefer the atomic secret (`secrets.CLOUDFLARE_<CONTEXT>[_<COMPONENT>]_API_TOKEN`).
 4. Trigger `workflow_dispatch` and confirm green deployment.
