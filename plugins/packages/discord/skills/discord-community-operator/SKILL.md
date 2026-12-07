@@ -12,7 +12,7 @@ Use this skill when operating public community spaces, roles, moderation, or gui
 - **`roles`**: `discord_list_roles`, `discord_create_role`, `discord_edit_role`, `discord_assign_role`, `discord_remove_role` (blocks `ADMINISTRATOR` and `MANAGE_GUILD` by default).
 - **`community`**: `discord_read_messages`, `discord_send_message`, `discord_create_thread`, `discord_list_scheduled_events`, `discord_create_scheduled_event`, `discord_create_invite`.
 - **`moderation`**: `discord_list_automod_rules`, `discord_timeout_member`, `discord_bulk_delete_messages` (`dryRun: true` default).
-- **`commands`**: `discord_list_app_commands`, `discord_upsert_app_command`, `discord_delete_app_command` (`dryRun: true` default) for `tupynambalucas-discord` Worker slash commands (`/drift`, `/status`, `/pr`).
+- **`commands`**: `discord_list_app_commands`, `discord_upsert_app_command`, `discord_delete_app_command` (`dryRun: true` default) for `tupynambalucas-communications-discord` Worker slash commands (`/drift`, `/status`, `/pr`).
 
 ## Guardrails
 

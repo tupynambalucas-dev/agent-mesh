@@ -24,7 +24,7 @@ Use this skill to manage the hybrid `tupynambalucas.dev` Discord server (public 
 2. Create private `Operations` via `discord_create_category` with `denyEveryoneView: true` only if missing.
 3. For each missing operational channel, call `discord_create_channel` (`type: 0`) with `parentId` set to `Operations`.
 4. Run `discord_list_webhooks` and create missing webhooks via `discord_create_webhook` (no `clyde`/`discord` in name).
-5. Store generated webhook URLs in Infisical (`/communications/notifications`) and Cloudflare Worker Secrets (`tupynambalucas-notifications`) without echoing plaintext secrets.
+5. Store generated webhook URLs in Infisical (`/communications/notifications`) and Cloudflare Worker Secrets (`tupynambalucas-communications-notifications`) without echoing plaintext secrets.
 
 ## Guardrails
 
