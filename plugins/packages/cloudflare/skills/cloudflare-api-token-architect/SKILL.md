@@ -30,10 +30,9 @@ Map every deployable Cloudflare project and API token deterministically from its
 
 ## 3. Per-Worker Least-Privilege Scoping (Cloudflare 2026 Model)
 
-- For **existing Workers**: assign **`Individual Worker (<worker-name>) -> Editor`** (allows `wrangler deploy`, `wrangler secret put`, `observability`, and bindings without create/delete rights on other Workers).
-- Add **`Account -> Account Settings: Read`**, **`Zone (<domain>) -> Workers Routes: Edit`**, and **`Zone (<domain>) -> Zone: Read`** when Custom Domains or Routes are declared.
-- Add **`Account -> Workflows: Edit`** ONLY for Workers declaring `workflows` in `wrangler.jsonc` (e.g., `tupynambalucas-identity-portal`).
-- **Custom Domain fallback**: if `wrangler deploy` returns HTTP `403` (`code 10000`) on a Custom Domain with Per-Worker scope, widen only that Worker policy to `Workers product -> Editor` while keeping the token dedicated to that single service.
+- For **existing Workers**: assign **`Individual Worker (<worker-name>) -> Individual Workers Editor`** (allows `wrangler deploy`, `wrangler secret put`, `observability`, bindings, and Worker-bound **Cloudflare Workflows** via `PUT /accounts/{account_id}/workflows/{workflow_name}` without create/delete rights on other Workers; no separate `Workflows` permission exists in the 2026 Cloudflare UI).
+- Add **`Account -> Account Settings: Read`** *(never `Write`)*, **`Zone (<domain>) -> Workers Routes: Write` (`Edit`)**, and **`Zone (<domain>) -> Zone: Read`** when Custom Domains or Routes are declared.
+- **Expiration & IP Filtering**: set `90` to `180` days expiration and leave Client IP Filtering disabled (`All IP addresses allowed`) for GitHub Actions.
 
 ## 4. References
 
