@@ -30,10 +30,12 @@ stateDiagram-v2
    - Whenever an agent executes only part of a plan (for example, Phase 1 out of 4), the agent MUST update `roadmap.md` before ending the turn:
      - Mark finished checkboxes `- [x]` with commit/PR/test references.
      - Append a timestamped row to the **Registro Incremental de Execucao** table stating the exact next step.
+   - **Manual Actions Pruning Guard**: Whenever a manual action is completed, **REMOVE** that completed section and its checkboxes from `manual-actions.md` so the file always stays clean with **only still-pending manual actions**, promoting its completion history and forensic evidence to `roadmap.md` and `report.md`.
 3. **Completion Guard (`pending/ -> completed/`)**:
    - A plan folder MUST NOT be moved to `completed/` until:
      1. Every actionable checkbox in `roadmap.md` is `[x]` (or explicitly marked canceled with rationale).
-     2. `report.md` is authored inside `<plan-slug>/` containing verifiable test/build/API evidence.
+     2. `manual-actions.md` contains zero remaining checkboxes (`0` `- [ ]` and `0` `- [x]`) and explicitly declares `"Nenhuma acao manual pendente."`.
+     3. `report.md` is authored inside `<plan-slug>/` containing verifiable test/build/API evidence.
    - Move the **entire `<plan-slug>/` directory** into `<target-repo>/.agents/plans/completed/<plan-slug>/` so plans, roadmaps, manual actions, and execution reports stay permanently co-located.
 4. **Supersession Guard (`pending|completed -> superseded/`)**:
    - When consolidating fragmented plans or retiring obsolete drafts, move the old files/folders to `<target-repo>/.agents/plans/superseded/` rather than leaving stale drafts in `pending/`.

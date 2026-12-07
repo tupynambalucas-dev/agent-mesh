@@ -123,6 +123,23 @@ function main() {
     }
   }
 
+  // Enforce lean pending-only manual-actions.md (completed manual actions must be pruned to roadmap.md/report.md)
+  if ((inferredState === 'pending' || inferredState === 'completed') && mdFiles.includes('manual-actions.md')) {
+    const manualTxt = fs.readFileSync(path.join(resolvedPlanDir, 'manual-actions.md'), 'utf8');
+    const completedManual = (manualTxt.match(/^\s*-\s*\[[xX]\]/gm) || []).length;
+    if (completedManual > 0) {
+      errors.push(
+        `manual-actions.md contains ${completedManual} completed checkbox(es) ('- [x]'). Remove completed manual actions from manual-actions.md and promote their history to roadmap.md/report.md.`
+      );
+    }
+    if (inferredState === 'completed') {
+      const pendingManual = (manualTxt.match(/^\s*-\s*\[\s\]/gm) || []).length;
+      if (pendingManual > 0) {
+        errors.push(`Completed plan still contains ${pendingManual} unchecked pending item(s) in manual-actions.md.`);
+      }
+    }
+  }
+
   // Verify roadmap completion if state is completed
   if (inferredState === 'completed' && mdFiles.includes('roadmap.md')) {
     const roadmapTxt = fs.readFileSync(path.join(resolvedPlanDir, 'roadmap.md'), 'utf8');

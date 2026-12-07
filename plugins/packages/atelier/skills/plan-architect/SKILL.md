@@ -11,7 +11,7 @@ Governs Spec-Driven Development (SDD) plan suites inside `<target-repo>/.agents/
 Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (never loose files or root `plans/`) containing these mandatory special artifacts:
 - `README.md`: Master blueprint, Mermaid architecture diagram, quantitative baseline, and Suite Catalog.
 - `01-*.md`, `02-*.md`, ...: Ordered technical modules in execution sequence.
-- **`manual-actions.md`**: Dedicated Human-in-the-Loop runbook (UI, OAuth, GitHub Settings, vault steps, or explicit declaration of zero manual steps). MUST be kept updated whenever manual steps are added or completed.
+- **`manual-actions.md`**: Dedicated Human-in-the-Loop runbook containing **exclusively still-pending manual actions** (UI, OAuth, GitHub Settings, vault steps). Whenever a manual action is completed, **REMOVE** it from `manual-actions.md` and promote its history/evidence to `roadmap.md` and `report.md` (never leave `- [x]` or strikethrough finished steps in `manual-actions.md`). When zero manual actions remain, state explicitly: `"Nenhuma acao manual pendente."`.
 - **`roadmap.md`**: Living phased checklist (`- [ ]` / `- [x]`) + incremental execution log table. MUST be updated after EVERY completed phase or turn across sessions.
 - **`report.md`**: Robust technical execution report (architecture verdict, implemented subsystems, PR/CI/test matrix, forensic terminal evidence, token/perf deltas, and remaining manual actions). MUST be generated as a living checkpoint whenever automated phases finish and finalized before moving the suite from `pending/` to `completed/`.
 
@@ -22,8 +22,8 @@ Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (never lo
 
 ## 3. Lifecycle Workflows & Validation
 1. **Create (`pending/`)**: Read [references/suite-templates.md](./references/suite-templates.md), author `README.md`, `01-*.md`, `manual-actions.md`, `roadmap.md`, sync Dual-Storage, and run validator.
-2. **Execute & Checkpoint**: Update `roadmap.md` after every phase; when all automated phases finish, generate/update `report.md` and `manual-actions.md`, then sync Dual-Storage.
-3. **Finalize (`completed/`)**: Once 100% of `roadmap.md` and `manual-actions.md` are `[x]` and `report.md` is finalized, move `<plan-slug>/` to `completed/`, sync Dual-Storage, and validate with `--state completed`.
+2. **Execute & Checkpoint**: Update `roadmap.md` after every phase; whenever a manual action finishes, **remove it from `manual-actions.md`** and record its completion evidence in `roadmap.md` + `report.md`, then sync Dual-Storage.
+3. **Finalize (`completed/`)**: Once 100% of `roadmap.md` is `[x]`, `manual-actions.md` has zero pending actions (`0` checkboxes, declaring `"Nenhuma acao manual pendente."`), and `report.md` is finalized, move `<plan-slug>/` to `completed/`, sync Dual-Storage, and validate with `--state completed`.
 4. **Supersede (`superseded/`)**: Move obsolete plans to `superseded/` and record lineage.
 
 Validate every mutation with:
