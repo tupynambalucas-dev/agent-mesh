@@ -151,14 +151,14 @@ Checklist sequencial e rastreabilidade incremental de execucao. Deve ser atualiz
 
 ## 4. Dedicated `manual-actions.md` Template
 
-Always separate human-in-the-loop operations from automated agent tasks.
+Always separate human-in-the-loop operations from automated agent tasks. **Pruning Rule:** Keep `manual-actions.md` strictly clean — whenever a manual action is completed, **remove** it from `manual-actions.md` and move its evidence/history to `roadmap.md` and `report.md` (never leave `- [x]` completed items in `manual-actions.md`).
 
 ```markdown
-# Acoes Manuais do Mantenedor (`<plan-slug>`)
+# Acoes Manuais Pendentes do Mantenedor (`<plan-slug>`)
 
-Runbook dedicado exclusivamente as acoes que exigem intervencao manual do mantenedor (paineis web com 2FA/Sudo Mode, autorizacoes OAuth, cadastro de segredos em cofres externos ou confirmacoes destrutivas).
+Runbook enxuto contendo **exclusivamente as acoes manuais ainda pendentes** (paineis web com 2FA/Sudo Mode, autorizacoes OAuth, cadastro de segredos em cofres externos ou confirmacoes destrutivas). Todas as etapas ja concluidas devem ser removidas deste documento e registradas no historico de [roadmap.md](./roadmap.md) e [report.md](./report.md).
 
-*(Caso o plano seja 100% automatizado, registre explicitamente: "Nenhuma acao manual necessaria neste plano.")*
+*(Caso nao restem acoes manuais pendentes, substitua o corpo por: "Nenhuma acao manual pendente.")*
 
 ---
 
