@@ -61,46 +61,83 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 
 ---
 
-## 4. Configuration & Token Provisioning
+## 4. Prerequisites & Required Installations
 
-| Variable | Required | Description |
-| :--- | :--- | :--- |
-| `CLOUDFLARE_API_TOKEN` | Recommended (unattended auth) | Cloudflare **Account API Token (`cfat_*`)** (requires `Account -> Account Settings -> Read`) or **User API Token (`cfut_*`)** (requires **both** `User -> User Details -> Read` and `Account -> Account Settings -> Read`). Global API Keys (`cfk_*`) and **Client IP Address Filtering** are unsupported. |
-| `CLOUDFLARE_ACCOUNT_ID` | Optional | Default Cloudflare Account ID for `cf` CLI, Wrangler, and multi-account `execute()` calls. |
-| `CLOUDFLARE_MCP_URL` | Optional | Remote MCP endpoint override (defaults to `https://mcp.cloudflare.com/mcp`). |
-| `CLOUDFLARE_CODE_MODE` | Optional | Set to `false` to disable Code Mode and expose ~3,000 direct forge tools (`?codemode=false`). Defaults to `true`. |
-| `MESH_PROFILE` | Optional | Set to `cluster` (or `CORTEX_GATEWAY_ENABLED=true`) to route via Cortex Gateway; defaults to `local` native Streamable HTTP bridge. |
-| `CORTEX_GATEWAY_URL` | Optional | Envoy AgentGateway cluster URL (defaults to `http://localhost:8080`). |
+Before using `@tupynambalucas-dev/plugin-cloudflare` locally, install the required toolchain on your workstation (Windows host or corporate WSL2 distribution):
 
-### Installing the Official `cf` CLI (Fallback & Tier-2 Token Admin)
+| Tool | Minimum Version | Required For | Official Installation Command |
+| :--- | :---: | :--- | :--- |
+| **Node.js** | `>= 22.18` | Running `scripts/launcher.cjs`, `cf` CLI, and `wrangler` *(Bun is unsupported for `cloudflare.config.ts`)* | `winget install OpenJS.NodeJS.LTS` *(or WSL2 `foundation` base image)* |
+| **Cloudflare CLI (`cf`)** | `>= 0.15` | Level-2 fallback CLI, `cloudflare.config.ts` projects, and Tier-2 Admin Token lifecycle (`cf accounts tokens *`) | `npm install --global cf && cf telemetry disable` *(NEVER install `cf` via Scoop/Chocolatey — collides with Cloud Foundry CLI)* |
+| **Infisical CLI (`infisical`)** | `>= 0.31` | Zero-leak secret resolution (`launcher.cjs` fallback) and Tier-2 break-glass injection (`/admin/cloudflare`) | `scoop install infisical` *(Windows)* or official `.deb` repo *(WSL2)* |
+| **GitHub CLI (`gh`)** | `>= 2.60` | Piping newly created/rolled `ci-*` tokens directly to repository secrets (`gh secret set`) without plaintext echo | `scoop install gh` *(Windows)* or `apt install gh` *(WSL2)* |
+| **Wrangler (`wrangler`)** | `>= 4.x` *(project devDep)* | Level-3 legacy CLI for existing `wrangler.{jsonc,json,toml}` Workers (`dev`, `deploy`, `tail`, `secret put`) | Installed per project via `pnpm install` *(invoke with `pnpm exec wrangler`)* |
 
-Install Cloudflare's official `cf` CLI globally via npm (requires Node.js `>= 22.18`; never install `cf` via Scoop or Chocolatey due to naming collision with Cloud Foundry CLI):
+---
+
+## 5. Step-by-Step Setup & Usage Guide
+
+### Step 1: Install and Verify the Local Toolchain
+
+Run the commands below once on your workstation to install the official Cloudflare CLI (which exposes both `cf` and `cloudflare` binaries) and disable anonymous telemetry:
 
 ```bash
 npm install --global cf
 cf telemetry disable
 cf --version
+cloudflare --version
 ```
 
-### Recommended `CLOUDFLARE_API_TOKEN` Permissions (Tier 1 High-Freedom MCP: `ops-agent-mesh-mcp-cloudflare`)
+> [!NOTE]
+> If another binary named `cf` (such as Cloud Foundry CLI) already exists earlier in your `PATH`, invoke **`cloudflare`** instead — both commands run the exact same official Cloudflare CLI.
+
+### Step 2: Configure Tier-1 Everyday MCP Credentials (`ops-agent-mesh-mcp-cloudflare`)
+
+The sovereign launcher (`scripts/launcher.cjs`) resolves credentials automatically in three tiers: process environment -> ancestor `.env` -> Infisical CLI fallback.
+
+1. Create a Cloudflare **Account API Token (`cfat_*`)** named **`ops-agent-mesh-mcp-cloudflare`** (`90 days` expiration, **Client IP Address Filtering: OFF**) with the High-Freedom Operational permissions below:
 
 | Scope | Permission | Level |
 | :--- | :--- | :--- |
-| **Account** | `Account Settings`, `Account Analytics`, `Audit Logs` | `Read` |
+| **Account (`Entire account`)** | `Account Settings`, `Account Analytics`, `Audit Logs` | `Read` |
 | **Account** | `Workers Scripts`, `Workers Observability`, `Cloudflare Pages`, `Queues`, `Workers R2 Storage`, `D1`, `Workers KV Storage` | `Edit` |
 | **Account** | `Email Sending`, `Email Routing Addresses`, `Access: Apps and Policies`, `Cloudflare Tunnel` | `Edit` |
-| **Zone** | `Zone` | `Read` |
+| **Zone (`All zones` or target domain)** | `Zone` | `Read` |
 | **Zone** | `Zone Settings`, `DNS`, `Workers Routes`, `Email Routing Rules`, `SSL and Certificates`, `Zone WAF` | `Edit` |
 | **Zone** | `Cache Purge` | `Purge` |
 
+2. Save `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in Infisical (`Agent Mesh & AI Tooling` -> `/cloudflare`) and/or your git-ignored local `org/.env`.
+
 > [!CAUTION]
-> Never grant `Account API Tokens: Write`, `Account Members: Write`, `Billing: Write`, or `Account Settings: Write` to everyday `ops-*` tokens. Isolate `Account API Tokens: Write` strictly in Tier 2 (`admin-org-cloudflare-tokens`, `30 days`, Infisical `Organization & Identity` `/admin/cloudflare` primary; `cf --profile org-admin` OAuth fallback).
+> **Hard Security Ceiling (Never Grant to Tier-1 `ops-*` Tokens):** Never grant `Account API Tokens: Write`, `Account Members: Write`, `Super Administrator`, `Billing: Write`, or `Account Settings: Write` to `ops-agent-mesh-mcp-cloudflare`. Global API Keys (`cfk_*`) and Client IP Address Filtering are also unsupported by `https://mcp.cloudflare.com/mcp`.
 
----
+### Step 3: Configure Tier-2 Org Admin Token Management (Optional — Org Admins Only)
 
-## 5. Usage & Activation
+To create, inspect, edit policies (e.g., resolving Workflows `code: 10105`), roll, or revoke Cloudflare Account API Tokens from the terminal via `cloudflare-token-admin-operator`:
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+1. **Primary Mode (Infisical-First Break-Glass — Recommended)**:
+   - Create an Account API Token named **`admin-org-cloudflare-tokens`** (`cfat_*`, **`30 days`** expiration, IP Filtering `OFF`) with **only** `Account -> Account API Tokens: Write`, `Account -> Account Settings: Read`, and `Zone (All zones) -> Zone: Read`.
+   - Save `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` **exclusively** in Infisical project **`Organization & Identity`** (`tupynambalucas-org`, project ID `f61e132a-5c83-4ef1-92af-52c469acecf5`) -> `prod` -> `/admin/cloudflare` *(never in `.env` or GitHub Actions)*.
+   - Run admin commands on-demand:
+     ```bash
+     infisical run --projectId f61e132a-5c83-4ef1-92af-52c469acecf5 --env prod --path /admin/cloudflare -- cf accounts tokens list
+     ```
+2. **Fallback Mode (Interactive OAuth Profile)**:
+   - Because ambient `CLOUDFLARE_API_TOKEN` overrides `--profile`, run inside a clean subshell without `CLOUDFLARE_API_TOKEN`:
+     ```bash
+     # Bash / WSL2
+     env -u CLOUDFLARE_API_TOKEN cf auth create org-admin
+     env -u CLOUDFLARE_API_TOKEN cf --profile org-admin accounts tokens list
+     ```
+     ```powershell
+     # Windows PowerShell
+     powershell -NoProfile -Command "Remove-Item Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue; cf auth create org-admin"
+     powershell -NoProfile -Command "Remove-Item Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue; cf --profile org-admin accounts tokens list"
+     ```
+
+### Step 4: Activate the Plugin in Your AI Harness
+
+#### Antigravity (`agy`) — External Repositories (Umbrella Package)
 
 ```json
 {
@@ -113,7 +150,7 @@ cf --version
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+#### Antigravity (`agy`) — Meta-Repository Root (`org`)
 
 ```json
 {
@@ -123,11 +160,31 @@ cf --version
 }
 ```
 
-### Claude Code
+#### Claude Code
 
 ```bash
 /plugin install cloudflare@tupynambalucas-dev
 ```
+
+### Step 5: Verify Setup and Operate with the 3-Level Fallback Ladder
+
+| Level | Tool | When to Use | Quick Verification |
+| :---: | :--- | :--- | :--- |
+| **1 (Primary)** | **Code Mode MCP** (`https://mcp.cloudflare.com/mcp`) | Multi-step Cloudflare REST/GraphQL inspection, Email Routing/Sending, DNS, Workers V2 tags/renames | Call `whoami` -> returns `account:<ACCOUNT_ID>` |
+| **2 (Fallback & Admin)** | **`cf` CLI** (`cf` / `cloudflare`) | MCP fallback, `cloudflare.config.ts` projects, and Tier-2 Token Admin (`cloudflare-token-admin-operator`) | `cf schema accounts tokens create` and `--dry-run` |
+| **3 (Legacy Workers)** | **`wrangler`** | Existing `wrangler.{jsonc,json,toml}` Workers (`dev`, `deploy`, `tail`, `secret put`) — never run `cf deploy` before `cf migrate` | `pnpm exec wrangler --version` |
+
+### Environment Variables Reference
+
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `CLOUDFLARE_API_TOKEN` | Recommended (unattended auth) | Tier-1 **Account API Token (`cfat_*`)** (requires `Account -> Account Settings -> Read`) or **User API Token (`cfut_*`)** (only for products incompatible with `cfat_*`, such as Turnstile/Registrar). |
+| `CLOUDFLARE_ACCOUNT_ID` | Optional | Default Cloudflare Account ID for `cf` CLI, Wrangler, and multi-account `execute()` calls. |
+| `CF_SEND_TELEMETRY` | Recommended (`false`) | Disables anonymous `cf` CLI usage telemetry in local shells and CI workflows. |
+| `CLOUDFLARE_MCP_URL` | Optional | Remote MCP endpoint override (defaults to `https://mcp.cloudflare.com/mcp`). |
+| `CLOUDFLARE_CODE_MODE` | Optional | Set to `false` to disable Code Mode and expose ~3,000 direct tools (`?codemode=false`). Defaults to `true`. |
+| `MESH_PROFILE` | Optional | Set to `cluster` (or `CORTEX_GATEWAY_ENABLED=true`) to route via Cortex Gateway; defaults to `local` native Streamable HTTP bridge. |
+| `CORTEX_GATEWAY_URL` | Optional | Envoy AgentGateway cluster URL (defaults to `http://localhost:8080`). |
 
 ---
 
