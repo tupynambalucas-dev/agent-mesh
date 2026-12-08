@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "github-releases": {
+    "releases": {
       "type": "stdio",
       "command": "node",
       "args": ["./scripts/launcher.cjs", "github-delivery"]

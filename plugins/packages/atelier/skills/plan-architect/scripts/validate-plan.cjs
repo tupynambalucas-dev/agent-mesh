@@ -24,7 +24,7 @@ function parseArgs(argv) {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--state' && args[i + 1]) {
       state = args[++i];
-    } else if (args[i] === '--brain' && args[i + 1]) {
+    } else if ((args[i] === '--brain' || args[i] === '--mirror') && args[i + 1]) {
       brainDir = args[++i];
     } else if (!args[i].startsWith('--') && !planDir) {
       planDir = args[i];
@@ -84,7 +84,7 @@ function main() {
 
   // Required files for pending and completed suites
   if (inferredState === 'pending' || inferredState === 'completed') {
-    const requiredFiles = ['README.md', 'roadmap.md', 'manual-actions.md'];
+    const requiredFiles = ['README.md', 'decisions.md', 'roadmap.md', 'manual-actions.md'];
     if (inferredState === 'completed') {
       requiredFiles.push('report.md');
     }
@@ -136,6 +136,24 @@ function main() {
       const pendingManual = (manualTxt.match(/^\s*-\s*\[\s\]/gm) || []).length;
       if (pendingManual > 0) {
         errors.push(`Completed plan still contains ${pendingManual} unchecked pending item(s) in manual-actions.md.`);
+      }
+    }
+  }
+
+  // Enforce decisions.md cross-references to numbered modules and completion status
+  if ((inferredState === 'pending' || inferredState === 'completed') && mdFiles.includes('decisions.md')) {
+    const decisionsTxt = fs.readFileSync(path.join(resolvedPlanDir, 'decisions.md'), 'utf8');
+    const declaresNone = /nenhuma\s+decisao\s+pendente/i.test(decisionsTxt);
+    const refsNumberedModule = /\]\(\.\/\d{2}-[^)]+\.md(?:#[^)]+)?\)/.test(decisionsTxt);
+    if (!declaresNone && !refsNumberedModule) {
+      errors.push(
+        "decisions.md must cross-reference at least one numbered technical module ('./01-*.md') or explicitly declare 'Nenhuma decisao pendente.'."
+      );
+    }
+    if (inferredState === 'completed') {
+      const pendingDecisions = (decisionsTxt.match(/^\s*-\s*\[\s\]/gm) || []).length;
+      if (pendingDecisions > 0) {
+        errors.push(`Completed plan still contains ${pendingDecisions} unchecked pending decision(s) in decisions.md.`);
       }
     }
   }
