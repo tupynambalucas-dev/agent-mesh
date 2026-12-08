@@ -22,7 +22,10 @@ const MAX_LINES = 450;
 // Organization-authored local skills preserved across upstream syncs
 const LOCAL_SKILLS = new Set([
   'cloudflare-mcp-operator',
-  'cloudflare-email-sending-operator'
+  'cloudflare-email-sending-operator',
+  'cloudflare-email-routing-operator',
+  'cloudflare-api-token-architect',
+  'cloudflare-token-admin-operator'
 ]);
 
 const ALLOWED_FRONTMATTER_KEYS = new Set([

@@ -5,9 +5,10 @@ Authoritative Brazilian Portuguese (`pt-BR`) templates for every file inside `<t
 ## Contents
 - [1. Master `README.md` Template](#1-master-readmemd-template)
 - [2. Numbered Technical Specification (`01-*.md`) Template](#2-numbered-technical-specification-01-md-template)
-- [3. Living `roadmap.md` Template](#3-living-roadmapmd-template)
-- [4. Dedicated `manual-actions.md` Template](#4-dedicated-manual-actionsmd-template)
-- [5. Post-Execution `report.md` Template](#5-post-execution-reportmd-template)
+- [3. Dedicated `decisions.md` Template](#3-dedicated-decisionsmd-template)
+- [4. Living `roadmap.md` Template](#4-living-roadmapmd-template)
+- [5. Dedicated `manual-actions.md` Template](#5-dedicated-manual-actionsmd-template)
+- [6. Post-Execution `report.md` Template](#6-post-execution-reportmd-template)
 
 ---
 
@@ -55,6 +56,7 @@ flowchart TD
 | :-: | :--- | :--- | :--- |
 | **01** | [01 - Diagnostico e Estado Atual](./01-diagnostico-e-estado-atual.md) | Auditoria do codigo atual, lacunas e pre-requisitos. | Antes de iniciar qualquer alteracao |
 | **02** | [02 - Especificacao Tecnica](./02-especificacao-tecnica.md) | Contratos, schemas, APIs e implementacao detalhada. | Durante a codificacao |
+| **D** | [Registro de Decisoes Arquiteturais (`decisions.md`)](./decisions.md) | Decisoes tecnicas, de seguranca e operacionais a tomar, com links para os modulos respectivos. | Antes de iniciar fases bloqueadas |
 | **M** | [Acoes Manuais do Mantenedor](./manual-actions.md) | Passos obrigatorios em paineis web, OAuth ou cofres de segredos. | Etapas Human-in-the-Loop |
 | **R** | [Roadmap Vivo de Execucao](./roadmap.md) | Checklist sequencial atualizado apos cada etapa concluida. | A cada turno de execucao |
 | **F** | [Relatorio de Execucao](./report.md) *(gerado ao concluir)* | Evidencias finais, PRs, testes e encerramento antes de mover para `completed/`. | Ao finalizar 100% do plano |
@@ -109,7 +111,43 @@ sequenceDiagram
 
 ---
 
-## 3. Living `roadmap.md` Template
+## 3. Dedicated `decisions.md` Template
+
+Always consolidate open architectural, security, and operational decisions into a single `decisions.md` artifact, explicitly cross-referencing the respective numbered technical modules (`./01-*.md`, `./02-*.md`, etc.) that detail each option.
+
+```markdown
+# Registro de Decisoes a Tomar (`<plan-slug>`)
+
+Documento dedicado exclusivamente as **decisoes arquiteturais, de seguranca e operacionais** que precisam ser ratificadas pelo mantenedor durante a execucao do plano `<plan-slug>`. Cada decisao referencia diretamente os artefatos tecnicos respectivos que fundamentam as opcoes e tradeoffs.
+
+*(Caso nao existam decisoes em aberto, substitua o corpo por: "Nenhuma decisao pendente.")*
+
+---
+
+## 1. Matriz Resumo de Decisoes
+
+| ID | Decisao | Status | Artefato Tecnico de Referencia | Opcao Recomendada | Impacto / Bloqueia |
+| :-: | :--- | :---: | :--- | :--- | :--- |
+| **D-01** | [Titulo curto da decisao] | `Pendente` | [01 - Modulo Respectivo](./01-modulo-respectivo.md) | Opcao A (Recomendada) | Fase 1 |
+
+---
+
+## 2. Detalhamento das Decisoes
+
+### D-01: [Titulo Claro da Decisao]
+- **Status**: `Pendente` *(alterar para `Decidida` ou `Adiada` com data apos confirmacao)*
+- **Artefatos Relacionados**: [01 - Modulo Respectivo](./01-modulo-respectivo.md), [manual-actions.md](./manual-actions.md)
+- **Contexto**: Descricao objetiva do dilema tecnico ou de seguranca que exige definicao.
+- **Opcoes Avaliadas**:
+  1. **Opcao A (Recomendada)**: Descricao, pros e contras objetivos.
+  2. **Opcao B**: Alternativa viavel e tradeoffs.
+- **Definicao**:
+  - [ ] Decisao D-01 ratificada pelo mantenedor *(registrar escolha e data abaixo ao aprovar)*.
+```
+
+---
+
+## 4. Living `roadmap.md` Template
 
 Update this file at the end of EVERY turn where any task or phase is executed.
 
@@ -149,7 +187,7 @@ Checklist sequencial e rastreabilidade incremental de execucao. Deve ser atualiz
 
 ---
 
-## 4. Dedicated `manual-actions.md` Template
+## 5. Dedicated `manual-actions.md` Template
 
 Always separate human-in-the-loop operations from automated agent tasks. **Pruning Rule:** Keep `manual-actions.md` strictly clean — whenever a manual action is completed, **remove** it from `manual-actions.md` and move its evidence/history to `roadmap.md` and `report.md` (never leave `- [x]` completed items in `manual-actions.md`).
 
@@ -188,7 +226,7 @@ Runbook enxuto contendo **exclusivamente as acoes manuais ainda pendentes** (pai
 
 ---
 
-## 5. Robust Living & Post-Execution `report.md` Template
+## 6. Post-Execution `report.md` Template
 
 Author a living `report.md` inside `pending/<plan-slug>/report.md` whenever automated phases pause for human-in-the-loop manual steps, and finalize it (`Status Final: Concluido e Verificado`) immediately before moving the suite to `completed/<plan-slug>/`. Reports MUST explain the actual implemented capabilities in deep technical detail (endpoints, bindings, security controls, contracts, and operational flows) — never produce a superficial summary.
 

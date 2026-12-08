@@ -6,7 +6,7 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 
 ## 1. Overview
 
-`@tupynambalucas-dev/plugin-cloudflare` combines 24 curated upstream Cloudflare engineering skills (adapted from `cloudflare/skills` under `Apache-2.0` to pass strict 24 KB / 500-line progressive-disclosure validation) plus 2 organization-authored local skills (`cloudflare-mcp-operator`, `cloudflare-email-sending-operator`) with a sovereign zero-leak authentication bridge (`scripts/launcher.cjs`) to Cloudflare's Code Mode MCP server (`https://mcp.cloudflare.com/mcp`), exposing over 2,500 Cloudflare API endpoints in ~1,000 context tokens.
+`@tupynambalucas-dev/plugin-cloudflare` combines 24 curated upstream Cloudflare engineering skills (adapted from `cloudflare/skills` under `Apache-2.0` to pass strict 24 KB / 500-line progressive-disclosure validation) plus 5 organization-authored local skills (`cloudflare-mcp-operator`, `cloudflare-email-sending-operator`, `cloudflare-email-routing-operator`, `cloudflare-api-token-architect`, `cloudflare-token-admin-operator`) with a sovereign zero-leak authentication bridge (`scripts/launcher.cjs`) to Cloudflare's Code Mode MCP server (`https://mcp.cloudflare.com/mcp`), exposing over 2,500 Cloudflare API endpoints in ~1,000 context tokens alongside official `cf` CLI fallback and Tier-2 admin token workflows.
 
 ---
 
@@ -34,6 +34,9 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 | [**`k2`**](./skills/k2/SKILL.md) | Durable K2 event streams with HTTP/Worker producers and subscription consumers. |
 | [**`cloudflare-email-service`**](./skills/cloudflare-email-service/SKILL.md) | Transactional Email Sending, Email Routing, and inbound Email Workers. |
 | [**`cloudflare-email-sending-operator`**](./skills/cloudflare-email-sending-operator/SKILL.md) | Domain onboarding, SPF/DKIM/DMARC DNS verification, transactional dispatch, quotas, and suppression management for Cloudflare Email Sending via Code Mode MCP and Wrangler. |
+| [**`cloudflare-email-routing-operator`**](./skills/cloudflare-email-routing-operator/SKILL.md) | Managing Cloudflare Email Routing rules, catch-all rules, destination addresses, and subaddressing via Code Mode MCP. |
+| [**`cloudflare-api-token-architect`**](./skills/cloudflare-api-token-architect/SKILL.md) | Enterprise Cloudflare API token naming (`ci-`, `ops-`, `admin-`, `app-`, `audit-`), Per-Worker/Workflows scopes, and GitHub/Infisical mapping. |
+| [**`cloudflare-token-admin-operator`**](./skills/cloudflare-token-admin-operator/SKILL.md) | Org Admin lifecycle management of Account API Tokens (`create`, `update`, `roll`, `delete`) via `cf` CLI using 2-Tier Infisical-first (`/admin/cloudflare`) with OAuth fallback and zero-leak piping. |
 | [**`cloudflare-mcp-operator`**](./skills/cloudflare-mcp-operator/SKILL.md) | Code Mode API MCP execution (`search`, `execute`, `docs`, `whoami`), Email Routing/Sending REST automation, and token permission diagnostics. |
 | [**`turnstile-spin`**](./skills/turnstile-spin/SKILL.md) | Implementing and validating Cloudflare Turnstile widgets and server-side Siteverify integration. |
 | [**`web-perf`**](./skills/web-perf/SKILL.md) | Auditing Core Web Vitals (FCP, LCP, TBT, CLS), render-blocking chains, and edge caching. |
@@ -69,19 +72,29 @@ Enterprise Antigravity and Claude Code domain plugin for Cloudflare platform arc
 | `MESH_PROFILE` | Optional | Set to `cluster` (or `CORTEX_GATEWAY_ENABLED=true`) to route via Cortex Gateway; defaults to `local` native Streamable HTTP bridge. |
 | `CORTEX_GATEWAY_URL` | Optional | Envoy AgentGateway cluster URL (defaults to `http://localhost:8080`). |
 
-### Recommended `CLOUDFLARE_API_TOKEN` Permissions (Workers + Email Service)
+### Installing the Official `cf` CLI (Fallback & Tier-2 Token Admin)
+
+Install Cloudflare's official `cf` CLI globally via npm (requires Node.js `>= 22.18`; never install `cf` via Scoop or Chocolatey due to naming collision with Cloud Foundry CLI):
+
+```bash
+npm install --global cf
+cf telemetry disable
+cf --version
+```
+
+### Recommended `CLOUDFLARE_API_TOKEN` Permissions (Tier 1 High-Freedom MCP: `ops-agent-mesh-mcp-cloudflare`)
 
 | Scope | Permission | Level |
 | :--- | :--- | :--- |
-| **Account** | `Account Settings` | `Read` |
-| **Account** | `Email Sending` | `Edit` |
-| **Account** | `Email Routing Addresses` | `Edit` |
-| **Account** | `Workers Scripts` | `Edit` |
-| **Zone** | `Email Routing Rules` | `Edit` |
-| **Zone** | `Zone Settings` | `Edit` |
-| **Zone** | `DNS` | `Edit` |
+| **Account** | `Account Settings`, `Account Analytics`, `Audit Logs` | `Read` |
+| **Account** | `Workers Scripts`, `Workers Observability`, `Cloudflare Pages`, `Queues`, `Workers R2 Storage`, `D1`, `Workers KV Storage` | `Edit` |
+| **Account** | `Email Sending`, `Email Routing Addresses`, `Access: Apps and Policies`, `Cloudflare Tunnel` | `Edit` |
 | **Zone** | `Zone` | `Read` |
-| **Zone** *(optional)* | `Analytics` | `Read` |
+| **Zone** | `Zone Settings`, `DNS`, `Workers Routes`, `Email Routing Rules`, `SSL and Certificates`, `Zone WAF` | `Edit` |
+| **Zone** | `Cache Purge` | `Purge` |
+
+> [!CAUTION]
+> Never grant `Account API Tokens: Write`, `Account Members: Write`, `Billing: Write`, or `Account Settings: Write` to everyday `ops-*` tokens. Isolate `Account API Tokens: Write` strictly in Tier 2 (`admin-org-cloudflare-tokens`, `30 days`, Infisical `Organization & Identity` `/admin/cloudflare` primary; `cf --profile org-admin` OAuth fallback).
 
 ---
 
