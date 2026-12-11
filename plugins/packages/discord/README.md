@@ -25,12 +25,18 @@ Sovereign Antigravity and Claude Code plugin for `tupynambalucas.dev` providing 
 2. **Configure Installation & Bot**:
    - Under **Installation**: enable **Guild Install** only (`User Install: OFF`).
    - Under **Bot**: set **Public Bot: OFF**, keep all 3 **Privileged Gateway Intents** (`Presence`, `Server Members`, `Message Content`) **OFF**, click **Reset Token**, and copy `DISCORD_BOT_TOKEN`.
-3. **Invite to `tupynambalucas.dev` with Canonical Full-Operations Bitfield (`19099617980151`)**:
-   - Grants 31 explicit control-plane permissions (`MANAGE_CHANNELS`, `MANAGE_GUILD`, `MANAGE_ROLES`, `MANAGE_WEBHOOKS`, `VIEW_AUDIT_LOG`, `VIEW_CHANNEL`, `SEND_MESSAGES`, `MANAGE_MESSAGES`, `EMBED_LINKS`, `ATTACH_FILES`, `READ_MESSAGE_HISTORY`, `ADD_REACTIONS`, `CREATE_INSTANT_INVITE`, `KICK_MEMBERS`, `BAN_MEMBERS`, `MODERATE_MEMBERS`, `MANAGE_NICKNAMES`, `MANAGE_GUILD_EXPRESSIONS`, `MANAGE_EVENTS`, `CREATE_EVENTS`, `MANAGE_THREADS`, `CREATE_PUBLIC_THREADS`, `CREATE_PRIVATE_THREADS`, `SEND_MESSAGES_IN_THREADS`, `USE_APPLICATION_COMMANDS`, `CONNECT`, `SPEAK`, `STREAM`, `MUTE_MEMBERS`, `DEAFEN_MEMBERS`, `MOVE_MEMBERS`) without granting blanket `Administrator`. Place the managed bot role directly below `Owner` in **Server Settings -> Roles** so it can reorder and assign all GitHub-mirrored team roles.
+3. **Invite Tier 1 Control Plane (`tupynambalucas-org-comms`) with Full-Authority Bitfield (`19099617980159`)**:
+   - Grants `ADMINISTRATOR` + 31 explicit governance permissions (`19099617980159`). `ADMINISTRATOR` is required by Discord REST API v10 `PATCH /guilds/{id}` to enable native `COMMUNITY` mode, bind `rules_channel_id`, and set guild description. Keep `tupynambalucas-org-comms` private (`Public Bot: OFF`, `Guild Install` only, zero Privileged Intents, isolated in Infisical `/communications/discord`) and place its managed role directly below `Owner` in **Server Settings -> Roles**. Modular Tier 2 (`tupynambalucas-org-community`, `19028852730944`) and Tier 3 (`tupynambalucas-org-ops`, `2147568640`) bots stay strictly least-privilege.
    ```text
-   https://discord.com/oauth2/authorize?client_id=<APPLICATION_ID>&permissions=19099617980151&integration_type=0&scope=bot%20applications.commands
+   https://discord.com/oauth2/authorize?client_id=<APPLICATION_ID>&permissions=19099617980159&integration_type=0&scope=bot%20applications.commands
    ```
-4. **Store Credentials**:
+4. **Dual Execution Mode (MCP Primary + Direct REST API v10 Fallback)**:
+   - **MCP (`@tupynambalucas-dev/mcp-discord`)**: 44 tools (`DISCORD_MCP_TOOLSETS=all`), including `discord_enable_community`, `discord_reorder_channels`, `discord_reorder_roles`, and `discord_rest_mutate`.
+   - **Direct REST API CLI (`./scripts/discord-api.mjs`)**: Zero-leak fallback when operating from terminal or batch scripts:
+     ```bash
+     node ./scripts/discord-api.mjs enable-community --rules 1580973582752682045 --updates 1580973568941105253 --description "Official engineering, operations, and community hub for tupynambalucas.dev."
+     ```
+5. **Store Credentials**:
    - Save `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID` in Infisical (`Platform Infrastructure` -> `/communications/discord` in `prod` and `dev`) and in your local gitignored `org/.env` (loaded automatically by `scripts/launcher.cjs`).
 
 ## Environment Variables

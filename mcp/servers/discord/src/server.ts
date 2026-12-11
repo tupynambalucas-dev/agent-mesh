@@ -299,7 +299,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     readOnly: false,
     definition: {
       name: 'discord_edit_guild',
-      description: 'Update guild-level settings (name, verificationLevel, systemChannelId, afkChannelId, afkTimeout, description). Requires MANAGE_GUILD.',
+      description: 'Update guild-level settings (name, description, features, rulesChannelId, publicUpdatesChannelId, preferredLocale, verificationLevel, systemChannelId, afkChannelId). Enabling COMMUNITY requires ADMINISTRATOR.',
       annotations: WRITE_ANNOTATIONS,
       inputSchema: {
         type: 'object',
@@ -307,6 +307,10 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           guildId: { type: 'string' },
           name: { type: 'string' },
           description: { type: ['string', 'null'] },
+          features: { type: 'array', items: { type: 'string' } },
+          rulesChannelId: { type: ['string', 'null'] },
+          publicUpdatesChannelId: { type: ['string', 'null'] },
+          preferredLocale: { type: 'string' },
           verificationLevel: { type: 'number', enum: [0, 1, 2, 3, 4] },
           defaultMessageNotifications: { type: 'number', enum: [0, 1] },
           explicitContentFilter: { type: 'number', enum: [0, 1, 2] },
@@ -326,12 +330,59 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         body: {
           ...(a.name !== undefined ? { name: stripUnicodeEmojis(String(a.name)) } : {}),
           ...(a.description !== undefined ? { description: a.description === null ? null : stripUnicodeEmojis(String(a.description)) } : {}),
+          ...(a.features !== undefined ? { features: a.features } : {}),
+          ...(a.rulesChannelId !== undefined ? { rules_channel_id: a.rulesChannelId } : {}),
+          ...(a.publicUpdatesChannelId !== undefined ? { public_updates_channel_id: a.publicUpdatesChannelId } : {}),
+          ...(a.preferredLocale !== undefined ? { preferred_locale: String(a.preferredLocale) } : {}),
           ...(a.verificationLevel !== undefined ? { verification_level: a.verificationLevel } : {}),
           ...(a.defaultMessageNotifications !== undefined ? { default_message_notifications: a.defaultMessageNotifications } : {}),
           ...(a.explicitContentFilter !== undefined ? { explicit_content_filter: a.explicitContentFilter } : {}),
           ...(a.systemChannelId !== undefined ? { system_channel_id: a.systemChannelId } : {}),
           ...(a.afkChannelId !== undefined ? { afk_channel_id: a.afkChannelId } : {}),
           ...(a.afkTimeout !== undefined ? { afk_timeout: a.afkTimeout } : {}),
+        },
+      });
+    },
+  },
+  {
+    toolset: 'ops',
+    readOnly: false,
+    definition: {
+      name: 'discord_enable_community',
+      description: 'Enable native Discord COMMUNITY mode with rules_channel_id, public_updates_channel_id, guild description (<=300 chars), and enterprise safety defaults. Requires ADMINISTRATOR on the bot.',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['rulesChannel', 'publicUpdatesChannel', 'description'],
+        properties: {
+          guildId: { type: 'string' },
+          rulesChannel: { type: 'string', description: 'Rules channel ID or fuzzy name' },
+          publicUpdatesChannel: { type: 'string', description: 'Private staff updates channel ID or fuzzy name' },
+          description: { type: 'string', description: 'Guild description (max 300 chars)' },
+          preferredLocale: { type: 'string' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      const rulesChannelId = await resolveChannelId(c, guildId, String(a.rulesChannel));
+      const publicUpdatesChannelId = await resolveChannelId(c, guildId, String(a.publicUpdatesChannel));
+      const guild = await c.request<{ features?: string[] }>({ method: 'GET', path: `/guilds/${guildId}` });
+      const features = Array.from(new Set([...(guild.features ?? []), 'COMMUNITY']));
+      return c.request({
+        method: 'PATCH',
+        path: `/guilds/${guildId}`,
+        reason: (a.reason as string | undefined) ?? 'Enable native Discord Community mode and rules channel',
+        body: {
+          features,
+          rules_channel_id: rulesChannelId,
+          public_updates_channel_id: publicUpdatesChannelId,
+          description: stripUnicodeEmojis(String(a.description)).slice(0, 300),
+          verification_level: 1,
+          explicit_content_filter: 2,
+          default_message_notifications: 1,
+          ...(a.preferredLocale ? { preferred_locale: String(a.preferredLocale) } : {}),
         },
       });
     },
