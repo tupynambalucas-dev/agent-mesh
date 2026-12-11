@@ -7,12 +7,14 @@ description: Manage public Discord community channels, roles, threads, scheduled
 
 Use this skill when operating public community spaces, roles, moderation, or guild slash commands on `tupynambalucas.dev` using `@tupynambalucas-dev/mcp-discord` (`--toolsets ops,roles,community,moderation,commands`).
 
-## Capabilities by Toolset
+## Capabilities by Toolset (`DISCORD_MCP_TOOLSETS=all`)
 
-- **`roles`**: `discord_list_roles`, `discord_create_role`, `discord_edit_role`, `discord_assign_role`, `discord_remove_role` (blocks `ADMINISTRATOR` and `MANAGE_GUILD` by default).
-- **`community`**: `discord_read_messages`, `discord_send_message`, `discord_create_thread`, `discord_list_scheduled_events`, `discord_create_scheduled_event`, `discord_create_invite`.
-- **`moderation`**: `discord_list_automod_rules`, `discord_timeout_member`, `discord_bulk_delete_messages` (`dryRun: true` default).
+- **`ops`**: channels (`text`/`voice`/`announcement`/`stage`/`forum`), categories, `discord_reorder_channels`, RBAC overwrites (`discord_set_permission_overwrite`, `discord_delete_permission_overwrite`), webhooks, `discord_edit_guild`, audit logs.
+- **`roles`**: `discord_list_roles`, `discord_create_role`, `discord_edit_role`, `discord_reorder_roles`, `discord_assign_role`, `discord_remove_role`, `discord_list_members` (blocks `ADMINISTRATOR` and `MANAGE_GUILD` on team roles by default).
+- **`community`**: `discord_read_messages`, `discord_send_message`, `discord_edit_message`, `discord_pin_message`, `discord_create_thread`, `discord_list_scheduled_events`, `discord_create_scheduled_event`, `discord_create_invite`.
+- **`moderation`**: `discord_list_automod_rules`, `discord_create_automod_rule`, `discord_delete_automod_rule`, `discord_timeout_member`, `discord_bulk_delete_messages` (`dryRun: true` default).
 - **`commands`**: `discord_list_app_commands`, `discord_upsert_app_command`, `discord_delete_app_command` (`dryRun: true` default) for `tupynambalucas-communications-discord` Worker slash commands (`/drift`, `/status`, `/pr`).
+- **`catalog`**: `discord_rest_query` (`GET`) and `discord_rest_mutate` (`POST`/`PUT`/`PATCH`/`DELETE`, `dryRun: true` on `DELETE`) covering all 238 Discord REST API v10 endpoints on allow-listed guilds.
 
 ## Guardrails
 

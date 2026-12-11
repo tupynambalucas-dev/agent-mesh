@@ -39,6 +39,14 @@ const ALL_TOOLSETS: readonly DiscordToolset[] = [
   'catalog',
 ];
 
+function sanitizeDiscordLabel(value: string, allowEmojis?: unknown): string {
+  const allow =
+    typeof allowEmojis === 'boolean'
+      ? allowEmojis
+      : parseBooleanFlag(process.env.DISCORD_ALLOW_CHANNEL_EMOJIS, false);
+  return allow ? value.trim() : stripUnicodeEmojis(value);
+}
+
 interface ToolSpec {
   toolset: DiscordToolset;
   readOnly: boolean;
@@ -91,6 +99,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           name: { type: 'string' },
           denyEveryoneView: { type: 'boolean' },
           permissionOverwrites: { type: 'array', items: { type: 'object' } },
+          allowEmojis: { type: 'boolean', description: 'Preserve visual Unicode icons on Discord category names (defaults to DISCORD_ALLOW_CHANNEL_EMOJIS).' },
           reason: { type: 'string' },
         },
       },
@@ -109,7 +118,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         path: `/guilds/${guildId}/channels`,
         reason: a.reason as string | undefined,
         body: {
-          name: stripUnicodeEmojis(String(a.name)),
+          name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           type: 4,
           ...(overwrites ? { permission_overwrites: overwrites } : {}),
         },
@@ -121,7 +130,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     readOnly: false,
     definition: {
       name: 'discord_create_channel',
-      description: 'Create a text (0), voice (2), announcement (5), or forum (15) channel with optional parentId, topic, and RBAC overwrites.',
+      description: 'Create a text (0), voice (2), announcement (5), stage (13), or forum (15) channel with optional parentId, topic, voice settings, and RBAC overwrites.',
       annotations: WRITE_ANNOTATIONS,
       inputSchema: {
         type: 'object',
@@ -129,11 +138,16 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         properties: {
           guildId: { type: 'string' },
           name: { type: 'string' },
-          type: { type: 'number', enum: [0, 2, 5, 15] },
+          type: { type: 'number', enum: [0, 2, 5, 13, 15] },
           parentId: { type: 'string' },
           topic: { type: 'string' },
+          bitrate: { type: 'number' },
+          userLimit: { type: 'number' },
+          rtcRegion: { type: 'string' },
+          nsfw: { type: 'boolean' },
           denyEveryoneView: { type: 'boolean' },
           permissionOverwrites: { type: 'array', items: { type: 'object' } },
+          allowEmojis: { type: 'boolean', description: 'Preserve visual Unicode icons on Discord channel names (defaults to DISCORD_ALLOW_CHANNEL_EMOJIS).' },
           reason: { type: 'string' },
         },
       },
@@ -152,10 +166,14 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         path: `/guilds/${guildId}/channels`,
         reason: a.reason as string | undefined,
         body: {
-          name: stripUnicodeEmojis(String(a.name)),
+          name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           type: typeof a.type === 'number' ? a.type : 0,
           ...(a.parentId ? { parent_id: String(a.parentId) } : {}),
           ...(a.topic ? { topic: stripUnicodeEmojis(String(a.topic)) } : {}),
+          ...(typeof a.bitrate === 'number' ? { bitrate: a.bitrate } : {}),
+          ...(typeof a.userLimit === 'number' ? { user_limit: a.userLimit } : {}),
+          ...(a.rtcRegion ? { rtc_region: String(a.rtcRegion) } : {}),
+          ...(typeof a.nsfw === 'boolean' ? { nsfw: a.nsfw } : {}),
           ...(overwrites ? { permission_overwrites: overwrites } : {}),
         },
       });
@@ -166,7 +184,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     readOnly: false,
     definition: {
       name: 'discord_edit_channel',
-      description: 'Modify channel name, topic, parent category, position, or slowmode (rate_limit_per_user).',
+      description: 'Modify channel name, topic, parent category, position, voice bitrate/userLimit, or slowmode (rate_limit_per_user).',
       annotations: WRITE_ANNOTATIONS,
       inputSchema: {
         type: 'object',
@@ -176,9 +194,13 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           channel: { type: 'string', description: 'Channel ID or fuzzy name' },
           name: { type: 'string' },
           topic: { type: 'string' },
-          parentId: { type: 'string' },
+          parentId: { type: ['string', 'null'] },
           position: { type: 'number' },
+          bitrate: { type: 'number' },
+          userLimit: { type: 'number' },
           slowmodeSeconds: { type: 'number' },
+          nsfw: { type: 'boolean' },
+          allowEmojis: { type: 'boolean' },
           reason: { type: 'string' },
         },
       },
@@ -191,11 +213,125 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         path: `/channels/${channelId}`,
         reason: a.reason as string | undefined,
         body: {
-          ...(a.name !== undefined ? { name: stripUnicodeEmojis(String(a.name)) } : {}),
+          ...(a.name !== undefined ? { name: sanitizeDiscordLabel(String(a.name), a.allowEmojis) } : {}),
           ...(a.topic !== undefined ? { topic: stripUnicodeEmojis(String(a.topic)) } : {}),
           ...(a.parentId !== undefined ? { parent_id: a.parentId } : {}),
           ...(a.position !== undefined ? { position: a.position } : {}),
+          ...(a.bitrate !== undefined ? { bitrate: a.bitrate } : {}),
+          ...(a.userLimit !== undefined ? { user_limit: a.userLimit } : {}),
           ...(a.slowmodeSeconds !== undefined ? { rate_limit_per_user: a.slowmodeSeconds } : {}),
+          ...(typeof a.nsfw === 'boolean' ? { nsfw: a.nsfw } : {}),
+        },
+      });
+    },
+  },
+  {
+    toolset: 'ops',
+    readOnly: false,
+    definition: {
+      name: 'discord_reorder_channels',
+      description: 'Bulk reorder categories and channels or move channels across categories via PATCH /guilds/{guildId}/channels.',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['positions'],
+        properties: {
+          guildId: { type: 'string' },
+          positions: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['id'],
+              properties: {
+                id: { type: 'string' },
+                position: { type: 'number' },
+                parent_id: { type: ['string', 'null'] },
+                lock_permissions: { type: 'boolean' },
+              },
+            },
+          },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      await c.request({
+        method: 'PATCH',
+        path: `/guilds/${guildId}/channels`,
+        reason: a.reason as string | undefined,
+        body: a.positions,
+      });
+      return { ok: true, updated: Array.isArray(a.positions) ? a.positions.length : 0 };
+    },
+  },
+  {
+    toolset: 'ops',
+    readOnly: false,
+    definition: {
+      name: 'discord_delete_permission_overwrite',
+      description: 'Remove a specific role or member permission overwrite from a channel.',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['channel', 'targetId'],
+        properties: {
+          guildId: { type: 'string' },
+          channel: { type: 'string' },
+          targetId: { type: 'string' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      const channelId = await resolveChannelId(c, guildId, String(a.channel));
+      await c.request({
+        method: 'DELETE',
+        path: `/channels/${channelId}/permissions/${String(a.targetId)}`,
+        reason: a.reason as string | undefined,
+      });
+      return { ok: true, channelId, deletedTargetId: String(a.targetId) };
+    },
+  },
+  {
+    toolset: 'ops',
+    readOnly: false,
+    definition: {
+      name: 'discord_edit_guild',
+      description: 'Update guild-level settings (name, verificationLevel, systemChannelId, afkChannelId, afkTimeout, description). Requires MANAGE_GUILD.',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          guildId: { type: 'string' },
+          name: { type: 'string' },
+          description: { type: ['string', 'null'] },
+          verificationLevel: { type: 'number', enum: [0, 1, 2, 3, 4] },
+          defaultMessageNotifications: { type: 'number', enum: [0, 1] },
+          explicitContentFilter: { type: 'number', enum: [0, 1, 2] },
+          systemChannelId: { type: ['string', 'null'] },
+          afkChannelId: { type: ['string', 'null'] },
+          afkTimeout: { type: 'number' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      return c.request({
+        method: 'PATCH',
+        path: `/guilds/${guildId}`,
+        reason: a.reason as string | undefined,
+        body: {
+          ...(a.name !== undefined ? { name: stripUnicodeEmojis(String(a.name)) } : {}),
+          ...(a.description !== undefined ? { description: a.description === null ? null : stripUnicodeEmojis(String(a.description)) } : {}),
+          ...(a.verificationLevel !== undefined ? { verification_level: a.verificationLevel } : {}),
+          ...(a.defaultMessageNotifications !== undefined ? { default_message_notifications: a.defaultMessageNotifications } : {}),
+          ...(a.explicitContentFilter !== undefined ? { explicit_content_filter: a.explicitContentFilter } : {}),
+          ...(a.systemChannelId !== undefined ? { system_channel_id: a.systemChannelId } : {}),
+          ...(a.afkChannelId !== undefined ? { afk_channel_id: a.afkChannelId } : {}),
+          ...(a.afkTimeout !== undefined ? { afk_timeout: a.afkTimeout } : {}),
         },
       });
     },
@@ -485,6 +621,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           color: { type: 'number' },
           hoist: { type: 'boolean' },
           mentionable: { type: 'boolean' },
+          allowEmojis: { type: 'boolean' },
           reason: { type: 'string' },
         },
       },
@@ -497,7 +634,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         path: `/guilds/${guildId}/roles`,
         reason: a.reason as string | undefined,
         body: {
-          name: stripUnicodeEmojis(String(a.name)),
+          name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           ...(a.permissions !== undefined ? { permissions: String(a.permissions) } : {}),
           ...(a.color !== undefined ? { color: Number(a.color) } : {}),
           ...(a.hoist !== undefined ? { hoist: Boolean(a.hoist) } : {}),
@@ -523,6 +660,8 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           permissions: { type: 'string' },
           color: { type: 'number' },
           hoist: { type: 'boolean' },
+          mentionable: { type: 'boolean' },
+          allowEmojis: { type: 'boolean' },
           reason: { type: 'string' },
         },
       },
@@ -536,10 +675,73 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         path: `/guilds/${guildId}/roles/${roleId}`,
         reason: a.reason as string | undefined,
         body: {
-          ...(a.name !== undefined ? { name: stripUnicodeEmojis(String(a.name)) } : {}),
+          ...(a.name !== undefined ? { name: sanitizeDiscordLabel(String(a.name), a.allowEmojis) } : {}),
           ...(a.permissions !== undefined ? { permissions: String(a.permissions) } : {}),
           ...(a.color !== undefined ? { color: Number(a.color) } : {}),
           ...(a.hoist !== undefined ? { hoist: Boolean(a.hoist) } : {}),
+          ...(a.mentionable !== undefined ? { mentionable: Boolean(a.mentionable) } : {}),
+        },
+      });
+    },
+  },
+  {
+    toolset: 'roles',
+    readOnly: false,
+    definition: {
+      name: 'discord_reorder_roles',
+      description: 'Bulk reorder guild role hierarchy positions via PATCH /guilds/{guildId}/roles (only roles strictly below the bot highest role can be reordered).',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['positions'],
+        properties: {
+          guildId: { type: 'string' },
+          positions: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['id', 'position'],
+              properties: { id: { type: 'string' }, position: { type: 'number' } },
+            },
+          },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      return c.request({
+        method: 'PATCH',
+        path: `/guilds/${guildId}/roles`,
+        reason: a.reason as string | undefined,
+        body: a.positions,
+      });
+    },
+  },
+  {
+    toolset: 'roles',
+    readOnly: true,
+    definition: {
+      name: 'discord_list_members',
+      description: 'List guild members and their assigned role IDs (up to 1000 per page).',
+      annotations: READ_ONLY_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          guildId: { type: 'string' },
+          limit: { type: 'number' },
+          after: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      return c.request({
+        method: 'GET',
+        path: `/guilds/${guildId}/members`,
+        query: {
+          limit: Math.min(Number(a.limit ?? 100), 1000),
+          after: a.after as string | undefined,
         },
       });
     },
@@ -787,8 +989,71 @@ const TOOL_SPECS: readonly ToolSpec[] = [
       });
     },
   },
+  {
+    toolset: 'community',
+    readOnly: false,
+    definition: {
+      name: 'discord_edit_message',
+      description: 'Edit an existing bot message or embed in a channel (allowed_mentions={parse:[]} enforced).',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['channel', 'messageId'],
+        properties: {
+          guildId: { type: 'string' },
+          channel: { type: 'string' },
+          messageId: { type: 'string' },
+          content: { type: 'string' },
+          embeds: { type: 'array', items: { type: 'object' } },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      const channelId = await resolveChannelId(c, guildId, String(a.channel));
+      return c.request({
+        method: 'PATCH',
+        path: `/channels/${channelId}/messages/${String(a.messageId)}`,
+        body: {
+          ...(a.content !== undefined ? { content: stripUnicodeEmojis(String(a.content)) } : {}),
+          ...(a.embeds !== undefined ? { embeds: a.embeds } : {}),
+          allowed_mentions: { parse: [] },
+        },
+      });
+    },
+  },
+  {
+    toolset: 'community',
+    readOnly: false,
+    definition: {
+      name: 'discord_pin_message',
+      description: 'Pin or unpin a message in a channel (requires MANAGE_MESSAGES).',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['channel', 'messageId'],
+        properties: {
+          guildId: { type: 'string' },
+          channel: { type: 'string' },
+          messageId: { type: 'string' },
+          unpin: { type: 'boolean' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      const channelId = await resolveChannelId(c, guildId, String(a.channel));
+      await c.request({
+        method: a.unpin ? 'DELETE' : 'PUT',
+        path: `/channels/${channelId}/pins/${String(a.messageId)}`,
+        reason: a.reason as string | undefined,
+      });
+      return { ok: true, channelId, messageId: String(a.messageId), pinned: !a.unpin };
+    },
+  },
 
-  // === MODERATION TOOLSET (4 tools) ===
+  // === MODERATION TOOLSET (5 tools) ===
   {
     toolset: 'moderation',
     readOnly: true,
@@ -801,6 +1066,80 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     handler: async (c, a) => {
       const guildId = c.resolveGuildId(a.guildId as string | undefined);
       return c.request({ method: 'GET', path: `/guilds/${guildId}/auto-moderation/rules` });
+    },
+  },
+  {
+    toolset: 'moderation',
+    readOnly: false,
+    definition: {
+      name: 'discord_create_automod_rule',
+      description: 'Create a guild Auto-Moderation rule (requires MANAGE_GUILD).',
+      annotations: WRITE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['name', 'eventType', 'triggerType', 'actions'],
+        properties: {
+          guildId: { type: 'string' },
+          name: { type: 'string' },
+          eventType: { type: 'number', description: '1 = MESSAGE_SEND, 2 = MEMBER_UPDATE' },
+          triggerType: { type: 'number', description: '1 = KEYWORD, 3 = SPAM, 4 = KEYWORD_PRESET, 5 = MENTION_SPAM' },
+          triggerMetadata: { type: 'object' },
+          actions: { type: 'array', items: { type: 'object' } },
+          enabled: { type: 'boolean' },
+          exemptRoles: { type: 'array', items: { type: 'string' } },
+          exemptChannels: { type: 'array', items: { type: 'string' } },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      return c.request({
+        method: 'POST',
+        path: `/guilds/${guildId}/auto-moderation/rules`,
+        reason: a.reason as string | undefined,
+        body: {
+          name: stripUnicodeEmojis(String(a.name)),
+          event_type: Number(a.eventType),
+          trigger_type: Number(a.triggerType),
+          ...(a.triggerMetadata ? { trigger_metadata: a.triggerMetadata } : {}),
+          actions: a.actions,
+          enabled: a.enabled !== false,
+          ...(a.exemptRoles ? { exempt_roles: a.exemptRoles } : {}),
+          ...(a.exemptChannels ? { exempt_channels: a.exemptChannels } : {}),
+        },
+      });
+    },
+  },
+  {
+    toolset: 'moderation',
+    readOnly: false,
+    definition: {
+      name: 'discord_delete_automod_rule',
+      description: 'Delete a guild Auto-Moderation rule (dryRun=true by default).',
+      annotations: DESTRUCTIVE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['ruleId'],
+        properties: {
+          guildId: { type: 'string' },
+          ruleId: { type: 'string' },
+          dryRun: { type: 'boolean' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const guildId = c.resolveGuildId(a.guildId as string | undefined);
+      const ruleId = String(a.ruleId);
+      if (a.dryRun !== false) {
+        return buildDryRunResult('discord_delete_automod_rule', { guildId, ruleId }, `Would delete AutoMod rule ${ruleId}`);
+      }
+      return c.request({
+        method: 'DELETE',
+        path: `/guilds/${guildId}/auto-moderation/rules/${ruleId}`,
+        reason: a.reason as string | undefined,
+      });
     },
   },
   {
@@ -954,7 +1293,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     },
   },
 
-  // === CATALOG ESCAPE HATCH (1 tool — covers all 238 Discord REST v10 endpoints) ===
+  // === CATALOG ESCAPE HATCH (2 tools — full coverage of all 238 Discord REST v10 endpoints) ===
   {
     toolset: 'catalog',
     readOnly: true,
@@ -980,6 +1319,48 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         method: 'GET',
         path: reqPath,
         query: a.query as Record<string, string | number | boolean | undefined> | undefined,
+      });
+    },
+  },
+  {
+    toolset: 'catalog',
+    readOnly: false,
+    definition: {
+      name: 'discord_rest_mutate',
+      description: 'Mutating escape hatch (POST/PUT/PATCH/DELETE) against any Discord REST API v10 endpoint on allow-listed guilds. Enforces dryRun=true by default on DELETE.',
+      annotations: DESTRUCTIVE_ANNOTATIONS,
+      inputSchema: {
+        type: 'object',
+        required: ['method', 'path'],
+        properties: {
+          method: { type: 'string', enum: ['POST', 'PUT', 'PATCH', 'DELETE'] },
+          path: { type: 'string', description: 'Discord REST v10 path starting with /' },
+          body: { type: ['object', 'array'] },
+          query: { type: 'object' },
+          dryRun: { type: 'boolean', description: 'Defaults to true on DELETE requests.' },
+          reason: { type: 'string' },
+        },
+      },
+    },
+    handler: async (c, a) => {
+      const method = String(a.method).toUpperCase() as 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+      const reqPath = String(a.path);
+      if (!reqPath.startsWith('/')) {
+        throw new Error('path must start with /');
+      }
+      const guildMatch = /^\/guilds\/(\d+)/.exec(reqPath);
+      if (guildMatch?.[1]) {
+        c.resolveGuildId(guildMatch[1]);
+      }
+      if (method === 'DELETE' && a.dryRun !== false) {
+        return buildDryRunResult('discord_rest_mutate', { method, path: reqPath }, `Would execute DELETE ${reqPath}`);
+      }
+      return c.request({
+        method,
+        path: reqPath,
+        query: a.query as Record<string, string | number | boolean | undefined> | undefined,
+        body: a.body,
+        reason: a.reason as string | undefined,
       });
     },
   },
