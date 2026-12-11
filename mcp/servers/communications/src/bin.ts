@@ -44,17 +44,19 @@ const TOOLS: Array<Tool & { annotations?: McpToolAnnotations }> = [
   },
   {
     name: 'notifications_dispatch_alert',
-    description: 'Dispatch a structured Zero-Emoji platform alert to contact, identity, prs, security, or deploys.',
+    description: 'Dispatch a structured platform alert to contact, identity, prs, security, deploys, releases, or changelogs.',
     annotations: WRITE_ANNOTATIONS,
     inputSchema: {
       type: 'object',
       required: ['channel', 'severity', 'title', 'summary'],
       properties: {
-        channel: { type: 'string', enum: ['contact', 'identity', 'prs', 'security', 'deploys'] },
-        severity: { type: 'string', enum: ['info', 'warning', 'critical'] },
+        channel: { type: 'string', enum: ['contact', 'identity', 'prs', 'security', 'deploys', 'releases', 'changelogs'] },
+        severity: { type: 'string', enum: ['info', 'warning', 'critical', 'success'] },
         title: { type: 'string' },
         summary: { type: 'string' },
         source: { type: 'string' },
+        details: { type: 'object' },
+        actionUrl: { type: 'string' },
         url: { type: 'string' },
         sendEmail: { type: 'boolean' },
       },
@@ -100,6 +102,7 @@ async function main(): Promise<void> {
       if (req.params.name === 'notifications_dispatch_alert') {
         const channel = AlertChannelSchema.parse(args.channel);
         const severity = SeveritySchema.parse(args.severity);
+        const actionUrl = args.actionUrl || args.url;
         const res = await authClient.request({
           method: 'POST',
           path: '/api/notify',
@@ -109,7 +112,8 @@ async function main(): Promise<void> {
             title: stripUnicodeEmojis(String(args.title)),
             summary: stripUnicodeEmojis(String(args.summary)),
             ...(args.source ? { source: stripUnicodeEmojis(String(args.source)) } : {}),
-            ...(args.url ? { url: String(args.url) } : {}),
+            ...(args.details ? { details: args.details } : {}),
+            ...(actionUrl ? { actionUrl: String(actionUrl) } : {}),
             ...(args.sendEmail !== undefined ? { sendEmail: Boolean(args.sendEmail) } : {}),
           },
         });

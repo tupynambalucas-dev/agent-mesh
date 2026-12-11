@@ -17,16 +17,17 @@ Use this skill to manage the enterprise `tupynambalucas.dev` Discord server (Git
 
 - `Owner` -> `tupynambalucas-org-comms` -> `Lead Architects` (`lead-architects`) -> `Security Managers` (`security-managers`) -> `Infra & DevOps` (`infra-ops`) -> `Core Engineers` (`core-engineers`) -> `Creative Team` (`creative-team`) -> `Technical Writers` (`technical-writers`) -> `Contractors` (`contractors`) -> `@everyone`.
 
-## Canonical 8-Category Enterprise Topology (`tupynambalucas.dev`)
+## Canonical 9-Category Enterprise Topology (`tupynambalucas.dev`)
 
-- **`COMMUNITY & RULES`** *(Top, Serious, Public read-only)*: `#rules-and-conduct` (native `rules_channel_id`, multi-embed Contributor Covenant v2.1), `#announcements`, `#releases-and-changelog`, `#member-arrivals`.
+- **`COMMUNITY & RULES`** *(Top, Serious, Public read-only)*: `#rules-and-conduct` (native `rules_channel_id`, 5-embed Contributor Covenant v2.1), `#announcements`, `#releases` (`DISCORD_WEBHOOK_RELEASES`), `#changelogs` (`DISCORD_WEBHOOK_CHANGELOGS`), `#member-arrivals`.
 - **`COMMUNITY HUB`** *(Serious, Public read/write)*: `#general`, `#support`, `#ideas-and-showcase`, Voice `Community Lounge`.
 - **`PARTNERS & CONTRACTORS`** *(Serious, Private: `Owner`, `Lead Architects`, `Core Engineers`, `Creative Team`, `Contractors`)*: `#partner-sync`, `#external-deliverables`, Voice `Partner Huddle`.
 - **`ENGINEERING`** *(Relaxed dev-culture, Internal: all GitHub teams except `Contractors`)*: `#dev-tavern`, `#blueprint-lab`, `#code-forge`, `#cloud-bunker`, `#sec-fortress` (SecOps/Infra/Leads only), `#pixel-atelier`, `#lore-and-docs`.
 - **`STUDY & LAB`** *(Internal study & R&D)*: `#study-corner`, `#ai-and-research-lab`, `#reading-and-bookmarks`, Voice `Focus & Study Hall`.
 - **`OPERATIONS`** *(Serious, Private RBAC + 5 Live Webhooks — NEVER delete webhook channel IDs)*: `#identity-alerts` (`DISCORD_WEBHOOK_IDENTITY`, native `public_updates_channel_id`), `#security-gates`, `#deployments`, `#pull-requests`, `#contact-inbox` (Owner/Leads), `#member-audit` (`GUILD_MEMBER_ADD`/`REMOVE` audit log).
 - **`VOICE & HUDDLES`** *(Relaxed dev-culture, Internal tiered Voice)*: `Morning Coffee Sync`, `Code Bunker`, `Pixel & Lore Lounge`, `Incident War Room` (Ops/Security/Leads only).
-- **`EXECUTIVE & SECRET`** *(2-Tier Secret — category base `Owner` only)*: `#gang-operations` (`Owner` ONLY), `#architects-council` + Voice `Council War Room` (`Owner` + `Lead Architects` ONLY), `#audit-and-governance` (`Owner` + `Lead Architects` + `Security Managers`).
+- **`EXECUTIVE & LEADERSHIP`** *(Confidential — `Owner` + `Lead Architects`)*: `#architects-council`, `#audit-and-governance` (`+ Security Managers`), Voice `Council War Room`.
+- **`OWNERS ONLY`** *(Playful Top-Secret — `Owner` ONLY)*: `#gang-hq`, Voice `Gang Operations`.
 
 ## Idempotent Provisioning Workflow (MCP + REST API Fallback)
 
