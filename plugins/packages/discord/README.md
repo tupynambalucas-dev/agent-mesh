@@ -1,6 +1,6 @@
 # Discord Domain Plugin (`@tupynambalucas-dev/plugin-discord`)
 
-Sovereign Antigravity and Claude Code plugin for `tupynambalucas.dev` providing stateless Discord REST API v10 control-plane operations (`tupynambalucas-org-communications`) with modular toolsets, RBAC self-lockout prevention, `dryRun` gates, and 3 read-only MCP resources.
+Sovereign Antigravity and Claude Code plugin for `tupynambalucas.dev` providing stateless Discord REST API v10 control-plane operations (`tupynambalucas-org-comms`) with modular toolsets, RBAC self-lockout prevention, `dryRun` gates, and 3 read-only MCP resources.
 
 ## Architecture Standard (Serverless Edge & Zero Gateway)
 
@@ -20,7 +20,7 @@ Sovereign Antigravity and Claude Code plugin for `tupynambalucas.dev` providing 
 
 1. **Create the Application** at `https://discord.com/developers/applications`:
    - If prompted on onboarding, select **"Build a bot"** only.
-   - Click **New Application** -> `tupynambalucas-org-communications`.
+   - Click **New Application** -> `tupynambalucas-org-comms`.
    - Set **Terms of Service URL** (`https://identity-portal.tupynambalucas.dev/terms`) and **Privacy Policy URL** (`https://identity-portal.tupynambalucas.dev/privacy`).
 2. **Configure Installation & Bot**:
    - Under **Installation**: enable **Guild Install** only (`User Install: OFF`).
