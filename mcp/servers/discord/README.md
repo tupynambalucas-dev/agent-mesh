@@ -2,7 +2,7 @@
 
 Sovereign, token-efficient Discord REST API v10 MCP server for `tupynambalucas.dev`:
 - **Zero Gateway / Zero Privileged Intents**: 100% stateless REST v10 over native `fetch` via `@tupynambalucas-dev/mcp-core-communications`.
-- **Modular Toolsets (`DISCORD_MCP_TOOLSETS` / `--toolsets`)**: default `ops` (`17` tools); optional `roles` (`8`), `community` (`8`), `moderation` (`5`), `commands` (`3`), `catalog` (`2`, including `discord_rest_query` and `discord_rest_mutate`), or `all` (`43` tools covering all 238 Discord REST v10 endpoints).
+- **Modular Toolsets (`DISCORD_MCP_TOOLSETS` / `--toolsets`)**: default `ops` (`18` tools, including `discord_enable_community`, `discord_edit_guild`, `discord_reorder_channels`); optional `roles` (`8`), `community` (`8`), `moderation` (`5`), `commands` (`3`), `catalog` (`2`, including `discord_rest_query` and `discord_rest_mutate`), or `all` (`44` tools covering all 238 Discord REST v10 endpoints).
 - **Read-Only Mode (`DISCORD_MCP_READ_ONLY=true` / `--read-only`)**: exposes only `readOnlyHint: true` tools.
 - **3 Read-Only MCP Resources**: `discord://guild/summary`, `discord://guild/channels`, `discord://guild/roles`.
 - **Enterprise Safety Layer**: `DISCORD_ALLOWED_GUILDS`, Bot Self-Lockout Prevention, `dryRun: true` defaults on destructive actions, dangerous-permission guard (`ADMINISTRATOR`/`MANAGE_GUILD` blocked on team role mutations unless overridden), `X-Audit-Log-Reason`, `allowed_mentions: { parse: [] }`, and opt-in Discord UI channel icon preservation (`DISCORD_ALLOW_CHANNEL_EMOJIS=true` while keeping audit logs, webhooks, code, and docs Zero-Emoji).
