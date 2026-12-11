@@ -13,9 +13,9 @@ Use this skill to manage the enterprise `tupynambalucas.dev` Discord server (Git
 - **Tier 2 (`org-community`, `19028852730944`)**: Modular Gateway Bot (`GUILD_MEMBERS` intent only) for `GUILD_MEMBER_ADD` welcomes (`#member-arrivals`) and `GUILD_MEMBER_REMOVE` audit trails (`#member-audit`).
 - **Tier 3 (`org-ops`, `2147568640`)**: Serverless HTTP Interactions Bot (Ed25519 Cloudflare Worker) for internal `/status`, `/drift`, `/pr`, `/deploy`.
 
-## Canonical Role Hierarchy (Mirrors `tupynambalucas-dev` GitHub Teams)
+## Canonical Role Hierarchy (Mirrors all 8 `tupynambalucas-dev` GitHub Teams)
 
-- `Owner` -> `tupynambalucas-org-comms` -> `Lead Architects` (`lead-architects`) -> `Security Managers` (`security-managers`) -> `Infra & DevOps` (`infra-ops`) -> `Core Engineers` (`core-engineers`) -> `Creative Team` (`creative-team`) -> `Technical Writers` (`technical-writers`) -> `Contractors` (`contractors`) -> `@everyone`.
+- `Owner` -> `tupynambalucas-org-comms` -> `Lead Architects` (`lead-architects`) -> `Core Maintainers` (`core-maintainers`) -> `Security Managers` (`security-managers`) -> `Infra & DevOps` (`infra-ops`) -> `Core Engineers` (`core-engineers`) -> `Creative Team` (`creative-team`) -> `Technical Writers` (`technical-writers`) -> `Contractors` (`contractors`) -> `@everyone`.
 
 ## Canonical 9-Category Enterprise Topology (`tupynambalucas.dev`)
 

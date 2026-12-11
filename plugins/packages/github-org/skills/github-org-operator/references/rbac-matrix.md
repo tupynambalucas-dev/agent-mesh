@@ -12,7 +12,8 @@ rather than direct user bindings.
 
 | Team Slug           | Description                                                    | Typical Role    | Primary Repositories & Workspaces       |
 | :------------------ | :------------------------------------------------------------- | :-------------- | :-------------------------------------- |
-| `lead-architects`   | Technical leads, system architects, and global code owners     | Admin / Maintain| Global CODEOWNERS, `org`, all repos|
+| `lead-architects`   | Technical leads, system architects, and strategic architecture owners | Admin / Maintain | Architecture ADRs, `org`, critical workflows |
+| `core-maintainers`  | Core repository maintainers, PR reviewers, release operators, CODEOWNERS | Maintain      | Global `CODEOWNERS` across all organization repos |
 | `security-managers` | Security operations, compliance, vulnerability auditing       | Audit / Read    | All organization repositories (read/sec)|
 | `infra-ops`         | Platform and DevOps engineers managing infrastructure and CI/CD| Maintain        | `platform`, `.github`, `org`       |
 | `core-engineers`    | Core software engineers and application developers             | Write           | `agent-mesh`, `platform`, `tessel`   |
@@ -26,14 +27,15 @@ rather than direct user bindings.
 
 The current active access matrix across organization repositories is enforced as follows:
 
-| Repository        | `lead-architects` | `security-managers` | `infra-ops` | `core-engineers` | `technical-writers` | `creative-team` | `contractors` |
-| :---------------- | :---------------: | :-----------------: | :---------: | :--------------: | :-----------------: | :-------------: | :-----------: |
-| `org`        | `admin`           | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
-| `agent-mesh`      | `maintain`        | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | Delegated     |
-| `platform`        | `maintain`        | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
-| `docs`            | `maintain`        | `pull`              | `pull`      | `push`           | `maintain`          | `push`          | Delegated     |
-| `.github`         | `maintain`        | `pull`              | `maintain`  | `push`           | `pull`              | `push`          | None          |
-| `tessel`          | `maintain`        | `pull`              | `pull`      | `push`           | `pull`              | `pull`          | None          |
+| Repository        | `lead-architects` | `core-maintainers` | `security-managers` | `infra-ops` | `core-engineers` | `technical-writers` | `creative-team` | `contractors` |
+| :---------------- | :---------------: | :----------------: | :-----------------: | :---------: | :--------------: | :-----------------: | :-------------: | :-----------: |
+| `org`             | `admin`           | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
+| `agent-mesh`      | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | Delegated     |
+| `foundation`      | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
+| `platform`        | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
+| `docs`            | `maintain`        | `maintain`         | `pull`              | `pull`      | `push`           | `maintain`          | `push`          | Delegated     |
+| `.github`         | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `push`          | None          |
+| `tessel`          | `maintain`        | `maintain`         | `pull`              | `pull`      | `push`           | `pull`              | `pull`          | None          |
 
 ---
 
