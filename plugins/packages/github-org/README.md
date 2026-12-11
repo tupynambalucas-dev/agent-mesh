@@ -17,7 +17,8 @@ Enterprise Antigravity and Claude Code domain plugin for GitHub organization adm
 | [**`github-org-operator`**](./skills/github-org-operator/SKILL.md) | Automates organization RBAC, team creation, membership assignments, repository provisioning, and repository transfer runbooks. | `gh api`, GitHub GraphQL. |
 | [**`github-ruleset-operator`**](./skills/github-ruleset-operator/SKILL.md) | Defines, audits, and enforces branch protection rulesets and tag rules across repositories in the organization. | `gh api /repos/{owner}/{repo}/rulesets`. |
 | [**`github-security-auditor`**](./skills/github-security-auditor/SKILL.md) | Interrogates GitHub Security APIs (Secret Scanning, Dependabot, Code Scanning) leveraging GitHub App installation credentials. | GitHub Security REST APIs. |
-| [**`github-app-operator`**](./skills/github-app-operator/SKILL.md) | Provisions GitHub Apps programmatically using the official GitHub App Manifest flow, capturing App ID, Client ID, and private key (`.pem`) for organizational enrollment. | GitHub App Manifest API and local callback server. |
+
+*(GitHub App Manifest provisioning and multi-provider app lifecycle skills live in `@tupynambalucas-dev/plugin-identity` -> `github-app-operator`, `discord-app-operator`, `gcloud-app-operator`.)*
 
 ---
 
@@ -29,7 +30,6 @@ Enterprise Antigravity and Claude Code domain plugin for GitHub organization adm
 - [skills/github-org-operator/SKILL.md](./skills/github-org-operator/SKILL.md): Organization RBAC, team management, and repository provisioning.
 - [skills/github-ruleset-operator/SKILL.md](./skills/github-ruleset-operator/SKILL.md): Branch protection rulesets and tag policies.
 - [skills/github-security-auditor/SKILL.md](./skills/github-security-auditor/SKILL.md): Security scanning, Dependabot alerts, and Secret Scanning interrogation.
-- [skills/github-app-operator/SKILL.md](./skills/github-app-operator/SKILL.md): GitHub App Manifest flow and credential bootstrapping.
 - [references/github-app-mcp-spec.md](./references/github-app-mcp-spec.md): Technical specification for GitHub App authentication within MCP servers.
 - [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings for `@tupynambalucas-dev/mcp-github-org`.
 - [mcp_config.json](./mcp_config.json): Native Antigravity MCP router bindings targeting `./scripts/launcher.cjs`.
@@ -93,4 +93,4 @@ agy plugin install @tupynambalucas-dev/plugin-github-org
 
 > [!IMPORTANT]
 > **Autonomous Domain Mandate (Rule 0):**
-> When requested to provision repositories, configure teams, audit branch protection rulesets, inspect Dependabot/Secret Scanning alerts, or configure GitHub Apps, the agent MUST autonomously engage the GitHub Org skills (`github-org-operator`, `github-ruleset-operator`, `github-security-auditor`, `github-app-operator`) and tools without waiting for explicit skill invocations from the user.
+> When requested to provision repositories, configure teams, audit branch protection rulesets, or inspect Dependabot/Secret Scanning alerts, the agent MUST autonomously engage the GitHub Org skills (`github-org-operator`, `github-ruleset-operator`, `github-security-auditor`) and tools without waiting for explicit skill invocations from the user.

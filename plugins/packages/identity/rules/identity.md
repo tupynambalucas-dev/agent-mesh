@@ -1,11 +1,11 @@
 ---
 trigger: glob
 globs: "foundation/identity/**"
-description: "4-Tier GitHub App SoD, rename-proof Bot User IDs, 3-file app anatomy, and Zero-Disk-PEM rules."
+description: "Multi-provider App SSOT (GitHub, GCP, Discord), 4-Tier SoD, rename-proof Bot IDs, 3-file anatomy, and Zero-Disk-PEM."
 ---
 
-# Machine Identity & Apps Portal Rules
+# Machine Identity & Multi-Provider Apps Rules
 
-1. **Four-Tier SoD & Rename-Proof Identity**: Isolate Tier-1 (`tupynambalucas-org-manager`), Tier-2A (`tupynambalucas-org-automation`, Bot ID `353557933`), Tier-2B (`tupynambalucas-org-guardian`, Bot ID `362146655`), Tier-3 (`tupynambalucas-developer-tools`, Bot ID `353560338`), and Google Cloud (`tupynambalucas-org-workspace`). Authenticate PR gates by immutable Bot User ID + `@tupynambalucas-dev/identity-portal-core`.
-2. **Three-File App Anatomy**: Every `foundation/identity/apps/{github,gcloud}/<slug>/` MUST contain `manifest.json` (`UnifiedAppManifestSchema`), `description.md` (`<!-- portal-summary: ... -->` + 5-part GFM), and `README.md` (Archetype D).
-3. **Zero-Disk-PEM**: Provision GitHub Apps via `https://identity-portal.tupynambalucas.dev/api/github/provision?tier=<tier>` directly into Infisical Cloud (`/governance`, `/delivery`, `/protection`, `/workstation`).
+1. **Multi-Provider SSOT & Rename-Proof Identity**: Declare all external apps under `foundation/identity/apps/{github,gcloud,discord,meta}/<slug>/` — 4-Tier GitHub Apps (`org-manager`, `org-automation` Bot `353557933`, `org-guardian` Bot `362146655`, `developer-tools` Bot `353560338`), Google Cloud (`org-workspace`), and Discord (`org-comms` `1580966648729309277`, `2..32` chars, bitfield `805325968`, `public_bot: false`).
+2. **Three-File App Anatomy**: Every app directory MUST contain `manifest.json` (`UnifiedAppManifestSchema`), `description.md` (`<!-- portal-summary: ... -->` + 5-part GFM), and `README.md` (Archetype D).
+3. **Zero-Disk Secrets & GitOps Reconcile**: Provision GitHub Apps via `https://identity-portal.tupynambalucas.dev/api/github/provision?tier=<tier>` into Infisical; reconcile Discord editable metadata via `PATCH /applications/@me` (`reconcile:discord`) and monitor UI-only drift via `GET /applications/@me`.
