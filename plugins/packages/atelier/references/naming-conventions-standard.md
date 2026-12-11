@@ -47,7 +47,7 @@ Authoritative reference and design manual for repositories, npm packages, plugin
 | **`atelier`** | `@tupynambalucas-dev/plugin-atelier` | `router-architect`<br>`skill-architect`<br>`rule-architect`<br>`hook-architect`<br>`plugin-architect`<br>`plan-architect` | *(none)* |
 | **`github-actions`** | `@tupynambalucas-dev/plugin-github-actions` | `github-actions-operator` | `github-flow` |
 | **`github-flow`** | `@tupynambalucas-dev/plugin-github-flow` | `github-flow-operator` | `github-flow` |
-| **`github-org`** | `@tupynambalucas-dev/plugin-github-org` | `github-org-operator`<br>`github-ruleset-operator`<br>`github-security-auditor`<br>`github-app-operator` | `github-org` |
+| **`github-org`** | `@tupynambalucas-dev/plugin-github-org` | `github-org-operator`<br>`github-ruleset-operator`<br>`github-security-auditor` | `github-org` |
 | **`github-releases`** | `@tupynambalucas-dev/plugin-github-releases` | `github-releases-operator` | `github-flow` |
 | **`github-repo`** | `@tupynambalucas-dev/plugin-github-repo` | `github-repo-architect`<br>`readme-architect`<br>`readme-auditor`<br>`monorepo-architect`<br>`community-health-architect`<br>`license-architect`<br>`github-standards-architect`<br>`mani-operator` | `github-org` |
 | **`gwork`** | `@tupynambalucas-dev/plugin-gwork` | `gwork-drive-operator`<br>`gwork-sheets-architect`<br>`gwork-docs-architect` | `gwork` |

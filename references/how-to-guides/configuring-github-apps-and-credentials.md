@@ -18,10 +18,10 @@ The `github-app-operator` skill includes a Node.js manifest automation script:
 
 ```bash
 # Provision the organization manager app
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=manager
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=manager
 
 # Provision the developer assistant app
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=assistant
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=assistant
 ```
 
 ### Execution Flow:

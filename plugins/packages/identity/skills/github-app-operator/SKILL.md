@@ -35,16 +35,16 @@ Activate this skill when:
 
 ```bash
 # Provision Tier 1 (Organization Control Plane):
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=manager
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=manager
 
 # Provision Tier 2A (CI/CD Execution & Delivery Plane):
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=automation
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=automation
 
 # Provision Tier 2B (Policy Enforcement & PR Approval Guardian Plane):
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=guardian
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=guardian
 
 # Provision Tier 3 (Workstation & CLI Plane):
-node plugins/packages/github-org/skills/github-app-operator/scripts/provision-app.js --profile=developer-tools
+node plugins/packages/identity/skills/github-app-operator/scripts/provision-app.js --profile=developer-tools
 ```
 
 Upon execution:
@@ -59,15 +59,15 @@ To audit all 4 machine identities against their declarative manifests in `founda
 
 ```bash
 # Run declarative drift inspection:
-node plugins/packages/github-org/skills/github-app-operator/scripts/audit-apps.js
+node plugins/packages/identity/skills/github-app-operator/scripts/audit-apps.js
 
 # Reconcile webhook endpoints automatically via REST API:
-node plugins/packages/github-org/skills/github-app-operator/scripts/audit-apps.js --reconcile-webhooks
+node plugins/packages/identity/skills/github-app-operator/scripts/audit-apps.js --reconcile-webhooks
 ```
 
 ---
 
 ## 4. Reference Links
 
-- [GitHub Domain Rules](../../rules/AGENTS.md)
-- [GitHub App MCP Server Specification](../../references/github-app-mcp-spec.md)
+- [Machine Identity Domain Rules](../../rules/identity.md)
+- [App Manifest Architect](../app-manifest-architect/SKILL.md)

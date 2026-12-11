@@ -1,57 +1,44 @@
 ---
 name: app-manifest-architect
-description: "Authors and audits 4-Tier GitHub App and GCP manifests, descriptions, and READMEs in foundation/identity/apps/."
+description: "Authors and audits multi-provider App manifests (GitHub, GCP, Discord, Meta), descriptions, and READMEs in foundation/identity/apps/."
 ---
 
-# App Manifest Architect
+# App Manifest Architect (`app-manifest-architect`)
 
-Governs declarative application specifications across `foundation/identity/apps/github/` (`org-manager`, `org-automation`, `org-guardian`, `developer-tools`) and `foundation/identity/apps/gcloud/` (`org-workspace`).
-
----
+Governs declarative application specifications across `foundation/identity/apps/{github,gcloud,discord,meta}/<slug>/`.
 
 ## 1. When to Use
 
 Activate this skill when:
-- Creating, renaming, or updating any app under `foundation/identity/apps/{github,gcloud}/<slug>/`.
-- Authoring `manifest.json` (Zod `UnifiedAppManifestSchema`), `description.md`, or Archetype D `README.md` files.
-- Debugging Zod schema validation errors, `generate-registry.ts` build failures, or `audit-apps.js` drift reports.
-
----
+- Creating, renaming, or updating any app under `foundation/identity/apps/{github,gcloud,discord,meta}/<slug>/`.
+- Authoring `manifest.json` (Zod `UnifiedAppManifestSchema`), `description.md`, or Archetype D `README.md`.
+- Debugging Zod schema validation errors, `generate-registry.ts` build failures, or drift reports.
 
 ## 2. Core Invariants (3-File App Anatomy)
 
 Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md):
 
 1. **`manifest.json` (Unified Zod v4 Contract)**:
-   - Discriminated by `"provider": "github" | "gcloud"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
-   - `generate-registry.ts` validates against `UnifiedAppManifestSchema` and projects pure GitHub Manifest Flow payloads (`GITHUB_MANIFESTS_BY_SLUG`) without leaking `portal` metadata.
+   - Discriminated by `"provider": "github" | "gcloud" | "discord"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
+   - `generate-registry.ts` validates against `UnifiedAppManifestSchema` and projects `GITHUB_APP_TIERS`, `DISCORD_APP_TIERS`, and `PORTAL_APPS_CATALOG`.
 2. **`description.md` (Canonical GFM + Portal Summary)**:
-   - Starts with `<!-- portal-summary: <pt-BR summary> -->` followed by the 5-part GFM Markdown anatomy (en-US, zero emojis).
-   - Never embed `description` inline inside `manifest.json`.
+   - Starts with `<!-- portal-summary: <summary> -->` followed by the 5-part GFM Markdown anatomy (`en-US`, zero emojis).
 3. **`README.md` (Archetype D Technical Spec)**:
    - Enforces `readme-architect` Archetype D (`en-US`, zero emojis, no duplication of `description.md` prose).
-4. **Immutable Bot Identity (`botUserId`)**:
-   - Record the GitHub numeric `Bot User ID` (`GET /users/<slug>[bot]`) in `portal.botUserId` and set `canOpenAutomatedPrs: true` or `isPrApprover: true` so PR gates remain 100% rename-proof.
+4. **Immutable Identities**:
+   - GitHub: record numeric `Bot User ID` (`portal.botUserId`) and `canOpenAutomatedPrs` / `isPrApprover`.
+   - Discord: record numeric `application_id` (`discord.application_id`), canonical `permissions_bitfield`, `oauth_scopes`, `public_bot: false`, and `tags`.
 
----
+## 3. Provider Name & Manifest Guardrails
 
-## 3. GitHub App Manifest Guardrails
-
-1. **Standard URLs**:
-   - `url`: `"https://identity-portal.tupynambalucas.dev/apps/<slug>"`
-   - `redirect_url`: `"https://identity-portal.tupynambalucas.dev/api/github/callback"`
-   - `hook_attributes.url`: `"https://identity-portal.tupynambalucas.dev/webhooks/github"` (`active: true` ONLY for `org-guardian`).
-2. **Forbidden Fields & Values**:
-   - NEVER include `"installation"` or `"installation_repositories"` in `default_events`.
-   - NEVER include `"team_discussions"` in `default_permissions`.
-   - NEVER end `github.name` with `-bot` or exceed 34 characters.
-
----
+- **GitHub Apps**: `github.name` max **34 chars**, never end with `-bot`; forbid `installation`/`installation_repositories` in `default_events` and `team_discussions` in `default_permissions`; point `url`, `redirect_url`, and `hook_attributes.url` to `identity-portal.tupynambalucas.dev`.
+- **Discord Bots**: `discord.app_name` strictly **2 to 32 chars** (enforced by `DiscordManifestPayloadSchema`); `public_bot: false`; never grant `Administrator` or `Manage Guild`; point `/terms` and `/privacy` to `identity-portal.tupynambalucas.dev`.
+- **Google Cloud & Meta**: Point compliance URLs (`terms`, `privacy`, and `data-deletion` for Meta) to `identity-portal.tupynambalucas.dev`.
 
 ## 4. Verification Commands
 
 ```bash
-pnpm --filter @tupynambalucas-dev/identity-portal-core build
-pnpm --filter @tupynambalucas-dev/identity-portal-core typecheck
-node plugins/packages/github-org/skills/github-app-operator/scripts/audit-apps.js
+pnpm --dir foundation --filter @tupynambalucas-dev/identity-portal-core build
+pnpm --dir foundation --filter @tupynambalucas-dev/identity-portal-api test
+node plugins/packages/identity/skills/github-app-operator/scripts/audit-apps.js
 ```
