@@ -5,7 +5,7 @@ description: Provision and audit Discord categories, RBAC channels, and scoped w
 
 # Discord Operations Operator (`tupynambalucas.dev`)
 
-Use this skill to manage the hybrid `tupynambalucas.dev` Discord server (public `Community` + private `Operations` RBAC) using `@tupynambalucas-dev/mcp-discord` (`tupynambalucas-org-communications`, SSOT in `foundation/identity/apps/discord/org-communications/manifest.json`, bitfield `536890384`).
+Use this skill to manage the hybrid `tupynambalucas.dev` Discord server (public `Community` + private `Operations` RBAC) using `@tupynambalucas-dev/mcp-discord` (`tupynambalucas-org-communications`, SSOT in `foundation/identity/apps/discord/org-communications/manifest.json`, bitfield `805325968`).
 
 ## Canonical Hybrid Server Topology (`tupynambalucas.dev`)
 
