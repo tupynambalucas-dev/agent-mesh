@@ -15,4 +15,4 @@ Sovereign, token-efficient Discord REST API v10 MCP server for `tupynambalucas.d
 - `DISCORD_MCP_TOOLSETS` (default: `ops`; set `all` for full server governance)
 - `DISCORD_MCP_READ_ONLY` (default: `false`)
 - `DISCORD_ALLOW_DANGEROUS_PERMS` (default: `false`)
-- `DISCORD_ALLOW_CHANNEL_EMOJIS` (default: `false`; set `true` to preserve visual Unicode prefixes on Discord category/channel/role names)
+- `DISCORD_ALLOW_EMOJIS` (default: `true`; allows visual Unicode emojis in live Discord messages, embeds, channels, categories, threads, and events while keeping `X-Audit-Log-Reason`, code, and docs Zero-Emoji)

@@ -16,8 +16,8 @@ Use this skill when operating public community spaces, roles, moderation, or gui
 - **`commands`**: `discord_list_app_commands`, `discord_upsert_app_command`, `discord_delete_app_command` (`dryRun: true` default) for `tupynambalucas-communications-discord` Worker slash commands (`/drift`, `/status`, `/pr`).
 - **`catalog`**: `discord_rest_query` (`GET`) and `discord_rest_mutate` (`POST`/`PUT`/`PATCH`/`DELETE`, `dryRun: true` on `DELETE`) covering all 238 Discord REST API v10 endpoints on allow-listed guilds.
 
-## Guardrails
+## Guardrails & Visual Formatting Standard
 
-- Never weaken `@everyone: VIEW_CHANNEL = Deny` on the private `Operations` category.
+- Never weaken `@everyone: VIEW_CHANNEL = Deny` on private categories (`PARTNERS & CONTRACTORS`, `ENGINEERING`, `STUDY & LAB`, `OPERATIONS`, `VOICE & HUDDLES`, `EXECUTIVE & SECRET`).
 - Always preview destructive actions (`dryRun: true`) and request explicit human approval before applying `dryRun: false`.
-- Keep Zero-Emoji and `allowed_mentions: { parse: [] }` on all operational messages.
+- **Rich Visual Formatting & Scoped Discord Emojis**: For `#rules-and-conduct`, `#announcements`, onboarding cards, and community embeds, use **one unnumbered embed per section**, semantic accent colors, `##`/`>` Discord Markdown, masked `[Label](url)` links, and restrained Unicode emojis inside Discord UI (`DISCORD_ALLOW_EMOJIS=true`, keeping code/docs/audit-logs Zero-Emoji and enforcing `allowed_mentions: { parse: [] }`). Read [references/discord-visual-formatting.md](./references/discord-visual-formatting.md) before authoring public Discord pages.

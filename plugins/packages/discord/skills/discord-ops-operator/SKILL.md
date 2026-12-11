@@ -17,16 +17,16 @@ Use this skill to manage the enterprise `tupynambalucas.dev` Discord server (Git
 
 - `Owner` -> `tupynambalucas-org-comms` -> `Lead Architects` (`lead-architects`) -> `Security Managers` (`security-managers`) -> `Infra & DevOps` (`infra-ops`) -> `Core Engineers` (`core-engineers`) -> `Creative Team` (`creative-team`) -> `Technical Writers` (`technical-writers`) -> `Contractors` (`contractors`) -> `@everyone`.
 
-## Canonical 7-Category Enterprise Topology (`tupynambalucas.dev`)
+## Canonical 8-Category Enterprise Topology (`tupynambalucas.dev`)
 
-- **`COMMUNITY & RULES`** (Top, Public read-only): `#rules-and-conduct` (native `rules_channel_id`, Contributor Covenant v2.1), `#announcements`, `#releases-and-changelog`, `#member-arrivals`.
-- **`COMMUNITY`** (Public read/write): `#general`, `#support`, `#ideas-and-showcase`, Voice `Community Lounge`.
-- **`PARTNERS & CONTRACTORS`** (Private: `Owner`, `Lead Architects`, `Core Engineers`, `Creative Team`, `Contractors`): `#partner-sync`, `#external-deliverables`, Voice `Partner Huddle`.
-- **`ENGINEERING`** (Internal: all GitHub teams except `Contractors`): `#engineering-general`, `#architecture-rfc`, `#core-development`, `#infra-and-cloud`, `#security-ops` (restricted to SecOps/Infra/Leads), `#design-and-brand`, `#docs-and-content`.
-- **`OPERATIONS`** (Private RBAC + Live Webhooks — NEVER delete these 5 webhook channel IDs):
-  - `#identity-alerts` (`DISCORD_WEBHOOK_IDENTITY`, native `public_updates_channel_id`), `#security-gates` (`DISCORD_WEBHOOK_SECURITY`), `#deployments` (`DISCORD_WEBHOOK_DEPLOYS`), `#pull-requests` (`DISCORD_WEBHOOK_PRS`), `#contact-inbox` (`DISCORD_WEBHOOK_CONTACT`), `#member-audit` (`GUILD_MEMBER_ADD`/`REMOVE` audit log).
-- **`VOICE & HUDDLES`** (Internal tiered Voice): `Daily Standup`, `Pair Programming`, `Design & Docs Studio`, `Incident War Room` (Ops/Security/Leads only).
-- **`EXECUTIVE & LEADERSHIP`** (Secret highest clearance — `Owner` + `Lead Architects` only; `Security Managers` on `#audit-and-governance` only): `#leadership-sync`, `#strategy-and-roadmap`, `#audit-and-governance`, Voice `Executive Boardroom`.
+- **`COMMUNITY & RULES`** *(Top, Serious, Public read-only)*: `#rules-and-conduct` (native `rules_channel_id`, multi-embed Contributor Covenant v2.1), `#announcements`, `#releases-and-changelog`, `#member-arrivals`.
+- **`COMMUNITY HUB`** *(Serious, Public read/write)*: `#general`, `#support`, `#ideas-and-showcase`, Voice `Community Lounge`.
+- **`PARTNERS & CONTRACTORS`** *(Serious, Private: `Owner`, `Lead Architects`, `Core Engineers`, `Creative Team`, `Contractors`)*: `#partner-sync`, `#external-deliverables`, Voice `Partner Huddle`.
+- **`ENGINEERING`** *(Relaxed dev-culture, Internal: all GitHub teams except `Contractors`)*: `#dev-tavern`, `#blueprint-lab`, `#code-forge`, `#cloud-bunker`, `#sec-fortress` (SecOps/Infra/Leads only), `#pixel-atelier`, `#lore-and-docs`.
+- **`STUDY & LAB`** *(Internal study & R&D)*: `#study-corner`, `#ai-and-research-lab`, `#reading-and-bookmarks`, Voice `Focus & Study Hall`.
+- **`OPERATIONS`** *(Serious, Private RBAC + 5 Live Webhooks — NEVER delete webhook channel IDs)*: `#identity-alerts` (`DISCORD_WEBHOOK_IDENTITY`, native `public_updates_channel_id`), `#security-gates`, `#deployments`, `#pull-requests`, `#contact-inbox` (Owner/Leads), `#member-audit` (`GUILD_MEMBER_ADD`/`REMOVE` audit log).
+- **`VOICE & HUDDLES`** *(Relaxed dev-culture, Internal tiered Voice)*: `Morning Coffee Sync`, `Code Bunker`, `Pixel & Lore Lounge`, `Incident War Room` (Ops/Security/Leads only).
+- **`EXECUTIVE & SECRET`** *(2-Tier Secret — category base `Owner` only)*: `#gang-operations` (`Owner` ONLY), `#architects-council` + Voice `Council War Room` (`Owner` + `Lead Architects` ONLY), `#audit-and-governance` (`Owner` + `Lead Architects` + `Security Managers`).
 
 ## Idempotent Provisioning Workflow (MCP + REST API Fallback)
 

@@ -49,7 +49,7 @@ Sovereign Antigravity and Claude Code plugin for `tupynambalucas.dev` providing 
 | `DISCORD_MCP_TOOLSETS` | No | `ops` | Enabled toolsets (`ops`, `roles`, `community`, `moderation`, `commands`, `catalog`, or `all`). |
 | `DISCORD_MCP_READ_ONLY` | No | `false` | Restricts exposed MCP tools to `readOnlyHint: true`. |
 | `DISCORD_ALLOW_DANGEROUS_PERMS` | No | `false` | Keeps `ADMINISTRATOR` and `MANAGE_GUILD` blocked on team role mutations. |
-| `DISCORD_ALLOW_CHANNEL_EMOJIS` | No | `false` | Set `true` to preserve visual Unicode prefixes on Discord UI category/channel/role names. |
+| `DISCORD_ALLOW_EMOJIS` | No | `true` | Allows restrained visual Unicode emojis in live Discord UI (channels, categories, rules, announcements, embeds) while keeping code, docs, and audit logs Zero-Emoji. |
 
 ## License
 
