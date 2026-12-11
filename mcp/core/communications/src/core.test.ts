@@ -38,12 +38,12 @@ describe('@tupynambalucas-dev/mcp-core-communications', () => {
     assert.throws(() =>
       AppDriftPointerSchema.parse({
         provider: 'discord',
-        appSlug: 'org-communications',
-        appName: 'tupynambalucas-org-communications',
+        appSlug: 'org-comms',
+        appName: 'tupynambalucas-org-comms',
         driftCount: 1,
         severity: 'warning',
         trigger: 'cron',
-        portalDriftUrl: 'https://identity-portal.tupynambalucas.dev/apps/org-communications/drift',
+        portalDriftUrl: 'https://identity-portal.tupynambalucas.dev/apps/org-comms/drift',
         leakedSecret: 'should-fail',
       }),
     );
