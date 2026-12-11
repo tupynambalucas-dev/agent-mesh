@@ -43,7 +43,7 @@ function sanitizeDiscordLabel(value: string, allowEmojis?: unknown): string {
   const allow =
     typeof allowEmojis === 'boolean'
       ? allowEmojis
-      : parseBooleanFlag(process.env.DISCORD_ALLOW_CHANNEL_EMOJIS, false);
+      : parseBooleanFlag(process.env.DISCORD_ALLOW_EMOJIS ?? process.env.DISCORD_ALLOW_CHANNEL_EMOJIS, true);
   return allow ? value.trim() : stripUnicodeEmojis(value);
 }
 
@@ -169,7 +169,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           type: typeof a.type === 'number' ? a.type : 0,
           ...(a.parentId ? { parent_id: String(a.parentId) } : {}),
-          ...(a.topic ? { topic: stripUnicodeEmojis(String(a.topic)) } : {}),
+          ...(a.topic ? { topic: sanitizeDiscordLabel(String(a.topic), a.allowEmojis) } : {}),
           ...(typeof a.bitrate === 'number' ? { bitrate: a.bitrate } : {}),
           ...(typeof a.userLimit === 'number' ? { user_limit: a.userLimit } : {}),
           ...(a.rtcRegion ? { rtc_region: String(a.rtcRegion) } : {}),
@@ -214,7 +214,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         reason: a.reason as string | undefined,
         body: {
           ...(a.name !== undefined ? { name: sanitizeDiscordLabel(String(a.name), a.allowEmojis) } : {}),
-          ...(a.topic !== undefined ? { topic: stripUnicodeEmojis(String(a.topic)) } : {}),
+          ...(a.topic !== undefined ? { topic: sanitizeDiscordLabel(String(a.topic), a.allowEmojis) } : {}),
           ...(a.parentId !== undefined ? { parent_id: a.parentId } : {}),
           ...(a.position !== undefined ? { position: a.position } : {}),
           ...(a.bitrate !== undefined ? { bitrate: a.bitrate } : {}),
@@ -590,7 +590,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     readOnly: false,
     definition: {
       name: 'discord_execute_webhook',
-      description: 'Send a Zero-Emoji message/embed through a webhook URL with allowed_mentions={parse:[]} enforced.',
+      description: 'Send a formatted message or rich multi-embed payload through a webhook URL with allowed_mentions={parse:[]} enforced (Discord UI emojis permitted by default via DISCORD_ALLOW_EMOJIS).',
       annotations: WRITE_ANNOTATIONS,
       inputSchema: {
         type: 'object',
@@ -600,6 +600,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           content: { type: 'string' },
           username: { type: 'string' },
           embeds: { type: 'array', items: { type: 'object' } },
+          allowEmojis: { type: 'boolean' },
         },
       },
     },
@@ -608,6 +609,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         content: a.content as string | undefined,
         username: a.username as string | undefined,
         embeds: a.embeds as Array<Record<string, unknown>> | undefined,
+        allowEmojis: a.allowEmojis as boolean | undefined,
       }),
   },
   {
@@ -895,7 +897,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
     readOnly: false,
     definition: {
       name: 'discord_send_message',
-      description: 'Send a message or rich embed to a channel or thread (allowed_mentions={parse:[]} enforced).',
+      description: 'Send a rich message or multi-embed layout to a channel or thread (allowed_mentions={parse:[]} enforced; Discord UI emojis enabled by default via DISCORD_ALLOW_EMOJIS).',
       annotations: WRITE_ANNOTATIONS,
       inputSchema: {
         type: 'object',
@@ -905,6 +907,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           channel: { type: 'string' },
           content: { type: 'string' },
           embeds: { type: 'array', items: { type: 'object' } },
+          allowEmojis: { type: 'boolean' },
         },
       },
     },
@@ -915,7 +918,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         method: 'POST',
         path: `/channels/${channelId}/messages`,
         body: {
-          ...(a.content ? { content: stripUnicodeEmojis(String(a.content)) } : {}),
+          ...(a.content ? { content: sanitizeDiscordLabel(String(a.content), a.allowEmojis) } : {}),
           ...(a.embeds ? { embeds: a.embeds } : {}),
           allowed_mentions: { parse: [] },
         },
@@ -938,6 +941,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           name: { type: 'string' },
           content: { type: 'string' },
           autoArchiveDuration: { type: 'number', enum: [60, 1440, 4320, 10080] },
+          allowEmojis: { type: 'boolean' },
         },
       },
     },
@@ -948,9 +952,9 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         method: 'POST',
         path: `/channels/${channelId}/threads`,
         body: {
-          name: stripUnicodeEmojis(String(a.name)),
+          name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           auto_archive_duration: Number(a.autoArchiveDuration ?? 1440),
-          ...(a.content ? { message: { content: stripUnicodeEmojis(String(a.content)), allowed_mentions: { parse: [] } } } : {}),
+          ...(a.content ? { message: { content: sanitizeDiscordLabel(String(a.content), a.allowEmojis), allowed_mentions: { parse: [] } } } : {}),
         },
       });
     },
@@ -997,14 +1001,14 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         method: 'POST',
         path: `/guilds/${guildId}/scheduled-events`,
         body: {
-          name: stripUnicodeEmojis(String(a.name)),
+          name: sanitizeDiscordLabel(String(a.name), a.allowEmojis),
           privacy_level: 2,
           scheduled_start_time: String(a.scheduledStartTime),
           ...(a.scheduledEndTime ? { scheduled_end_time: String(a.scheduledEndTime) } : {}),
           entity_type: Number(a.entityType),
-          ...(a.description ? { description: stripUnicodeEmojis(String(a.description)) } : {}),
+          ...(a.description ? { description: sanitizeDiscordLabel(String(a.description), a.allowEmojis) } : {}),
           ...(a.channelId ? { channel_id: String(a.channelId) } : {}),
-          ...(a.location ? { entity_metadata: { location: stripUnicodeEmojis(String(a.location)) } } : {}),
+          ...(a.location ? { entity_metadata: { location: sanitizeDiscordLabel(String(a.location), a.allowEmojis) } } : {}),
         },
       });
     },
@@ -1056,6 +1060,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
           messageId: { type: 'string' },
           content: { type: 'string' },
           embeds: { type: 'array', items: { type: 'object' } },
+          allowEmojis: { type: 'boolean' },
         },
       },
     },
@@ -1066,7 +1071,7 @@ const TOOL_SPECS: readonly ToolSpec[] = [
         method: 'PATCH',
         path: `/channels/${channelId}/messages/${String(a.messageId)}`,
         body: {
-          ...(a.content !== undefined ? { content: stripUnicodeEmojis(String(a.content)) } : {}),
+          ...(a.content !== undefined ? { content: sanitizeDiscordLabel(String(a.content), a.allowEmojis) } : {}),
           ...(a.embeds !== undefined ? { embeds: a.embeds } : {}),
           allowed_mentions: { parse: [] },
         },

@@ -1,6 +1,7 @@
 import {
   assertAllowedId,
   createRestClient,
+  parseBooleanFlag,
   parseCsvList,
   stripUnicodeEmojis,
   type RestClient,
@@ -51,7 +52,7 @@ export interface DiscordClient {
   }): Promise<T>;
   executeWebhook(
     webhookUrl: string,
-    payload: { content?: string; username?: string; embeds?: Array<Record<string, unknown>> },
+    payload: { content?: string; username?: string; embeds?: Array<Record<string, unknown>>; allowEmojis?: boolean },
   ): Promise<unknown>;
 }
 
@@ -121,19 +122,24 @@ export function createDiscordClient(): DiscordClient {
 
     async executeWebhook(
       webhookUrl: string,
-      payload: { content?: string; username?: string; embeds?: Array<Record<string, unknown>> },
+      payload: { content?: string; username?: string; embeds?: Array<Record<string, unknown>>; allowEmojis?: boolean },
     ): Promise<unknown> {
       if (!/^https:\/\/(canary\.|ptb\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+/.test(webhookUrl)) {
         throw new Error('Invalid Discord webhook URL format.');
       }
+      const allowEmojis =
+        typeof payload.allowEmojis === 'boolean'
+          ? payload.allowEmojis
+          : parseBooleanFlag(process.env.DISCORD_ALLOW_EMOJIS ?? process.env.DISCORD_ALLOW_CHANNEL_EMOJIS, true);
+      const format = (v: string) => (allowEmojis ? v.trim() : stripUnicodeEmojis(v));
       const webhookRest = createRestClient({ baseUrl: '' });
       return webhookRest.request({
         method: 'POST',
         path: webhookUrl,
         query: { wait: true },
         body: {
-          ...(payload.content ? { content: stripUnicodeEmojis(payload.content) } : {}),
-          ...(payload.username ? { username: stripUnicodeEmojis(payload.username) } : {}),
+          ...(payload.content ? { content: format(payload.content) } : {}),
+          ...(payload.username ? { username: format(payload.username) } : {}),
           ...(payload.embeds ? { embeds: payload.embeds } : {}),
           allowed_mentions: { parse: [] },
         },
