@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const SeveritySchema = z.enum(['info', 'warning', 'critical']);
+export const SeveritySchema = z.enum(['info', 'warning', 'critical', 'success']);
 export type Severity = z.infer<typeof SeveritySchema>;
 
 export const AlertChannelSchema = z.enum([
@@ -9,6 +9,8 @@ export const AlertChannelSchema = z.enum([
   'prs',
   'security',
   'deploys',
+  'releases',
+  'changelogs',
 ]);
 export type AlertChannel = z.infer<typeof AlertChannelSchema>;
 
