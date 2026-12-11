@@ -1,13 +1,14 @@
+import { stripUnicodeEmojis } from '@tupynambalucas-dev/mcp-core-communications';
 import type { DiscordChannel, DiscordClient, DiscordRole } from './discord-client.js';
 
 const SNOWFLAKE_RE = /^\d{17,20}$/;
 
 function normalizeName(value: string): string {
-  return value
+  return stripUnicodeEmojis(value)
     .replace(/^[#@]+/, '')
     .replace(/^<[#@]&?!?(\d+)>$/, '$1')
     .toLowerCase()
-    .replace(/[\s_-]+/g, '');
+    .replace(/[\u2502|\u30FB\u2500\u2022\u00B7\s_-]+/g, '');
 }
 
 export async function resolveChannelId(
