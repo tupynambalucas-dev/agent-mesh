@@ -39,6 +39,14 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-cloudflare"
     },
+    "plugins/packages/communications": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-communications"
+    },
+    "plugins/packages/discord": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-discord"
+    },
     "plugins/packages/docusaurus": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-docusaurus"
@@ -67,6 +75,14 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-gwork"
     },
+    "plugins/packages/identity": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-identity"
+    },
+    "plugins/packages/meta": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-meta"
+    },
     "plugins/packages/profile": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-profile"
@@ -83,6 +99,10 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-web"
     },
+    "mcp/core/communications": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/mcp-core-communications"
+    },
     "mcp/core/github": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/mcp-core-github"
@@ -90,6 +110,14 @@
     "mcp/servers/appsheet": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/mcp-appsheet"
+    },
+    "mcp/servers/communications": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/mcp-communications"
+    },
+    "mcp/servers/discord": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/mcp-discord"
     },
     "mcp/servers/firecrawl": {
       "release-type": "node",
@@ -118,6 +146,10 @@
     "mcp/servers/memory": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/mcp-memory"
+    },
+    "mcp/servers/meta": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/mcp-meta"
     },
     "mcp/servers/playwright": {
       "release-type": "node",

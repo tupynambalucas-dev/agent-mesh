@@ -20,6 +20,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./http": {
+      "types": "./dist/http-client.d.ts",
+      "import": "./dist/http-client.js"
+    },
+    "./guardrails": {
+      "types": "./dist/guardrails.d.ts",
+      "import": "./dist/guardrails.js"
+    },
+    "./responses": {
+      "types": "./dist/mcp-responses.d.ts",
+      "import": "./dist/mcp-responses.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/common.schema.d.ts",
+      "import": "./dist/schemas/common.schema.js"
     }
   },
   "scripts": {
