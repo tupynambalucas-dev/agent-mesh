@@ -43,7 +43,8 @@ export const extractToolSchema = z.object({
 
 export async function handleExtractTool(args: unknown) {
   const parsed = extractToolSchema.parse(args);
-  const result = await (firecrawlClient as any).asyncExtract(parsed.urls, {
+  const result = await firecrawlClient.extract({
+    urls: parsed.urls,
     prompt: parsed.prompt,
     schema: parsed.schema,
     systemPrompt: parsed.systemPrompt,

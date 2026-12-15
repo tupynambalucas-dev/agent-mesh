@@ -40,9 +40,11 @@ export const batchScrapeToolSchema = z.object({
 
 export async function handleBatchScrapeTool(args: unknown) {
   const parsed = batchScrapeToolSchema.parse(args);
-  const result = await (firecrawlClient as any).batchScrapeUrls(parsed.urls, {
-    formats: parsed.formats,
-    onlyMainContent: parsed.onlyMainContent,
+  const result = await firecrawlClient.batchScrape(parsed.urls, {
+    options: {
+      formats: parsed.formats,
+      onlyMainContent: parsed.onlyMainContent,
+    },
   });
 
   return {

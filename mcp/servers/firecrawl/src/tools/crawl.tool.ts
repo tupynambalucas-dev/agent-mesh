@@ -60,7 +60,7 @@ export const crawlToolSchema = z.object({
 
 export async function handleCrawlTool(args: unknown) {
   const parsed = crawlToolSchema.parse(args);
-  const result = await (firecrawlClient as any).crawlUrl(parsed.url, {
+  const result = await firecrawlClient.crawl(parsed.url, {
     limit: parsed.limit,
     maxDiscoveryDepth: parsed.maxDiscoveryDepth,
     allowExternalLinks: parsed.allowExternalLinks,

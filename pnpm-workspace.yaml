@@ -29,7 +29,7 @@ catalogs:
   mcp-stack:
     '@modelcontextprotocol/sdk': ^1.6.1
     fastify: ^5.2.1
-    firecrawl: ^1.13.4
+    firecrawl: ^4.60.0
     '@octokit/auth-app': ^7.1.5
     '@octokit/core': ^6.1.4
     googleapis: ^144.0.0
