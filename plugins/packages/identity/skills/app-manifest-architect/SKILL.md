@@ -19,8 +19,8 @@ Activate this skill when:
 Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md) with **exactly 3 files** (never create a per-app `AGENTS.md` inside `apps/<provider>/<slug>/`; declarative identity assets are governed by the Layer-2 router `foundation/identity/AGENTS.md` under the 3-Layer Ceiling):
 
 1. **`manifest.json` (Unified Zod v4 Contract)**:
-   - Discriminated by `"provider": "github" | "gcloud" | "discord"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
-   - `generate-registry.ts` validates against `UnifiedAppManifestSchema` and projects `GITHUB_APP_TIERS`, `DISCORD_APP_TIERS`, and `PORTAL_APPS_CATALOG`.
+   - Discriminated by `"provider": "github" | "gcloud" | "discord" | "meta"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
+   - `generate-registry.ts` validates against `UnifiedAppManifestSchema` and projects `GITHUB_APP_TIERS`, `DISCORD_APP_TIERS`, `META_APP_TIERS`, and `PORTAL_APPS_CATALOG`.
 2. **`description.md` (Canonical GFM + Portal Summary)**:
    - Starts with `<!-- portal-summary: <summary> -->` followed by the 5-part GFM Markdown anatomy (`en-US`, zero emojis).
 3. **`README.md` (Archetype D Technical Spec)**:

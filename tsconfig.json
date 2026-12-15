@@ -2,8 +2,11 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "files": [],
   "references": [
+    { "path": "./mcp/core/communications" },
     { "path": "./mcp/core/github" },
     { "path": "./mcp/servers/appsheet" },
+    { "path": "./mcp/servers/communications" },
+    { "path": "./mcp/servers/discord" },
     { "path": "./mcp/servers/firecrawl" },
     { "path": "./mcp/servers/github-delivery" },
     { "path": "./mcp/servers/github-governance" },
@@ -11,6 +14,7 @@
     { "path": "./mcp/servers/infisical" },
     { "path": "./mcp/servers/linkedin" },
     { "path": "./mcp/servers/memory" },
+    { "path": "./mcp/servers/meta" },
     { "path": "./mcp/servers/playwright" }
   ]
 }
