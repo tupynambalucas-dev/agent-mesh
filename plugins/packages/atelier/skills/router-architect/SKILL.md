@@ -42,19 +42,20 @@ Every `AGENTS.md` file MUST follow a deterministic section layout:
 
 ---
 
-## 3. AAIF Open Standard & Instruction Budgeting
+## 3. AAIF Open Standard & 2026 Empirical Context Engineering
 
-### The 150-Line Instruction Budget
-Frontier LLMs reliably track ~150-200 instructions before attention degrades. To ensure high rule compliance and prevent context bloat:
-- Every `AGENTS.md` file at Layer 1, Layer 2, and Layer 3 MUST target `< 150 lines` of concise, actionable directives.
-- Bloated routers that exceed 200 lines waste prompt tokens on every turn and dilute model reasoning.
+### The 40-100 Line Sweet Spot (150-Line Hard Ceiling)
+Peer-reviewed 2026 agent benchmarks (ETH Zurich `arXiv:2602.11988` and Lulla et al. `arXiv:2601.20404`) demonstrate that bloated or boilerplate `AGENTS.md` files increase inference cost by >20% and degrade task success, whereas concise, commands-first routers reduce runtime and token waste:
+- Target **`40-100 lines`** per router (**`150 lines` hard ceiling**; never exceed 200 lines).
+- **Commands-First**: Lead with exact scoped commands (`pnpm --filter <pkg> test`, `typecheck`, `lint`) so agents never trigger slow repo-wide runs.
+- **Non-Inferable Constraints Only**: Document implicit architectural boundaries, production gotchas, and vault/security invariants that cannot be inferred from reading code. Never restate directory trees, file listings, or prose already visible in `package.json` or `README.md`.
 
 ### The Progressive Disclosure Pattern (Routing vs. Inlining)
 An `AGENTS.md` file is a **router**, not an encyclopedia:
-- **Do**: Point the agent to domain skills, schema files, test suites, or DiÃ¡taxis documentation hubs (`references/`) via clickable relative links.
-- **Do**: State non-negotiable operational invariants.
-- **Don't**: Paste thousands of lines of API types, database schemas, or full tutorial texts directly into `AGENTS.md`.
-- **Don't**: Re-summarize package-level internal details in the root router.
+- **Do**: Point the agent to domain skills, schema files, test suites, or Diataxis documentation hubs (`references/`) via clickable relative links.
+- **Do**: State non-negotiable operational invariants and scoped CLI commands.
+- **Don't**: Paste API types, database schemas, or tutorial prose directly into `AGENTS.md`.
+- **Don't**: Duplicate global governance rules or package-level internal details across sibling routers.
 
 ### Anti-Context Poisoning Safeguards
 - Hardcoding rapidly changing transient files, temporary scratch notes, or speculative function signatures poisons the agent's mental model.
@@ -67,8 +68,8 @@ An `AGENTS.md` file is a **router**, not an encyclopedia:
 - **Strict 3-Layer Ceiling**: `AGENTS.md` context routers are strictly limited to 3 architectural layers:
   - Layer 1: Monorepo Root (`/AGENTS.md`).
   - Layer 2: Subsystem Bounded Context (`/<subsystem>/AGENTS.md` - e.g., `mcp/`, `plugins/`, `references/`, `.agents/`).
-  - Layer 3: Sovereign Package / Domain Package (`/<subsystem>/servers/<pkg>/AGENTS.md`, `/<subsystem>/core/<pkg>/AGENTS.md`, or `/<subsystem>/packages/<pkg>/AGENTS.md`). Intermediate grouping directories (`servers/`, `core/`, `packages/`) MUST NOT contain `AGENTS.md` or `README.md` files.
-- **Layer 4+ Context Proliferation Prohibited**: NEVER create `AGENTS.md` files below Layer 3. Specifically, leaf content folders, documentation quadrants (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`), AI artifact containers (`.agents/plans/`, `.agents/reports/`), `src/`, `skills/`, `tests/`, and `docs/` must NEVER contain an `AGENTS.md`.
+  - Layer 3: **Sovereign Executable / Buildable Package ONLY** (`/<subsystem>/servers/<pkg>/AGENTS.md`, `/<subsystem>/core/<pkg>/AGENTS.md`, `/<subsystem>/packages/<pkg>/AGENTS.md`, or deployable Worker/service with its own `package.json`, `go.mod`, `pyproject.toml`, or `wrangler.jsonc`). Intermediate grouping directories (`servers/`, `core/`, `packages/`, `portal/`, `apps/`) MUST NOT contain `AGENTS.md` or boilerplate `README.md` files.
+- **Declarative Asset Folders & Layer 4+ Prohibited**: NEVER create `AGENTS.md` files inside pure declarative asset/config directories that lack independent build/runtime commands (such as `foundation/identity/apps/{github,gcloud,discord}/<slug>/`), leaf content folders, Diataxis quadrants (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`), AI artifact containers (`.agents/plans/`, `.agents/reports/`), `src/`, `skills/`, `tests/`, or `docs/`. Govern declarative asset folders from their Layer-2 Subsystem router.
 - **Anti-Context Flooding**: Spawning redundant routers in subdirectories forces the AI agent to recursively load duplicate instructions, diluting context budgets.
 - **No Duplication**: Never copy global governance rules into local `AGENTS.md` files; inherit them via `<parent>` references.
 - **No Stale Pointers**: All relative links must point to existing files on disk.

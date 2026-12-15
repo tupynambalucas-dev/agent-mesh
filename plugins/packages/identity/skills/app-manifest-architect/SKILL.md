@@ -14,9 +14,9 @@ Activate this skill when:
 - Authoring `manifest.json` (Zod `UnifiedAppManifestSchema`), `description.md`, or Archetype D `README.md`.
 - Debugging Zod schema validation errors, `generate-registry.ts` build failures, or drift reports.
 
-## 2. Core Invariants (3-File App Anatomy)
+## 2. Core Invariants (3-File App Anatomy — No Per-App `AGENTS.md`)
 
-Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md):
+Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md) with **exactly 3 files** (never create a per-app `AGENTS.md` inside `apps/<provider>/<slug>/`; declarative identity assets are governed by the Layer-2 router `foundation/identity/AGENTS.md` under the 3-Layer Ceiling):
 
 1. **`manifest.json` (Unified Zod v4 Contract)**:
    - Discriminated by `"provider": "github" | "gcloud" | "discord"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
@@ -27,12 +27,12 @@ Every app directory MUST follow [references/app-anatomy-standard.md](./reference
    - Enforces `readme-architect` Archetype D (`en-US`, zero emojis, no duplication of `description.md` prose).
 4. **Immutable Identities**:
    - GitHub: record numeric `Bot User ID` (`portal.botUserId`) and `canOpenAutomatedPrs` / `isPrApprover`.
-   - Discord: record numeric `application_id` (`discord.application_id`), canonical `permissions_bitfield`, `oauth_scopes`, `public_bot: false`, and `tags`.
+   - Discord: record numeric `application_id`, `team_id` (`1582260665576587364` for `tupynambalucas.dev`), `permissions_bitfield`, `oauth_scopes`, `public_bot: false`, `hosting_mode`, `interactions_endpoint_url` (when `http-interactions`), and `tags`.
 
 ## 3. Provider Name & Manifest Guardrails
 
 - **GitHub Apps**: `github.name` max **34 chars**, never end with `-bot`; forbid `installation`/`installation_repositories` in `default_events` and `team_discussions` in `default_permissions`; point `url`, `redirect_url`, and `hook_attributes.url` to `identity-portal.tupynambalucas.dev`.
-- **Discord Bots**: `discord.app_name` strictly **2 to 32 chars** (enforced by `DiscordManifestPayloadSchema`); `public_bot: false`; never grant `Administrator` or `Manage Guild`; point `/terms` and `/privacy` to `identity-portal.tupynambalucas.dev`.
+- **Discord Bots**: `discord.app_name` strictly **2 to 32 chars** (enforced by `DiscordManifestPayloadSchema`); `public_bot: false`; `team_id` pinned to `1582260665576587364`; restrict `ADMINISTRATOR` exclusively to Tier 1 Control Plane (`org-comms`, required by REST v10 `PATCH /guilds/{id}` for native `COMMUNITY`), strictly forbidding `Administrator`/`Manage Guild`/`Manage Roles` on Tier 2 (`org-community`) and Tier 3 (`org-ops`); point `/terms` and `/privacy` to `identity-portal.tupynambalucas.dev`.
 - **Google Cloud & Meta**: Point compliance URLs (`terms`, `privacy`, and `data-deletion` for Meta) to `identity-portal.tupynambalucas.dev`.
 
 ## 4. Verification Commands

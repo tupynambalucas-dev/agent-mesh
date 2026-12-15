@@ -6,9 +6,12 @@ let _client: Firecrawl | null = null;
 function getClient(): Firecrawl {
   if (!_client) {
     const key = config.FIRECRAWL_API_KEY || process.env.FIRECRAWL_API_KEY || 'fc-placeholder-key';
+    const apiUrl =
+      (config.FIRECRAWL_API_URL || process.env.FIRECRAWL_API_URL || '').trim() ||
+      'https://api.firecrawl.dev';
     _client = new Firecrawl({
       apiKey: key,
-      apiUrl: config.FIRECRAWL_API_URL || undefined,
+      apiUrl,
     });
   }
   return _client;

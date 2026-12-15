@@ -6,7 +6,7 @@ Authoritative specification for the **3-File App Anatomy** (`manifest.json` + `d
 
 ## 1. Scope Prefix & Environment Suffix Taxonomy
 
-Every identity under `foundation/identity/apps/{github,gcloud}/<slug>/` follows the orthogonal grammar:
+Every identity under `foundation/identity/apps/{github,gcloud,discord}/<slug>/` follows the orthogonal grammar:
 
 ```text
 Slug:       <scope-prefix>-<name>[-<env-suffix>]
@@ -27,9 +27,9 @@ Portal URL: https://identity-portal.tupynambalucas.dev/apps/<slug>
 
 ## 2. Mandatory 3-File App Anatomy
 
-Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app-config.json`, `scopes.json`, and `permissions.*` files are prohibited):
+Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app-config.json`, `scopes.json`, `permissions.*`, and per-app `AGENTS.md` files are prohibited; declarative app folders are governed by the Layer-2 router `foundation/identity/AGENTS.md` under the 3-Layer Ceiling):
 
-1. **`manifest.json`**: Single declarative JSON validated at build-time by `UnifiedAppManifestSchema` (`z.discriminatedUnion('provider', ...)`). Separates provider configuration (`github` or `gcloud`) from portal presentation and immutable identity metadata (`portal`).
+1. **`manifest.json`**: Single declarative JSON validated at build-time by `UnifiedAppManifestSchema` (`z.discriminatedUnion('provider', ...)`). Separates provider configuration (`github`, `gcloud`, or `discord`) from portal presentation and immutable identity metadata (`portal`).
 2. **`description.md`**: Canonical 5-part GFM Markdown description (en-US, zero emojis) starting with `<!-- portal-summary: <pt-BR summary> -->` (invisible on GitHub; extracted for portal cards and `<meta name="description">`).
 3. **`README.md`**: Technical identity specification (en-US, zero emojis) conforming to **Archetype D** of `readme-architect` (`## 1. Overview`, `## 2. Identity & Vault Specification`, `## 3. Directory Layout`, `## 4. Governance & Context`).
 
@@ -121,6 +121,42 @@ Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app
     "displayProvider": "workspace",
     "tier": "Service Account",
     "landingUrl": "/apps/org-<domain>"
+  }
+}
+```
+
+### 4.3. Discord Bot App (`provider: "discord"`)
+
+```json
+{
+  "provider": "discord",
+  "scope": "org",
+  "discord": {
+    "app_name": "tupynambalucas-org-<role>",
+    "application_id": "1581000517096570933",
+    "team_id": "1582260665576587364",
+    "permissions_bitfield": "2147568640",
+    "permissions": ["VIEW_CHANNEL", "SEND_MESSAGES", "EMBED_LINKS", "READ_MESSAGE_HISTORY", "USE_APPLICATION_COMMANDS"],
+    "oauth_scopes": ["bot", "applications.commands"],
+    "public_bot": false,
+    "tags": ["ops", "slash-commands", "devops", "serverless"],
+    "hosting_mode": "http-interactions",
+    "interactions_endpoint_url": "https://discord.tupynambalucas.dev/api/interactions/org-<role>",
+    "consumers": ["platform/communications/discord"],
+    "branding": {
+      "homepage_url": "https://identity-portal.tupynambalucas.dev/apps/org-<role>",
+      "privacy_policy_url": "https://identity-portal.tupynambalucas.dev/privacy",
+      "terms_of_service_url": "https://identity-portal.tupynambalucas.dev/terms"
+    }
+  },
+  "portal": {
+    "order": 30,
+    "displayProvider": "discord",
+    "tier": "Bot Application",
+    "displayName": "tupynambalucas-org-<role>",
+    "secretPrefix": "ORG_ROLE",
+    "infisicalPath": "/communications/discord",
+    "landingUrl": "/apps/org-<role>"
   }
 }
 ```

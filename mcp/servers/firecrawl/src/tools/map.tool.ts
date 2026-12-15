@@ -43,7 +43,7 @@ export const mapToolSchema = z.object({
 
 export async function handleMapTool(args: unknown) {
   const parsed = mapToolSchema.parse(args);
-  const result = await (firecrawlClient as any).mapUrl(parsed.url, {
+  const result = await firecrawlClient.map(parsed.url, {
     search: parsed.search,
     limit: parsed.limit,
     sitemap: parsed.sitemap,
