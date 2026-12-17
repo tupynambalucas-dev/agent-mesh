@@ -27,7 +27,7 @@ Portal URL: https://identity-portal.tupynambalucas.dev/apps/<slug>
 
 ## 2. Mandatory 3-File App Anatomy
 
-Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app-config.json`, `scopes.json`, `permissions.*`, and per-app `AGENTS.md` files are prohibited; declarative app folders are governed by the Layer-2 router `foundation/identity/AGENTS.md` under the 3-Layer Ceiling):
+Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app-config.json`, `scopes.json`, `permissions.*`, and Layer-4+ per-app `AGENTS.md` files are prohibited; declarative app folders are governed collectively by the Layer-3 Catalog router `foundation/identity/apps/AGENTS.md` and indexed in `foundation/identity/apps/README.md` under the 3-Layer Ceiling):
 
 1. **`manifest.json`**: Single declarative JSON validated at build-time by `UnifiedAppManifestSchema` (`z.discriminatedUnion('provider', ...)`). Separates provider configuration (`github`, `gcloud`, or `discord`) from portal presentation and immutable identity metadata (`portal`).
 2. **`description.md`**: Canonical 5-part GFM Markdown description (en-US, zero emojis) starting with `<!-- portal-summary: <pt-BR summary> -->` (invisible on GitHub; extracted for portal cards and `<meta name="description">`).

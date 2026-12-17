@@ -1,65 +1,63 @@
-# AI Agents Context Validation Workflow
+# AGENTS.md Deterministic Validation Workflow
 
-This reference defines the verification steps required when creating, updating, or correcting `AGENTS.md` files across the monorepo.
-
----
-
-## 1. Context Verification
-
-### A. Directory Depth Check
-
-- Ensure that the local `AGENTS.md` is placed precisely at the workspace root or Bounded Context directory root.
-- Validate that all relative links (`[label](./path)`) resolve correctly by checking the path depth (e.g. from `extension/apps/api/AGENTS.md`, the root is reached via `../../../`).
-
-### B. Catalog Alignment
-
-- Verify that `AGENTS.md` files in applications (`services/api`, `services/web`) correctly refer to the pnpm Catalogs mapping of dependencies.
-
-### C. Context Hierarchy Directive Check
-
-- Verify that every Layer-2 and Layer-3 file has a `<context-hierarchy>` block as its first content (before the H1 heading).
-- Verify that the `src` attributes in the directive resolve to existing `AGENTS.md` files using the relative path from the current file.
-- Verify that the `<system-instruction>` uses imperative language.
-
-### D. Required Skills Audit
-
-- Verify that the root `/AGENTS.md` declares both `agent-router-expert` and `markdown-expert` in a `Required Skills` section.
-- Verify that workspaces managing specialized documentation (e.g., Docusaurus portals) declare the appropriate skill (e.g., `docusaurus-expert`) in a `Required Skill` section.
-- Verify that all skill references use skill names only. The presence of any filesystem path (e.g., `.agents/skills/`, `../skills/`) in a skill declaration is a blocking violation.
-- Verify that Layer-3 files do NOT contain skill declarations (they inherit from parents).
+Verification gates to execute whenever creating, refactoring, or auditing `AGENTS.md` context routers.
 
 ---
 
-## 2. Formatting and Rules Check
+## 1. Structural & Layer Gates
 
-### A. Zero Emojis
+1. **3-Layer Ceiling Check**:
+   - Confirm the file sits at Layer 1 (repo root), Layer 2 (subsystem root), or Layer 3 (sovereign executable package OR schema-validated declarative SSOT catalog).
+   - Confirm zero `AGENTS.md` files exist in empty grouping folders (`portal/`, `packages/`, `servers/`) or Layer 4+ leaf folders (`apps/<provider>/<slug>/`, `.agents/plans/`, Diataxis quadrants, `src/`, `tests/`).
+2. **Sibling `README.md` Co-existence**:
+   - Every Layer 1-3 `AGENTS.md` MUST have a sibling `README.md` (exempt: internal plugin `rules/`).
+3. **XML Directive Integrity (Layers 2 & 3)**:
+   - `<context-hierarchy>` is the first element in the file.
+   - Every `<parent src="...">` resolves to an existing `AGENTS.md` on disk.
 
-- **Critical Audit**: Check all headings, bullet points, and descriptions for emojis. Emojis are strictly forbidden in `AGENTS.md` files. All headings must use plain text (e.g. `## Bounded Context Navigation` instead of `## [Emoji] Bounded Context Navigation`).
+---
 
-### B. Zero Placeholders
+## 2. Line Budget & Signal-to-Noise Gates
 
-- Verify that no sections contain "TODO", "TBD", or empty bullet points. If a configuration or stack service is not yet defined, omit the section.
+| Metric | Target | Hard Ceiling |
+| :--- | :---: | :---: |
+| **Total Lines** | **40–100 lines** | **150 lines** (never > 200) |
+| **Commands-First Block** | Present near top | Verified against real `package.json` / `go.mod` scripts |
+| **Inlined Code Blocks** | CLI commands & XML only | Zero application code snippets |
+| **Global Rule Duplication** | 0 repeated rules | Inherited via `atelier/rules/AGENTS.md` + `<parent>` |
 
-### C. Language Check
+---
 
-- Enforce strict US English (en-US) for all documentation prose, lists, and code examples in the context files.
+## 3. Link, Skill Name & Hygiene Gates
 
-### D. LLM-Optimized Checklist
+1. **Relative Link Resolution**: Every `[label](./...)` and `[label](../...)` MUST resolve to an existing file or directory on disk.
+2. **Registered Skill Names Only**: Every skill listed under `## Required Skills` MUST match an active skill in `agent-mesh/plugins/packages/` (zero deleted legacy names like `agent-router-expert`, `markdown-expert`, `identity-portal-architect`; zero filesystem paths).
+3. **Zero Emojis & `en-US`**: Zero Unicode emojis, zero `TODO`/`TBD` placeholders, strictly `en-US`.
+4. **Prettier Compliance**: Run `pnpm exec prettier --check <file>` (or format via pre-commit `lefthook`).
 
-- **Relative Links**: Verify that every referenced file, folder, schema, or configuration has a clickable relative markdown link. Ensure there are no absolute file system paths or external web URLs present inside the file. Localhost dev links (e.g. `http://localhost:3000`) are acceptable in running commands examples only.
-- **Phrasing Check**: Verify that instructions use imperative, rule-based constraints ("MUST", "NEVER", "ALWAYS") instead of passive or descriptive phrasing.
-- **Redundancy Audit**: Verify that global rules (English-First, Zero Emojis, Zero Placeholders) are NOT duplicated in local sub-workspace `AGENTS.md` files.
-- **Snippet Audit**: Verify that the files include copy-pasteable blocks demonstrating patterns rather than just raw descriptions.
+---
 
-### E. Prettier Alignment
+## 4. Quick Deterministic Audit One-Liner (Node.js)
 
-- Validate that the file complies with the formatting standards. Use `pnpm exec prettier --check <file>` or format with `pnpm exec prettier --write <file>`.
-
-### F. Line Budget Check
-
-- Count the total lines of the modified `AGENTS.md` file.
-- Layer 1 (root): MUST NOT exceed 80 lines.
-- Layer 2 (bounded context): MUST NOT exceed 120 lines.
-- Layer 4+ Prohibition: MUST NOT create AGENTS.md in content or leaf folders (tutorials/, how-to-guides/, reference/, explanation/, .agents/plans/, .agents/reports/).
-- Layer 3 (sub-domain): MUST NOT exceed 100 lines.
-- If the budget is exceeded, extract code snippets to an `.agents/` hidden subdirectory (e.g., `.agents/architecture.md`) and replace the inline block with a relative markdown link.
+```bash
+node -e '
+const fs = require("fs"), path = require("path");
+const files = process.argv.slice(1);
+let fail = 0;
+for (const f of files) {
+  const txt = fs.readFileSync(f, "utf8");
+  const lines = txt.split(/\r?\n/).length;
+  const dir = path.dirname(f);
+  const errs = [];
+  if (lines > 150) errs.push(`lines=${lines} (>150)`);
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(txt)) errs.push("emoji");
+  for (const m of txt.matchAll(/<parent\s+src="([^"]+)"/g))
+    if (!fs.existsSync(path.resolve(dir, m[1]))) errs.push(`broken parent: ${m[1]}`);
+  for (const m of txt.matchAll(/\[[^\]]+\]\((\.\.?\/[^)#\s]+)/g))
+    if (!fs.existsSync(path.resolve(dir, m[1]))) errs.push(`broken link: ${m[1]}`);
+  if (errs.length) { console.error("[FAIL]", f, errs); fail++; }
+  else console.log("[OK]", f, `(${lines} lines)`);
+}
+process.exit(fail);
+' ./AGENTS.md ./<subsystem>/AGENTS.md
+```
