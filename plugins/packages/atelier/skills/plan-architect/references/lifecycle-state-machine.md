@@ -60,7 +60,7 @@ When resuming work on an existing plan in a new agent session:
 
 | Domain / Scope | Authoritative `<target-repo>` |
 | :--- | :--- |
-| Identity Portal, Token Broker, GitHub App manifests, WSL2 distros, `gh-tl`, IDE environment | `foundation/.agents/plans/` |
+| Identity Portal, Multi-Provider App manifests, WSL2 distros, `gh-tl`, IDE environment | `foundation/.agents/plans/` |
 | AI Plugins, Skills, Rules, Hooks, MCP Servers, Presets, Antigravity Models docs | `agent-mesh/.agents/plans/` |
 | Core Backend Services, Kubernetes Cortex manifests, Platform Apps | `platform/.agents/plans/` |
 | Docusaurus Documentation Hub & Crowdin Localization | `docs/.agents/plans/` |

@@ -58,65 +58,6 @@ export function resolvePrivateKey(options: {
   return '';
 }
 
-const DEFAULT_BROKER_CALLER_BY_TIER: Record<string, string> = {
-  'org-manager': 'agent:mcp-github-governance',
-  automation: 'agent:mcp-github-delivery',
-  'ci-bot': 'agent:mcp-github-delivery',
-  guardian: 'agent:mcp-github-guardian',
-};
-
-/**
- * Attempts to retrieve an installation access token from the centralized Token Broker
- * if TOKEN_BROKER_URL is configured, aligned with foundation/identity/broker POST /v1/github/token.
- */
-async function fetchTokenFromBroker(
-  tier: string,
-  repositories?: string[],
-  permissions?: Record<string, string>
-): Promise<string | null> {
-  if (!config.TOKEN_BROKER_URL) {
-    return null;
-  }
-
-  const callerId =
-    config.TOKEN_BROKER_CALLER_ID || DEFAULT_BROKER_CALLER_BY_TIER[tier] || 'agent:mcp-github-delivery';
-  const bearerCredential = config.TOKEN_BROKER_API_KEY || callerId;
-  const targetRepos = repositories && repositories.length > 0 ? repositories : tier === 'org-manager' ? [] : ['org'];
-
-  try {
-    const brokerUrl = `${config.TOKEN_BROKER_URL.replace(/\/+$/, '')}/v1/github/token`;
-    const res = await fetch(brokerUrl, {
-      method: 'POST',
-      signal: AbortSignal.timeout(2000),
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${bearerCredential}`,
-        'X-Caller-ID': callerId,
-      },
-      body: JSON.stringify({
-        app: tier,
-        tier,
-        repositories: targetRepos,
-        ...(permissions ? { permissions } : {}),
-      }),
-    });
-
-    if (!res.ok) {
-      process.stderr.write(`[github-app.auth] Token Broker returned HTTP ${res.status}: ${res.statusText}\n`);
-      return null;
-    }
-
-    const data = (await res.json()) as { token?: string };
-    if (data.token) {
-      return data.token;
-    }
-    return null;
-  } catch (err: unknown) {
-    process.stderr.write(`[github-app.auth] Token Broker request failed: ${(err as Error).message}\n`);
-    return null;
-  }
-}
-
 function resolveAppCredentials(tier: 'org-manager' | 'automation' | 'guardian') {
   if (tier === 'org-manager') {
     const appId =
@@ -217,14 +158,7 @@ async function createOrgManagerOctokit(): Promise<Octokit | null> {
     return new Octokit({ auth: cached.token });
   }
 
-  // 1. Centralized Token Broker
-  const brokerToken = await fetchTokenFromBroker('org-manager');
-  if (brokerToken) {
-    tokenCache.set(cacheKey, { token: brokerToken, expiresAt: Date.now() + TOKEN_CACHE_TTL_MS });
-    return new Octokit({ auth: brokerToken });
-  }
-
-  // 2. Local PEM / GitHub App Auth
+  // Local PEM / Infisical-injected GitHub App Auth
   const { appId, privateKey, installationIdStr } = resolveAppCredentials('org-manager');
   if (!appId || !privateKey || !installationIdStr) {
     return null;
@@ -248,14 +182,7 @@ async function createAutomationOctokit(): Promise<Octokit | null> {
     return new Octokit({ auth: cached.token });
   }
 
-  // 1. Centralized Token Broker
-  const brokerToken = await fetchTokenFromBroker('automation');
-  if (brokerToken) {
-    tokenCache.set(cacheKey, { token: brokerToken, expiresAt: Date.now() + TOKEN_CACHE_TTL_MS });
-    return new Octokit({ auth: brokerToken });
-  }
-
-  // 2. Local PEM / GitHub App Auth
+  // Local PEM / Infisical-injected GitHub App Auth
   const { appId, privateKey, installationIdStr } = resolveAppCredentials('automation');
   if (!appId || !privateKey || !installationIdStr) {
     return null;
@@ -279,17 +206,10 @@ async function createGuardianOctokit(): Promise<Octokit | null> {
     return new Octokit({ auth: cached.token });
   }
 
-  // 1. Centralized Token Broker
-  const brokerToken = await fetchTokenFromBroker('guardian');
-  if (brokerToken) {
-    tokenCache.set(cacheKey, { token: brokerToken, expiresAt: Date.now() + TOKEN_CACHE_TTL_MS });
-    return new Octokit({ auth: brokerToken });
-  }
-
-  // 2. Local PEM / GitHub App Auth
+  // Local PEM / Infisical-injected GitHub App Auth (strict Tier-2B SoD isolation: never fall back to automation)
   const { appId, privateKey, installationIdStr } = resolveAppCredentials('guardian');
   if (!appId || !privateKey || !installationIdStr) {
-    return createAutomationOctokit();
+    return null;
   }
 
   const auth = createAppAuth({

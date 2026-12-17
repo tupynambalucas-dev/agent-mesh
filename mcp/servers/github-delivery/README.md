@@ -39,7 +39,6 @@ Authentication and shared schemas from [`@tupynambalucas-dev/mcp-core-github`](.
 | `GUARDIAN_APP_PRIVATE_KEY_BASE64` | Base64-encoded private key for guardian identity. |
 | `DEVELOPER_TOOLS_APP_CLIENT_ID` | OAuth Client ID for `tupynambalucas-developer-tools` (`Iv23li59lbd1aDC24pN8`). |
 | `GITHUB_TOKEN` | Developer session token (User Access Token or Personal Access Token). |
-| `TOKEN_BROKER_URL` | Optional Token Broker URL for zero-secret credential issuance. |
 | `GITHUB_ORG` | Default organization slug (defaults to `tupynambalucas-dev`). |
 | `PORT` | HTTP port for Streamable HTTP transport (defaults to `8080`). |
 

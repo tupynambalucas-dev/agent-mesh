@@ -146,7 +146,7 @@
     },
     {
       "name": "identity",
-      "description": "4-Tier GitHub App manifests, Cloudflare Zero Trust Identity Portal, and Go Token Broker.",
+      "description": "Multi-provider App SSOT manifests, Cloudflare Zero Trust Identity Portal, and 7-Gate PR evaluation.",
       "version": "1.1.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/identity"
