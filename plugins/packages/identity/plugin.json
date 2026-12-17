@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "identity",
   "version": "1.0.0",
-  "description": "Sovereign Machine Identity, GitHub App 4-Tier Manifest Architecture, Canonical Markdown Descriptions, Cloudflare Zero Trust Identity Portal, and Go Token Broker governance.",
+  "description": "Sovereign Machine Identity, Multi-Provider App SSOT Manifest Architecture, Canonical Markdown Descriptions, Cloudflare Zero Trust Identity Portal, and 7-Gate PR Evaluation.",
   "author": {
     "name": "Tupynamba Lucas Development Team",
     "url": "https://tupynambalucas.dev"
@@ -14,7 +14,6 @@
     "identity",
     "github-apps",
     "manifest-flow",
-    "token-broker",
     "zero-trust",
     "cloudflare-workflows",
     "infisical"

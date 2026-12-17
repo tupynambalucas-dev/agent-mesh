@@ -36,7 +36,6 @@ Authentication and shared schemas from [`@tupynambalucas-dev/mcp-core-github`](.
 | `ORG_MANAGER_APP_PRIVATE_KEY_BASE64` | Base64-encoded RSA private key (`.pem`). |
 | `ORG_MANAGER_APP_PRIVATE_KEY` | Raw or `\n`-escaped PEM private key string. |
 | `ORG_MANAGER_APP_PRIVATE_KEY_PATH` | Filesystem path to mounted `.pem` key file. |
-| `TOKEN_BROKER_URL` | Optional Token Broker URL for zero-secret credential issuance. |
 | `PORT` | HTTP port for Streamable HTTP transport (defaults to `8080`). |
 
 ---
