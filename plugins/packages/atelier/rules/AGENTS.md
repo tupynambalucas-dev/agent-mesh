@@ -15,7 +15,7 @@ Global organizational invariants shared across all plugins and workspaces. Domai
    - Chat responses follow the user's language (`pt-BR` when prompted in Portuguese).
    - Architectural plan suites inside `.agents/plans/` MUST be in `pt-BR`.
 5. **Bounded Context 3-Layer Ceiling**:
-   - `AGENTS.md` routers are capped at Layer 1 (Root), Layer 2 (Subsystem), and Layer 3 (Package). Never create `AGENTS.md` or boilerplate `README.md` at Layer 4+ (content folders, Diataxis quadrants, `.agents/plans/`).
+   - `AGENTS.md` routers are capped at Layer 1 (Root), Layer 2 (Subsystem), and Layer 3 (Package or Schema-Validated Declarative Catalog). Never create `AGENTS.md` or boilerplate `README.md` at Layer 4+ (leaf app folders, content folders, Diataxis quadrants, `.agents/plans/`).
    - Internal plugin rule directories (`rules/`) are exempt from the `README.md` co-existence requirement.
 6. **Architectural Plan Lifecycle & Dual-Storage (`.agents/plans/`)**:
    - Organize `.agents/plans/` strictly into `pending/<slug>/`, `completed/<slug>/`, and `superseded/<slug>/`. Never create root `plans/` or loose files under `.agents/plans/`.

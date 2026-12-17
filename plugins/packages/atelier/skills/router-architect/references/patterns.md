@@ -1,228 +1,48 @@
-# AI Agents Context File Patterns
+# Enterprise Context Engineering Patterns & Anti-Patterns (2026)
 
-This reference defines the templates and structural standards for `AGENTS.md` files at the root, bounded context, application, and library package levels.
-
----
-
-## 1. Global Monorepo Router Pattern (`/AGENTS.md`)
-
-The root `AGENTS.md` must act as the primary entry point, outlining monorepo topology, global guardrails, and AI personas.
-
-### Outline Layout
-
-```markdown
-# workspace - Monorepo AI Master Context & Router
-
-This file establishes the authoritative monorepo context, global rules, and interaction standards for AI agents.
-
-## Navigation & Context Routing
-
-- Link mappings to all root bounded contexts.
-
-## Global Guardrails (Non-Negotiable)
-
-- List of absolute requirements (English-First, No Emojis, No Placeholders, etc.).
-
-## Unified Orchestration Commands
-
-- Top-level pnpm dev/prod commands.
-
-## AI Interaction Persona
-
-- Role, tone, proactiveness, and validation rules.
-```
+Synthesized from Anthropic Engineering (*Effective Context Engineering for AI Agents*), the Agentic AI Foundation (*Writing an Effective AGENTS.md*), and empirical benchmarks (`arXiv:2601.20404`, `arXiv:2602.11988`).
 
 ---
 
-## 2. Bounded Context Router Pattern (`/[context]/AGENTS.md`)
+## 1. Core Principles
 
-Created at the root of a domain directory (e.g. `cortex/`, `studio/`, `hub/`) to route agents to
-its apps and packages.
-
-### Outline Layout
-
-```markdown
-<context-hierarchy>
-  <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../AGENTS.md" in this session, stop now and read it using your
-    file-reading tools before proceeding. Global constraints are mandatory.
-  </system-instruction>
-</context-hierarchy>
-
-# Bounded Context: [Context Name]
-
-This file defines the domain rules, local stack services, and workspace structure for the
-[Context Name] bounded context.
-
-## Bounded Context Navigation
-
-- Links to sub-workspaces (Core, services/api, services/web, etc.).
-- When workspaces are grouped under category folders, use a nested tree:
-  - [packages/](./packages/): Shared libraries and configuration modules.
-    - [preset/](./packages/preset/AGENTS.md): Reusable presets and plugin bundles.
-    - [theme/](./packages/theme/AGENTS.md): Presentation layer and shadowed components.
-  - [services/](./services/): Deployable applications and background processes.
-    - [portal/](./services/portal/AGENTS.md): Primary web application or portal service.
-
-## Ubiquitous Language
-
-| Term   | Definition              | Forbidden Synonyms      |
-| :----- | :---------------------- | :---------------------- |
-| `Term` | Domain-specific meaning | forbidden, alternatives |
-
-## Bounded Context Architecture
-
-- High-level role of this context, database name definitions, port mappings, and topological charts.
-
-## Context Isolation Guardrails
-
-- Rules preventing cross-context imports.
-
-## Local Lifecycle Commands
-
-- Stack execution and database setup commands.
-```
+| Principle | Definition | Application in `tupynambalucas-dev` |
+| :--- | :--- | :--- |
+| **Attention Budget & Context Rot** | Transformer $n^2$ pairwise attention degrades recall as irrelevant tokens accumulate. | Keep every `AGENTS.md` in the **40-100 line** sweet spot (`150` hard ceiling). |
+| **Right Altitude** | Goldilocks zone between brittle if-else prose and vague platitudes ("write clean code"). | State exact scoped commands, forbidden calls, and dependency arrows; skip generic advice. |
+| **Just-in-Time Retrieval** | Store lightweight identifiers (relative paths, schema links, CLI scripts) instead of bulk prose. | Route agents to `README.md`, `references/`, and `src/` rather than inlining code blocks. |
+| **Bounded Context Isolation** | Agents working in one domain MUST NOT pay context tokens for unrelated sibling domains. | Offload provider manifest rules to `apps/AGENTS.md` so `broker/` (Go) and `portal/web/` (React) stay lean. |
+| **Non-Inferable Signal Only** | Record facts an agent cannot reliably infer from `package.json` or source files. | Document generated files, custom wrappers, runtime gotchas (`RpcStub`), and vault paths. |
 
 ---
 
-## 3. Core Package Context Pattern (`/[context]/packages/core/AGENTS.md`)
+## 2. Where Nested `AGENTS.md` Belongs (Decision Matrix)
 
-Details the validation and type requirements of the core library.
-
-### Outline Layout
-
-```markdown
-<context-hierarchy>
-  <parent src="../../../AGENTS.md" type="global-rules" />
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop
-    now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
-</context-hierarchy>
-
-# Local Context: [Context] Core Package
-
-This package is the Single Source of Truth (SSOT) for data contracts, validation schemas, and
-TypeScript interfaces.
-
-## Local Architecture & Directory Map
-
-- Paths to schemas, types, and constants.
-
-## Core Package Guardrails
-
-- Schema suffix conventions, import guidelines, and type assertions restrictions.
-
-## Scoped Operations
-
-- Compilation, watch mode, and typechecking scripts.
-```
+| Directory Type | Example | Declare `AGENTS.md`? | Rationale |
+| :--- | :--- | :---: | :--- |
+| **Layer 1: Monorepo Root** | `foundation/AGENTS.md` | **YES** | Workspace orchestrator, global routing, cross-domain rules. |
+| **Layer 2: Subsystem Bounded Context** | `foundation/identity/AGENTS.md` | **YES** | Domain boundary, shared verification commands, Layer-3 routing. |
+| **Layer 3A: Sovereign Executable Package** | `identity/broker/`, `identity/portal/api/` | **YES** | Distinct language/runtime (Go, `workerd`, Vite/React), own tests/build. |
+| **Layer 3B: Schema-Validated Declarative Catalog** | `foundation/identity/apps/` | **YES** | Zod/codegen-backed SSOT with dense provider guardrails isolated from siblings. |
+| **Empty Intermediate Grouping Folder** | `identity/portal/`, `mcp/servers/`, `plugins/packages/` | **NO** | Zero independent build/schema rules; adds pure noise. |
+| **Layer 4+ Leaf / Content / Plan Folder** | `apps/discord/org-ops/`, `docs/guides/`, `.agents/plans/` | **NO** | Violates 3-Layer Ceiling; causes recursive context flooding. |
 
 ---
 
-## 4. API Context Pattern (`/[context]/services/api/AGENTS.md`)
+## 3. High-Impact Anti-Patterns to Eliminate
 
-Defines controllers, services, repositories, and models.
-
-### Outline Layout
-
-```markdown
-<context-hierarchy>
-  <parent src="../../../AGENTS.md" type="global-rules" />
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop
-    now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
-</context-hierarchy>
-
-# Local Context: [Context] API Application
-
-This workspace contains the REST API for this bounded context.
-
-## Local Architecture & Directory Map
-
-- Paths to domains, config, plugins, and models.
-
-## API Coding Guardrails
-
-- Layered sequence rules, model injection syntax, idempotency requirements, and security rules.
-
-## Local Lifecycle Commands
-
-- Development server execution, build, and linting.
-```
-
----
-
-## 5. Web Context Pattern (`/[context]/services/web/AGENTS.md`)
-
-Specifies Zustand selectors, JSX rendering, and CSS rules.
-
-### Outline Layout
-
-```markdown
-<context-hierarchy>
-  <parent src="../../../AGENTS.md" type="global-rules" />
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop
-    now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
-</context-hierarchy>
-
-# Local Context: [Context] Web Client Application
-
-This workspace contains the React Single Page Application client.
-
-## Local Architecture & Directory Map
-
-- Paths to shared/ui, features, domains, and assets.
-
-## Web Coding Guardrails
-
-- Zustand selector pattern, explicit JSX checks, relative CSS unit rules, and console logging
-  constraints.
-
-## Local Lifecycle Commands
-
-- dev and build commands.
-```
-
----
-
-## 6. Infrastructure / Deployment Context Pattern (`/[context]/infrastructure/AGENTS.md`)
-
-Used for Kubernetes manifests, Docker Compose configurations, and environment variable templates.
-
-### Outline Layout
-
-```markdown
-<context-hierarchy>
-  <parent src="../../../AGENTS.md" type="global-rules" />
-  <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../../../AGENTS.md" and "../AGENTS.md" in this session, stop now
-    and read both files using your file-reading tools before proceeding.
-  </system-instruction>
-</context-hierarchy>
-
-# Local Context: [Context] Infrastructure & Deployment
-
-This workspace ([infrastructure/](./)) contains orchestration configurations for [Context].
-Read [../AGENTS.md](../AGENTS.md) for parent bounded context rules before operating here.
-
-## 1. Directory Layout
-
-- **[kubernetes/](./kubernetes/)**: Kubernetes manifests and Kustomize overlays.
-- **[docker/](./docker/)**: Docker Compose service definitions.
-- **[.env.example](./.env.example)**: Environment variable template.
-
-## 2. Operational Guardrails
-
-- Kustomize `secretGenerator` MUST include `options.disableNameSuffixHash: true`.
-- Compose services MUST declare `restart: unless-stopped` for always-on services.
-- MUST mirror all new environment variables in `.env.example` adhering strictly to the `platform/k8s/.env.example` standard (boxed ASCII headers, numbered domain sections, operational comments, and standardized `<YOUR_VARIABLE_NAME>` placeholders without secret leakage).
-```
+1. **Inlining Code Snippets or API Types in `AGENTS.md`**:
+   - *Failure mode*: Code evolves faster than `AGENTS.md`, causing silent context poisoning.
+   - *Fix*: Link to the canonical reference implementation file (`[worker.ts](./src/worker.ts)`) or a skill's `references/` directory.
+2. **Stale / Renamed Skill Names**:
+   - *Failure mode*: Declaring deleted skill names (e.g., `agent-router-expert`, `identity-portal-architect`) wastes tokens and breaks skill resolution.
+   - *Fix*: Reference only active registered skill names from `agent-mesh/plugins/packages/`.
+3. **Duplicating Global Rules**:
+   - *Failure mode*: Repeating Zero-Emoji, SSH signing, or Conventional Commits in Layer-2/3 routers bloats every turn.
+   - *Fix*: Inherit once from `atelier/rules/AGENTS.md` and `<parent src="..." />`.
+4. **Vague Validation Instructions**:
+   - *Failure mode*: Writing "Run tests before submitting" forces agents to guess package filters or run slow repo-wide suites.
+   - *Fix*: Lead with `## Verification Commands (Commands-First)` listing exact `pnpm --filter <pkg> test` commands.
+5. **Mirroring Directory Trees**:
+   - *Failure mode*: Pasting `tree` output into `AGENTS.md` duplicates what filesystem tools already discover.
+   - *Fix*: Map only architectural meaning (layer, router, docs, responsibility) in a compact Navigation Table.

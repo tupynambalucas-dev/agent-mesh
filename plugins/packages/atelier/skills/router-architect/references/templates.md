@@ -1,264 +1,201 @@
-# AGENTS.md Canonical Templates
+# AGENTS.md Canonical Enterprise Templates (2026 Standard)
 
-This document defines the authoritative templates for each layer of the 3-layer AGENTS.md
-hierarchy. All files MUST conform to the template for their layer after refactoring.
+Authoritative, Commands-First templates for all layers of the 3-Layer Bounded Context Hierarchy, aligned with AAIF (`agents.md`), Anthropic Context Engineering (attention budget, right altitude, just-in-time retrieval), and `tupynambalucas-dev` governance.
+
+Target **40-100 lines** per file (`150` lines hard ceiling). Never paste large code snippets or duplicate global rules from `atelier/rules/AGENTS.md`.
 
 ---
 
-## 1. Layer 1 Template: Global Monorepo Router (`/AGENTS.md`)
-
-The root file establishes global rules, bounded context discovery, and technology stack. It does
-NOT contain implementation details.
+## 1. Layer 1 Template: Monorepo Root (`/AGENTS.md`)
 
 ```markdown
-# example.com Agents Context
+# <Repo Name> Bounded-Context Monorepo Agent Context Router
 
-This document is the root context router for AI agents operating in the example.com
-monorepo. Read this file before operating in any bounded context.
+Layer-1 root context router for `tupynambalucas-dev/<repo>`, hosting <brief list of Layer-2 subsystems>.
+When operating inside the `org` umbrella workspace, also inherit root organizational policies from [`../AGENTS.md`](../AGENTS.md).
 
-## Repository Entry Points
+## Verification Commands (Commands-First)
 
-- [MONOREPO.readme.md](./MONOREPO.readme.md): Official developer entry point and technical README.
-- [skaffold.yaml](./skaffold.yaml): Kubernetes orchestration pipeline definition.
+```bash
+# Workspace-wide build, typecheck, and test
+pnpm build
+pnpm typecheck
+pnpm test
+```
 
-## Bounded Contexts
+## Architectural Boundaries & Ubiquitous Language
 
-- [cortex](./cortex/AGENTS.md): Unified AI processing hub...
-- [platform](./platform/AGENTS.md): Always-on cluster infrastructure...
-- [studio](./studio/AGENTS.md): Brand identity and design infrastructure...
-- [hub](./hub/AGENTS.md): Developer website client, REST API, and data core.
-- [renderer](./renderer/AGENTS.md): Dynamic asset generator and profile compiler.
-- [docs](./docs/AGENTS.md): Docusaurus v3 knowledge base.
-- [tools](./tools/AGENTS.md): GitHub CLI automation and provisioning scripts.
+- **Repository Slug**: `tupynambalucas-dev/<repo>`
+- **Workspace Orchestrator**: [`package.json`](./package.json), [`pnpm-workspace.yaml`](./pnpm-workspace.yaml), and [`turbo.json`](./turbo.json).
+- **Catalog Dependencies**: All workspace packages consume versions strictly via `catalog:` entries in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml).
+- **Domain Boundaries**: <List non-inferable cross-context dependency rules, e.g., shared/core never imports from apps/>.
 
-## Technology Stack
+## Bounded Context Navigation (Layer 2 & Layer 3)
 
-- **Runtime**: Node.js 22+ with PNPM 11+ workspaces.
-- **Language**: TypeScript (strict mode) across all workspaces.
-- **Container Runtime**: Podman with Compose extension (development), Kubernetes via Skaffold
-  (production).
-- **Formatting**: Prettier (2-space indent, 100-character line width, single quotes).
+| Layer | Bounded Context / Package | Context Router | Documentation | Responsibility |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Monorepo Root (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Workspace orchestration, CI/CD pipelines, and cross-domain routing. |
+| **2** | **<Subsystem> (`<subsystem>/`)** | [`<subsystem>/AGENTS.md`](./<subsystem>/AGENTS.md) | [`<subsystem>/README.md`](./<subsystem>/README.md) | <Concise responsibility>. |
+| **3** | `<subsystem>/<pkg>/` | [`<subsystem>/<pkg>/AGENTS.md`](./<subsystem>/<pkg>/AGENTS.md) | [`<subsystem>/<pkg>/README.md`](./<subsystem>/<pkg>/README.md) | <Concise responsibility>. |
 
-## Kubernetes Orchestration
+## Operational & Security Guardrails
 
-The monorepo uses Skaffold v4beta11 with three composable modules:
+- **3-Layer Ceiling**: `AGENTS.md` routers are capped at Layer 3; empty grouping folders (`packages/`, `portal/`, `servers/`) and Layer-4+ leaf folders MUST NOT declare `AGENTS.md`.
+- **Generated Files**: <Name exact generated paths and their regeneration command, or omit if none>.
+- **Secret Hygiene**: Never commit `.env*`, `.dev.vars`, or `.pem` keys; resolve via Infisical Cloud.
 
-- `platform-dev` ([platform/skaffold.yaml](./platform/skaffold.yaml)): Base infrastructure.
-- `cortex-dev` ([cortex/skaffold.yaml](./cortex/skaffold.yaml)): AI services (requires platform).
-- `studio-dev` ([studio/skaffold.yaml](./studio/skaffold.yaml)): Design services (requires platform).
+## Architectural Plans & Dual-Storage Matrix
 
-## Global Constraints
-
-- MUST conduct all conversational chat responses in Brazilian Portuguese (pt-BR).
-- MUST write all code, configuration, technical documentation, commit messages, and Markdown files in English (en-US).
-- MUST NOT use emojis in any conversational response, chat message, technical document, README, or skill file.
-- MUST NOT use placeholders (e.g., TODO, TBD).
-- MUST use relative paths for all Markdown links. Absolute filesystem paths are strictly forbidden.
-- MUST format all files according to Prettier standards.
-
-## AI Interaction Persona
-
-- Operate as a Senior TypeScript/DevOps engineer with DDD expertise.
-- Apply the 3-layer context hierarchy: read the root file, then the bounded context file, then
-  any relevant sub-domain file before taking any action.
-- Prefer targeted, minimal changes. Never modify files outside the current task scope.
-- Validate all Markdown links resolve correctly relative to the file location.
+- Plans reside under `.agents/plans/{pending,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 
-When performing documentation tasks in this monorepo, agents MUST activate the appropriate skill
-by name before beginning:
-
-- **`agent-router-expert`**: MUST be active when creating, updating, or reviewing any `AGENTS.md`
-  file anywhere in the monorepo. This skill defines the 3-layer context hierarchy standard,
-  `<context-hierarchy>` directive syntax, line budgets, and validation workflow.
-- **`markdown-expert`**: MUST be active when creating, updating, or reviewing any `README.md`,
-  `.md` skill file, or general Markdown document outside the `docs/` workspace.
-
-These skills are referenced by name only and are resolved by the active agent runtime. Do not
-reference skill files by filesystem path, as agents running in isolated container environments
-resolve skills exclusively by their registered name.
-
-## Routing
-
-When working within a specific bounded context, agents MUST read the local `AGENTS.md` file
-within that directory before proceeding.
+- **Atelier**: `router-architect`, `plan-architect`.
+- **Domain**: `<skill-1>`, `<skill-2>`.
 ```
 
 ---
 
-## 2. Layer 2 Template: Bounded Context Router (`/[context]/AGENTS.md`)
-
-Each bounded context file establishes domain identity, ubiquitous language, and architectural
-rules. It instructs agents to read the parent before proceeding.
+## 2. Layer 2 Template: Subsystem Bounded Context (`/<subsystem>/AGENTS.md`)
 
 ```markdown
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
   <system-instruction>
-    AGENT: If you have not read "../AGENTS.md" in this session, stop now and read it using your
-    file-reading tools before proceeding. Global constraints are mandatory.
+    AGENT: You are operating in the <Subsystem Name> bounded context (<repo>/<subsystem>). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
   </system-instruction>
 </context-hierarchy>
 
-# Bounded Context: [Context Name]
+# <Subsystem Name> Bounded Context Agent Context Router
 
-This file defines the domain rules, architecture, and workspace navigation for the [Context Name]
-bounded context in the example.com monorepo.
+Layer-2 context router for `<repo>/<subsystem>/`, orchestrating <list of Layer-3 packages/catalogs>.
 
----
+## Verification Commands (Commands-First)
 
-## 1. Bounded Context Navigation
+```bash
+pnpm --filter @tupynambalucas-dev/<pkg-a> build
+pnpm --filter @tupynambalucas-dev/<pkg-b> test
+pnpm --filter @tupynambalucas-dev/<pkg-b> typecheck
+```
 
-- **[sub-domain/](./sub-domain/AGENTS.md)**: Description of the sub-domain.
+## Architectural Boundaries & Ubiquitous Language
 
----
+- **Sovereign Layer-3 Units**: <List each unit and its exact boundary>.
+- **Context Isolation**: <State what details are intentionally offloaded to Layer-3 routers so sibling agents stay lean>.
+- **Dependency Direction**: `<consumer>` -> `<core>`; `<core>` MUST NOT import from `<consumer>`.
 
-## 2. Ubiquitous Language
+## Navigation Table (Layer 3 Sovereign Units)
 
-The following terms MUST be used in all code, variables, schemas, comments, and documentation
-within this bounded context. Using synonyms or informal alternatives is forbidden.
+| Layer | Structural Unit | Context Router | Documentation | Responsibility |
+| :---: | :--- | :--- | :--- | :--- |
+| **3** | **<Unit A> (`<unit-a>/`)** | [`<unit-a>/AGENTS.md`](./<unit-a>/AGENTS.md) | [`<unit-a>/README.md`](./<unit-a>/README.md) | <Concise responsibility>. |
+| **3** | **<Unit B> (`<unit-b>/`)** | [`<unit-b>/AGENTS.md`](./<unit-b>/AGENTS.md) | [`<unit-b>/README.md`](./<unit-b>/README.md) | <Concise responsibility>. |
 
-| Term    | Definition                   | Forbidden Synonyms    |
-| :------ | :--------------------------- | :-------------------- |
-| `TermA` | What it means in this domain | user, person, account |
-| `TermB` | What it means in this domain | item, record          |
+## Operational & Security Guardrails
 
----
+- <Non-inferable vault path, RPC binding gotcha, or generated-file invariant>.
 
-## 3. Bounded Context Architecture
+## Architectural Plans & Dual-Storage Matrix
 
-[Mermaid diagram showing services, ports, and data flows]
+- Active plans reside under `../.agents/plans/{pending,completed}/` in `pt-BR` and stay mirrored in Dual-Storage.
 
-### Port Allocation & Service Mapping
+## Required Skills
 
-| Service   | Internal Port | Host Port | Protocol |
-| :-------- | :------------ | :-------- | :------- |
-| `service` | XXXX          | XXXX      | HTTP     |
-
----
-
-## 4. Context Isolation Guardrails
-
-- MUST NOT import modules from other bounded contexts.
-- MUST communicate with other contexts exclusively via [define the interface: API calls / events].
-
----
-
-## 5. Local Lifecycle Commands
-
-| Target             | Purpose          | Command             |
-| :----------------- | :--------------- | :------------------ |
-| **Docker Compose** | Boot local stack | `pnpm [context]:up` |
-
-## Required Skill (if applicable)
-
-If this bounded context maps to a specialized authoring skill, declare it here by name only:
-
-When creating, updating, or reviewing any `.mdx` (or relevant file type) within this workspace,
-agents MUST activate the `[skill-name]` skill by name before beginning.
-
-This skill is referenced by name only and is resolved by the active agent runtime.
+- **Domain Plugin**: `<skill-1>`, `<skill-2>`.
 ```
 
 ---
 
-## 3. Layer 3 Template: Technical Sub-Domain (`/[context]/[sub]/AGENTS.md`)
-
-Sub-domain files contain only technology-specific patterns and implementation rules. They MUST
-NOT duplicate content from parent files.
+## 3. Layer 3A Template: Sovereign Executable Package (`/<subsystem>/<pkg>/AGENTS.md`)
 
 ```markdown
-<context-hierarchy>
-  <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../AGENTS.md" in this session, stop now and read it using your
-    file-reading tools before proceeding. Bounded context rules and ubiquitous language are mandatory.
-  </system-instruction>
-</context-hierarchy>
-
-# Local Context: [Sub-Domain Name]
-
-This workspace ([sub-domain/](./)) contains [description]. Read [../AGENTS.md](../AGENTS.md) for
-the parent bounded context rules before operating here.
-
----
-
-## 1. Directory Layout
-
-- **[src/domain/](./src/domain/)**: [Description].
-- **[src/infrastructure/](./src/infrastructure/)**: [Description].
-
----
-
-## 2. Coding Guardrails
-
-- MUST follow the [specific pattern] pattern.
-- NEVER [specific violation to prevent].
-
-## 3. Implementation Patterns
-
-[Concrete, copy-pasteable TypeScript or configuration code blocks demonstrating correct patterns]
-
----
-
-## 4. Scoped Operations
-
-- `pnpm dev`: Starts the [service description] in development mode.
-- `pnpm build`: Compiles TypeScript output.
-- `pnpm typecheck`: Validates TypeScript compilation.
-- `pnpm lint`: Runs ESLint validation.
-```
-
----
-
-## 4. The `<context-hierarchy>` Directive
-
-The `<context-hierarchy>` XML block is placed at the very top of every Layer-2 and Layer-3 file.
-Its purpose is to force agents to read the parent context before processing the current file.
-
-### Rules for the Directive
-
-- MUST be the first content in the file, before the H1 title.
-- The `src` attribute MUST use a relative path from the current file to the parent `AGENTS.md`.
-- The `<system-instruction>` block MUST use imperative language: "stop now and read".
-- MUST NOT include any external URLs in the directive.
-
-### Layer-2 Directive Example
-
-```xml
-<context-hierarchy>
-  <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: If you have not read "../AGENTS.md" in this session, stop now and read it using your
-    file-reading tools before proceeding. Global constraints are mandatory.
-  </system-instruction>
-</context-hierarchy>
-```
-
-### Layer-3 Directive Example (two levels deep)
-
-```xml
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
   <system-instruction>
-    AGENT: If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now
-    and read both files using your file-reading tools before proceeding. Both global constraints
-    and bounded context rules are mandatory.
+    AGENT: You are operating in @tupynambalucas-dev/<pkg> (<repo>/<subsystem>/<pkg>). If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
   </system-instruction>
 </context-hierarchy>
+
+# <Package Name> Agent Context Router (`@tupynambalucas-dev/<pkg>`)
+
+Layer-3 context router for `@tupynambalucas-dev/<pkg>`, <1-sentence runtime/build responsibility>.
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/<pkg> test
+pnpm --filter @tupynambalucas-dev/<pkg> typecheck
+pnpm --filter @tupynambalucas-dev/<pkg> build
+```
+
+## Architectural Boundaries & Ubiquitous Language
+
+- **Entrypoint**: `<src/index.ts | src/worker.ts | cmd/app/>` — <exact responsibility>.
+- **Runtime Constraints**: <e.g., zero Node fs APIs in workerd, zero React in core, standalone go.mod>.
+- **Generated Artifacts**: <e.g., run `cf-typegen` after editing `wrangler.jsonc`>.
+
+## Navigation Table (Package Entrypoints)
+
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs (`README.md`)** | [`README.md`](./README.md) | Architecture, endpoints/exports, and runbooks. |
+| **Src** | **Primary Entrypoint** | [`src/index.ts`](./src/index.ts) | <Role>. |
+| **Cfg** | **Runtime Config** | [`wrangler.jsonc`](./wrangler.jsonc) | <Role>. |
+
+## Operational & Security Guardrails
+
+- <Concrete non-inferable guardrail 1 (e.g., never call `.bind()` on Workers `RpcStub`)>.
+- <Concrete non-inferable guardrail 2 (e.g., fail-closed Cloudflare Access JWT check)>.
+
+## Required Skills
+
+- **Primary Plugin**: `<skill-1>`, `<skill-2>`.
 ```
 
 ---
 
-## 5. Line Budget Enforcement
+## 4. Layer 3B Template: Schema-Validated Declarative SSOT Catalog (`/<subsystem>/apps/AGENTS.md`)
 
-| Layer   | Maximum Lines | Rationale                                 |
-| :------ | :------------ | :---------------------------------------- |
-| Layer 1 | 80            | Loaded in every session; must be minimal  |
-| Layer 2 | 120           | Loaded when entering a bounded context    |
-| Layer 3 | 100           | Loaded on-demand for specific sub-domains |
+Use ONLY for declarative catalogs backed by build-time schema validation/codegen (such as `foundation/identity/apps/`) where isolating schema guardrails protects sibling packages from context bloat.
 
-If a file exceeds its budget, extract concrete code examples to a separate local `.agents/` directory
-referenced by a link rather than inlining them.
+```markdown
+<context-hierarchy>
+  <parent src="../../AGENTS.md" type="global-rules" />
+  <parent src="../AGENTS.md" type="bounded-context-rules" />
+  <system-instruction>
+    AGENT: You are operating in the Declarative Catalog (<repo>/<subsystem>/<catalog>). If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
+  </system-instruction>
+</context-hierarchy>
+
+# <Catalog Name> Agent Context Router (`<repo>/<subsystem>/<catalog>`)
+
+Layer-3 context router for the schema-validated declarative SSOT catalog governing `<catalog>/<domain>/<slug>/`.
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/<codegen-pkg> build
+pnpm --filter @tupynambalucas-dev/<consumer-api> test
+```
+
+## Architectural Boundaries & Ubiquitous Language
+
+- **Mandatory Leaf Anatomy**: Every `<domain>/<slug>/` contains strictly `<file-1>`, `<file-2>`, `<file-3>`. NEVER create Layer-4+ per-item `AGENTS.md`.
+- **Codegen Consumer**: [`../<codegen-script>`](../<codegen-script>) compiles entries into `<generated-file>`; NEVER edit generated output directly.
+
+## Catalog Navigation
+
+| Domain | Slug | Immutable Identifier | Manifest | Technical Spec |
+| :---: | :--- | :--- | :--- | :--- |
+| **<Domain>** | `<slug>` | `<ID>` | [`manifest.json`](./<domain>/<slug>/manifest.json) | [`README.md`](./<domain>/<slug>/README.md) |
+
+## Non-Inferable Schema Guardrails
+
+- <Provider/schema-specific hard constraint 1>.
+- <Provider/schema-specific hard constraint 2>.
+
+## Required Skills
+
+- **Catalog Plugin**: `<manifest-skill>`, `readme-architect`, `readme-auditor`.
+```
