@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the shared authentication, Octokit client factory, and Zod schema primitives consumed by the domain-scoped GitHub MCP servers (`@tupynambalucas-dev/mcp-github-governance` and `@tupynambalucas-dev/mcp-github-delivery`).
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-core-github build
+pnpm --filter @tupynambalucas-dev/mcp-core-github typecheck
+```
+
 ## Directory Layout
 
 - [src/index.ts](./src/index.ts): Public library barrel exporting configuration, authentication resolvers, Octokit client factories, and common Zod schemas.

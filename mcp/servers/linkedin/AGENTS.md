@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing LinkedIn profile analysis, job discovery, Easy Apply application automation, and candidate resume catalog management.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-linkedin build
+pnpm --filter @tupynambalucas-dev/mcp-linkedin typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-linkedin`) initializing `$PLUGIN_DATA/resumes/`, loading `.env` in cascade, and spawning `dist/bin.cjs` or falling back to upstream.

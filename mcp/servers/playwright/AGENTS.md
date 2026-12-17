@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing sovereign browser automation, multi-platform desktop pairing via Extension Bridge, and headless containerized execution.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-playwright build
+pnpm --filter @tupynambalucas-dev/mcp-playwright typecheck
+```
+
 > [!NOTE]
 > **Package Status**: Active Sovereign Engine with Resilient Upstream Fallback. `scripts/launcher.cjs` executes the bundled `dist/bin.cjs` when `playwright` is resolvable in the local workspace, and automatically falls back to `npx -y @playwright/mcp@0.0.84` when invoked inside external consumer repositories that do not install `playwright` locally.
 

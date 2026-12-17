@@ -9,6 +9,14 @@
 
 This document defines the bounded context router for all in-house Model Context Protocol servers in `mcp/servers/*` and shared core libraries in `mcp/core/*`.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm mcp:build
+pnpm typecheck
+pnpm test
+```
+
 ## 1. Deployable MCP Servers (`servers/*`)
 
 | Server Directory | NPM Package | AGENTS Router | Documentation | Lifecycle Role & Status |

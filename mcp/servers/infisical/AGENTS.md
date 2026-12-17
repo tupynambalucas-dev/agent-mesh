@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing Universal Auth secret management and project lifecycle automation for Infisical Vault.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-infisical build
+pnpm --filter @tupynambalucas-dev/mcp-infisical typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-infisical`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.

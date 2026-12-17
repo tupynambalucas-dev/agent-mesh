@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the domain-scoped Model Context Protocol server providing Tier 1 (`tupynambalucas-org-manager`) GitHub App authenticated organization RBAC, team discovery, ruleset auditing, GitHub Apps auditing, and security alert interrogation.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-github-governance build
+pnpm --filter @tupynambalucas-dev/mcp-github-governance typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-github-governance`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.

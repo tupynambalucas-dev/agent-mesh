@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing deep web scraping, domain mapping, and crawl automation via Firecrawl.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-firecrawl build
+pnpm --filter @tupynambalucas-dev/mcp-firecrawl typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-firecrawl`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.
