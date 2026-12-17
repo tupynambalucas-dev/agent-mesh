@@ -9,6 +9,14 @@
 
 Sovereign stateless Meta Graph API v21+ MCP server (`dist/bin.cjs` Stdio + `dist/index.cjs` HTTP) built on `@tupynambalucas-dev/mcp-core-communications`.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-meta build
+pnpm --filter @tupynambalucas-dev/mcp-meta typecheck
+```
+
 ## Guardrails
 
 - Never echo or log `META_SYSTEM_USER_TOKEN` or `META_APP_SECRET`.

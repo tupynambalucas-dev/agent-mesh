@@ -53,4 +53,5 @@ Load on demand (1 level deep):
 - [Context Engineering Patterns & Anti-Patterns](./references/patterns.md): Right altitude, context rot, progressive disclosure, and bounded context isolation patterns.
 - [Syntax & XML Directive Specification](./references/syntax.md): Formatting, relative link rules, and `<context-hierarchy>` grammar.
 - [Validation & Audit Workflow](./references/workflow.md): Deterministic checklist for line budgets, links, skill names, and drift checks.
+- [Deterministic Auditor Script](./scripts/audit-agents.cjs): Run `node ./scripts/audit-agents.cjs --repo <path>` (or `--all --strict`).
 - [Antigravity Customizations & Plugins](../../references/antigravity-customizations-and-plugins.md)

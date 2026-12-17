@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing semantic RAG vector search, episodic chat history, knowledge graph traversal, and document ingestion.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-memory build
+pnpm --filter @tupynambalucas-dev/mcp-memory typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-memory`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.

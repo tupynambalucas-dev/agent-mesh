@@ -18,5 +18,6 @@ Validates `README.md` compliance across repositories using deterministic script 
 Run the deterministic validator script instead of manual inspection:
 ```bash
 node ./scripts/audit-readme.cjs "<path-to-README.md>"
+node ./scripts/audit-readme.cjs --dir "<repo-or-dir>"
 ```
 Report exact failing lines and apply minimal fixes before re-running.

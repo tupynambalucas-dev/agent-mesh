@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the domain-scoped Model Context Protocol server providing developer Git workflow inspection, branch status, Pull Request querying, quality gates evaluation, GitHub Actions workflow diagnostics, and release auditing.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-github-delivery build
+pnpm --filter @tupynambalucas-dev/mcp-github-delivery typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-github-delivery`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.
@@ -39,5 +47,5 @@ This bounded context encapsulates the domain-scoped Model Context Protocol serve
 ## Required Skills
 
 - **`github-flow-operator`**: Active when managing branches, commits, and pull requests.
-- **`github-actions-operator`**: Active when diagnosing GitHub Actions workflow runs.
-- **`github-releases-operator`**: Active when inspecting releases, release notes, and assets.
+- **`ci-workflow-architect`, `ci-run-debugger`**: Active when diagnosing GitHub Actions workflow runs.
+- **`release-please-operator`, `changelog-cliff-operator`**: Active when inspecting releases, release notes, and assets.

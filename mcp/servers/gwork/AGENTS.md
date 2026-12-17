@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing Google Drive, Google Sheets, and Google Docs lifecycle automation.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-gwork build
+pnpm --filter @tupynambalucas-dev/mcp-gwork typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-gwork`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.

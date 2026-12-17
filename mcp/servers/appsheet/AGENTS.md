@@ -10,6 +10,14 @@
 
 This bounded context encapsulates the in-house Model Context Protocol server providing REST API v2 interaction with Google AppSheet applications.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-appsheet build
+pnpm --filter @tupynambalucas-dev/mcp-appsheet typecheck
+```
+
 ## Directory Layout
 
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-appsheet`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.

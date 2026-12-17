@@ -9,6 +9,14 @@
 
 Stateless MCP server (`dist/bin.cjs`) exposing Discord REST API v10 channel/RBAC/webhook management and Edge Notifications Worker dispatch tools for `tupynambalucas.dev`.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-communications build
+pnpm --filter @tupynambalucas-dev/mcp-communications typecheck
+```
+
 ## Guardrails
 
 - Never log or return plaintext `DISCORD_BOT_TOKEN` or `NOTIFICATIONS_API_KEY`.

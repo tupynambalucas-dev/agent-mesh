@@ -9,6 +9,13 @@
 
 This document serves as the sovereign bounded context router for technical documentation in `agent-mesh/references/`, structured according to the **Diátaxis Framework**.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm plugins:audit-tokens
+pnpm plugins:validate
+```
+
 ## Navigation by Quadrant
 
 - [README.md](./README.md): Master documentation hub and comprehensive quadrant index.

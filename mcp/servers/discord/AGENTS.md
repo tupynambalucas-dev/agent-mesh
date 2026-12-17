@@ -9,6 +9,14 @@
 
 Sovereign stateless Discord REST API v10 MCP server (`dist/bin.cjs` Stdio + `dist/index.cjs` HTTP) built on `@tupynambalucas-dev/mcp-core-communications`.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-discord build
+pnpm --filter @tupynambalucas-dev/mcp-discord typecheck
+```
+
 ## Guardrails
 
 - 100% stateless REST API v10 via native `fetch` — NEVER introduce `discord.js`, WebSocket Gateway, or Privileged Intents.

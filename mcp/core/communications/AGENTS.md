@@ -9,6 +9,15 @@
 
 Minimal, pure Shared Kernel consumed by `@tupynambalucas-dev/mcp-communications`, `@tupynambalucas-dev/mcp-discord`, and `@tupynambalucas-dev/mcp-meta`.
 
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/mcp-core-communications build
+pnpm --filter @tupynambalucas-dev/mcp-core-communications typecheck
+pnpm --filter @tupynambalucas-dev/mcp-core-communications test
+```
+
 ## Guardrails
 
 - Keep this package strictly provider-agnostic: NEVER add Discord-specific (Snowflakes, bitfields) or Meta-specific (HSM, Instagram containers) logic here; those belong inside each server's private ACL (`mcp/servers/<provider>/src/acl/`).
