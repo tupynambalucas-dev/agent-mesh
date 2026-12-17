@@ -16,7 +16,7 @@ Activate this skill when:
 
 ## 2. Core Invariants (3-File App Anatomy — No Per-App `AGENTS.md`)
 
-Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md) with **exactly 3 files** (never create a per-app `AGENTS.md` inside `apps/<provider>/<slug>/`; declarative identity assets are governed by the Layer-2 router `foundation/identity/AGENTS.md` under the 3-Layer Ceiling):
+Every app directory MUST follow [references/app-anatomy-standard.md](./references/app-anatomy-standard.md) with **exactly 3 files** (never create a Layer-4+ per-app `AGENTS.md` inside `apps/<provider>/<slug>/`; all declarative app manifests are governed by the Layer-3 Catalog router `foundation/identity/apps/AGENTS.md` and documented in `foundation/identity/apps/README.md` under the 3-Layer Ceiling):
 
 1. **`manifest.json` (Unified Zod v4 Contract)**:
    - Discriminated by `"provider": "github" | "gcloud" | "discord" | "meta"` and `"scope": "org" | "saas" | "client" | "oss" | "dev"`.
