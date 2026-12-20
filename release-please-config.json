@@ -75,6 +75,10 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-gwork"
     },
+    "plugins/packages/hostinger": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-hostinger"
+    },
     "plugins/packages/identity": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-identity"

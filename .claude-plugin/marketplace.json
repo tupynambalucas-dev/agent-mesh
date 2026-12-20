@@ -29,7 +29,7 @@
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/cloudflare",
-      "dependencies": ["cloudflare", "identity"]
+      "dependencies": ["cloudflare", "hostinger", "identity"]
     },
     {
       "name": "preset-workspace",
@@ -143,6 +143,13 @@
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/cloudflare"
+    },
+    {
+      "name": "hostinger",
+      "description": "Hostinger domains, DNS, hosting, and billing operations via official @hostinger/mcp.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/hostinger"
     },
     {
       "name": "identity",
