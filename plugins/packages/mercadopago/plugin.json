@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mercadopago",
+  "version": "1.0.0",
+  "description": "Mercado Pago payments and Split 1:1 operations plugin bridging the official remote MCP server (https://mcp.mercadopago.com/mcp).",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://docs.tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mercadopago",
+    "payments",
+    "checkout-pro",
+    "split-payments",
+    "webhooks",
+    "mcp"
+  ]
+}

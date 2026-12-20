@@ -24,6 +24,7 @@ Unified enterprise Antigravity and Claude Code domain plugin for local repositor
 | [**`community-health-architect`**](./skills/community-health-architect/SKILL.md) | Authors and audits standard GitHub community health and governance files (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CHANGELOG.md`, `GOVERNANCE.md`). | Repository root and `.github/`. |
 | [**`license-architect`**](./skills/license-architect/SKILL.md) | Authors and audits `LICENSE` files, SPDX identifiers, copyright notices, and license compliance across monorepo packages. | `LICENSE`, `package.json`. |
 | [**`mani-operator`**](./skills/mani-operator/SKILL.md) | Orchestrates multi-repository workspaces, executes batch tasks across managed projects, maintains declarative `mani.yaml` manifests, and enforces multi-repo hygiene (`sync_gitignore: false`). | `mani.yaml`, `mani run`. |
+| [**`vscode-workspace-architect`**](./skills/vscode-workspace-architect/SKILL.md) | Authors and synchronizes multi-root `.code-workspace` files with canonical tier prefixes (`[GOV]`, `[CORE]`, `[ECO]`, `[USER]`), relative paths, and Mani parity. | `*.code-workspace`. |
 
 ---
 
@@ -31,7 +32,7 @@ Unified enterprise Antigravity and Claude Code domain plugin for local repositor
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest.
 - [rules/github-repo.md](./rules/github-repo.md): Conditional domain rules (`model_decision`) governing code ownership, monorepo standards, modular changelogs, and ruleset invariants.
-- [skills/](./skills/): Operational instructions for all 10 modular repository skills.
+- [skills/](./skills/): Operational instructions for all 11 modular repository skills.
 - [references/](./references/): Architectural references including [enterprise-readme-standard.md](./references/enterprise-readme-standard.md).
 - [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings.
 - [mcp_config.json](./mcp_config.json): Native Antigravity MCP router bindings targeting `./scripts/launcher.cjs`.

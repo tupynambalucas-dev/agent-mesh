@@ -25,11 +25,11 @@
     },
     {
       "name": "preset-cloud",
-      "description": "Cloudflare Workers platform engineering and machine identity portal pack.",
+      "description": "Cloudflare Workers platform engineering, Hostinger, Mercado Pago, and machine identity portal pack.",
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/cloudflare",
-      "dependencies": ["cloudflare", "hostinger", "identity"]
+      "dependencies": ["cloudflare", "hostinger", "mercadopago", "identity"]
     },
     {
       "name": "preset-workspace",
@@ -49,7 +49,7 @@
     },
     {
       "name": "preset-all",
-      "description": "Complete organizational meta-pack installing all 15 plugins across all 5 domain packs.",
+      "description": "Complete organizational meta-pack installing all 16 plugins across all 5 domain packs.",
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/atelier",
@@ -150,6 +150,13 @@
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/hostinger"
+    },
+    {
+      "name": "mercadopago",
+      "description": "Mercado Pago Checkout Pro, Split 1:1, sandbox users, webhooks, and quality audits via official MCP.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/mercadopago"
     },
     {
       "name": "identity",

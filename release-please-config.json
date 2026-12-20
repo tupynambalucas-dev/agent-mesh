@@ -83,6 +83,10 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-identity"
     },
+    "plugins/packages/mercadopago": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/plugin-mercadopago"
+    },
     "plugins/packages/meta": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/plugin-meta"
