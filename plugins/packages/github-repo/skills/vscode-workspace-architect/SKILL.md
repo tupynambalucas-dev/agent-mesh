@@ -21,7 +21,7 @@ Whenever a new sovereign repository is created, renamed, moved, or archived insi
 - **Master Full Workspace (`*-all.code-workspace`)**: Use tier prefixes `[GOV]`, `[CORE]`, `[ECO]`, `[USER]` with format `[TIER] <repo-name> (<Role>)`, e.g.:
   - `[GOV] .github (Org Governance)`
   - `[CORE] agent-mesh (Universal Agent Mesh)`
-  - `[ECO] kaa-tupijara (B2B Client Monorepo)`
+  - `[ECO] tupijara (B2B Client Monorepo)`
   - `[USER] profile (Developer Professional Profile)`
 - **Scoped Workspaces** (`tupynambalucas-dev.code-workspace`, `*-ecosystem.code-workspace`, `*-user.code-workspace`): Omit the redundant tier prefix and use `<repo-name> (<Role>)`.
 - **Orchestrator Root First**: Entry 0 MUST be `path: "."` with role `(... Orchestrator)`.
