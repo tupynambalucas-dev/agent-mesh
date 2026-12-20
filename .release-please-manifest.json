@@ -12,6 +12,7 @@
   "plugins/packages/github-releases": "1.2.0",
   "plugins/packages/github-repo": "1.2.0",
   "plugins/packages/gwork": "1.2.0",
+  "plugins/packages/hostinger": "1.0.0",
   "plugins/packages/identity": "1.0.0",
   "plugins/packages/meta": "1.0.0",
   "plugins/packages/profile": "1.2.0",

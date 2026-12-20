@@ -13,9 +13,9 @@
       "plugins": ["github-flow", "github-repo", "github-actions", "github-releases", "github-org"]
     },
     "preset-cloud": {
-      "description": "Cloudflare Workers platform engineering and machine identity portal.",
+      "description": "Cloudflare Workers platform engineering, Hostinger operations, and machine identity portal.",
       "defaultEnabled": false,
-      "plugins": ["cloudflare", "identity"]
+      "plugins": ["cloudflare", "hostinger", "identity"]
     },
     "preset-workspace": {
       "description": "AppSheet, Google Workspace, browser automation, and Docusaurus documentation.",
@@ -34,7 +34,7 @@
       "plugins": [
         "atelier", "secrets", "research",
         "github-flow", "github-repo", "github-actions", "github-releases", "github-org",
-        "cloudflare", "identity",
+        "cloudflare", "hostinger", "identity",
         "appsheet", "gwork", "web", "docusaurus",
         "profile"
       ]

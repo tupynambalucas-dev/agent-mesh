@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hostinger",
+  "version": "1.0.0",
+  "description": "Hostinger platform operations plugin wrapping the official @hostinger/mcp server with risk-tiered DNS, hosting, and billing workflows.",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://docs.tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hostinger",
+    "hosting",
+    "dns",
+    "domains",
+    "billing",
+    "mcp"
+  ]
+}
