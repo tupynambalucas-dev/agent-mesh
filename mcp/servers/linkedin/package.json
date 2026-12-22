@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/mcp-linkedin",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Lightweight HTTP-first Model Context Protocol server for LinkedIn job discovery, hiring-post search, live Voyager profile analysis, and candidate resume matching.",
   "author": "TupynambÃ¡ Lucas Development Team <contato@tupynambalucas.dev>",
   "license": "Apache-2.0",

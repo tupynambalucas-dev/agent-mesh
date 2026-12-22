@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/mcp-meta",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sovereign stateless Meta Graph API v21+ MCP server for WhatsApp Business Cloud API, Instagram Graph publishing, and App diagnostics.",
   "author": "Tupynamba Lucas Development Team <contact@tupynambalucas.dev>",
   "license": "Apache-2.0",
