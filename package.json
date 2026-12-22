@@ -53,12 +53,9 @@
     "mcp:playwright:build": "pnpm --filter @tupynambalucas-dev/mcp-playwright build",
     "mcp:playwright:dev": "pnpm --filter @tupynambalucas-dev/mcp-playwright dev",
     "// Packaging & Deployment": "------------------------------------------------",
-    "packages:publish": "pnpm -r publish --access public --no-git-checks --report-summary && node ./scripts/publish-root.mts",
-    "changeset": "changeset",
-    "version:packages": "changeset version"
+    "packages:publish": "pnpm -r publish --access public --no-git-checks --report-summary && node ./scripts/publish-root.mts"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.29.7",
     "@types/node": "catalog:",
     "lefthook": "catalog:",
     "rimraf": "catalog:",
