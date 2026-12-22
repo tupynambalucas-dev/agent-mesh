@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/mcp-core-communications",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared Kernel library for Communications MCP servers providing stateless REST client with 429 backoff, secret redaction, Zero-Emoji guardrails, dry-run helpers, and Zod schemas.",
   "author": "Tupynamba Lucas Development Team <contact@tupynambalucas.dev>",
   "license": "Apache-2.0",
