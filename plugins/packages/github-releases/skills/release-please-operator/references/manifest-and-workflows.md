@@ -1,6 +1,6 @@
 # Release Please Manifest Mode & Workflow Reference
 
-Canonical patterns derived from official `googleapis/release-please` and `googleapis/release-please-action` documentation.
+Canonical patterns derived from official `googleapis/release-please` (`v17.13.1`) and `googleapis/release-please-action` (`v5.0.4`) documentation.
 
 ## 1. Calling Workflow (`.github/workflows/release-please.yml`)
 
@@ -25,7 +25,7 @@ jobs:
 ```
 
 - `issues: write` is mandatory per `googleapis/release-please-action` docs so Release Please can transition PR labels (`autorelease: pending` -> `autorelease: tagged`).
-- Authenticate with `tupynambalucas-automation` GitHub App token inside `reusable-release-please.yml` so Release PRs trigger CI workflows (unlike default `GITHUB_TOKEN`).
+- Authenticate with `tupynambalucas-automation` GitHub App token inside `reusable-release-please.yml` so Release PRs trigger CI workflows.
 
 ## 2. Manifest Outputs (Multi-Package Monorepos)
 
@@ -53,6 +53,19 @@ When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Plea
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "group-pull-request-title-pattern": "chore(release): release main",
   "pull-request-title-pattern": "chore(release): release ${component} ${version}",
+  "changelog-sections": [
+    { "type": "feat", "section": "Features", "hidden": false },
+    { "type": "fix", "section": "Bug Fixes", "hidden": false },
+    { "type": "perf", "section": "Performance Improvements", "hidden": false },
+    { "type": "docs", "section": "Documentation", "hidden": false },
+    { "type": "refactor", "section": "Code Refactoring", "hidden": false },
+    { "type": "revert", "section": "Reverts", "hidden": false },
+    { "type": "build", "section": "Build System", "hidden": true },
+    { "type": "ci", "section": "Continuous Integration", "hidden": true },
+    { "type": "chore", "section": "Miscellaneous Chores", "hidden": true },
+    { "type": "style", "section": "Styles", "hidden": true },
+    { "type": "test", "section": "Tests", "hidden": true }
+  ],
   "include-commit-authors": true,
   "component-no-space": true,
   "packages": {

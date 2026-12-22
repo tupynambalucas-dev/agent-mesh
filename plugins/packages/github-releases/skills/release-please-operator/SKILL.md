@@ -5,14 +5,14 @@ description: "Configures Google Release Please Manifest Mode, reusable workflows
 
 # Release Please Manifest Operator (`release-please-operator`)
 
-Orchestrates Google Release Please in Manifest Mode for multi-workspace monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`), replacing legacy Changesets pipelines.
+Orchestrates Google Release Please in Manifest Mode (`release-please-action@v5.0.4`, `release-please@17.13.1`) for multi-workspace monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`), replacing legacy Changesets pipelines.
 
 ## 1. Core Invariants
 
-1. **Manifest Mode Pair**: Maintain root `release-please-config.json` (with `"node-workspace"` plugin) and `.release-please-manifest.json` aligned 1:1 with `pnpm-workspace.yaml`.
+1. **Manifest Mode Pair**: Maintain root `release-please-config.json` (with `"node-workspace"` plugin, `"include-commit-authors": true`, and unified `changelog-sections`) and `.release-please-manifest.json` aligned 1:1 with `pnpm-workspace.yaml`.
 2. **Required Workflow Permissions**: Calling `.github/workflows/release-please.yml` MUST declare `contents: write`, `issues: write` (required for `autorelease: pending` -> `autorelease: tagged` label transitions), and `pull-requests: write`, plus `workflow_dispatch:`.
 3. **Reusable Workflow & Overflow Guard**: Delegate to `tupynambalucas-dev/.github/.github/workflows/reusable-release-please.yml@main` with `cancel-in-progress: false`. Never delete `release-please--branches--main--release-notes` while any PR still carries `autorelease: pending`.
-4. **Zero Changesets Remnants**: Never mix `@changesets/cli` or `.changeset/` with Release Please in the same repository.
+4. **One Engine Only**: Never mix `@changesets/cli`, `.changeset/`, or `git-cliff` with Release Please in the same monorepo.
 
 ## 2. Operational Workflow
 
