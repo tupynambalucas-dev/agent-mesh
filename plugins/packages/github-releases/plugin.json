@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "github-releases",
-  "version": "1.1.0",
-  "description": "Enterprise release engineering, SemVer, Release Please, Changesets, git-cliff, Keep a Changelog curation, and package publishing.",
+  "version": "1.2.0",
+  "description": "Enterprise release engineering, SemVer 2.0.0, Release Please Manifest Mode, git-cliff changelogs, and package publishing.",
   "author": {
     "name": "Tupynamba Lucas Development Team",
     "url": "https://tupynambalucas.dev"
@@ -15,7 +15,6 @@
     "releases",
     "semver",
     "release-please",
-    "changesets",
     "git-cliff",
     "changelog",
     "packages"

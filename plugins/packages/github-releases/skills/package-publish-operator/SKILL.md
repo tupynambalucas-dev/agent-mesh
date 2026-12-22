@@ -1,7 +1,6 @@
 ---
 name: package-publish-operator
 description: "Publishes workspace packages to npm/GitHub Packages/GHCR with SemVer and signed annotated tags."
-disable-model-invocation: true
 ---
 
 # Package Publish & Release Operator (`package-publish-operator`)

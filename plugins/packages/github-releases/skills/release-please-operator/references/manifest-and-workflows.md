@@ -1,0 +1,71 @@
+# Release Please Manifest Mode & Workflow Reference
+
+Canonical patterns derived from official `googleapis/release-please` and `googleapis/release-please-action` documentation.
+
+## 1. Calling Workflow (`.github/workflows/release-please.yml`)
+
+```yaml
+name: release-please
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    uses: tupynambalucas-dev/.github/.github/workflows/reusable-release-please.yml@main
+    secrets: inherit
+```
+
+- `issues: write` is mandatory per `googleapis/release-please-action` docs so Release Please can transition PR labels (`autorelease: pending` -> `autorelease: tagged`).
+- Authenticate with `tupynambalucas-automation` GitHub App token inside `reusable-release-please.yml` so Release PRs trigger CI workflows (unlike default `GITHUB_TOKEN`).
+
+## 2. Manifest Outputs (Multi-Package Monorepos)
+
+- `steps.release.outputs.releases_created` (plural): `'true'` if ANY package release was created during the run.
+- `steps.release.outputs.release_created` (singular): `'true'` only when the root `.` package was released.
+- `steps.release.outputs.paths_released`: JSON array of released workspace paths.
+- Per-path outputs use `--` prefix: `steps.release.outputs['packages/my-pkg--release_created']`.
+
+## 3. Overflow Branch Guard & Stuck PR Recovery
+
+When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Please stores the full notes in `release-notes.md` on `release-please--branches--main--release-notes`.
+
+- **Prevention**: `reusable-release-please.yml` checks `gh pr list --state all --label "autorelease: pending"` and only deletes the auxiliary branch when `0` pending PRs remain.
+- **Recovery** if a run fails with `Failed to find file: release-notes.md`:
+  ```bash
+  gh pr list --repo tupynambalucas-dev/<repo> --state all --label "autorelease: pending"
+  gh pr edit <pr-number> --repo tupynambalucas-dev/<repo> --remove-label "autorelease: pending"
+  gh run rerun <run-id> --repo tupynambalucas-dev/<repo>
+  ```
+
+## 4. Canonical `release-please-config.json`
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "group-pull-request-title-pattern": "chore(release): release main",
+  "pull-request-title-pattern": "chore(release): release ${component} ${version}",
+  "include-commit-authors": true,
+  "component-no-space": true,
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "@org/root",
+      "changelog-path": "CHANGELOG.md"
+    }
+  },
+  "plugins": [
+    {
+      "type": "node-workspace"
+    }
+  ]
+}
+```

@@ -1,36 +1,61 @@
 # GitHub Releases Domain Plugin (`@tupynambalucas-dev/plugin-github-releases`)
 
-Enterprise Antigravity and Claude Code domain plugin for SemVer 2.0.0 release engineering, Release Please, Changesets, git-cliff, Keep a Changelog curation, and package distribution.
+Enterprise Antigravity and Claude Code domain plugin for SemVer 2.0.0 release engineering, Google Release Please Manifest Mode, `git-cliff` single-changelog curation, and signed package publishing.
 
 ---
 
 ## 1. Overview
 
-`@tupynambalucas-dev/plugin-github-releases` governs release engineering across the organization: defining SemVer versions, curating Keep a Changelog files, configuring automated release tools (Release Please, Changesets, git-cliff), generating cryptographic release notes, and publishing packages to npm and GitHub Packages.
+`@tupynambalucas-dev/plugin-github-releases` enforces the Dual Release Engine standard across the organization:
+
+1. **Release Please Manifest Mode**: Multi-workspace monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`) using `release-please-config.json`, `.release-please-manifest.json`, and `reusable-release-please.yml`.
+2. **git-cliff Single-Changelog Engine**: Single-changelog repositories (`.github`, `.github-private`, `org`, `docs`, `ecosystem`, `foundation`, `omnichannel`, `tessel`) using `cliff.toml` and `reusable-release-cliff.yml`.
+3. **Signed Package Distribution**: SemVer 2.0.0 validation, SSH-signed annotated tags (`vX.Y.Z`), and idempotent package publishing with mandatory human confirmation gates.
 
 ---
 
 ## 2. Modular Skills Catalog
 
-| Skill | Primary Focus | Tools & Targets |
+| Skill | Primary Focus | Primary Tools |
 | :--- | :--- | :--- |
-| [**`github-releases-operator`**](./skills/github-releases-operator/SKILL.md) | Orchestrates SemVer versioning, Keep a Changelog curation, Release Please, Changesets, git-cliff, and package publishing. | `git`, `gh release`, `pnpm publish`, `release-please`. |
+| [**`release-please-operator`**](./skills/release-please-operator/SKILL.md) | Configures Google Release Please Manifest Mode, reusable workflows, and overflow recovery. | `release-please`, `gh`, `git` |
+| [**`changelog-cliff-operator`**](./skills/changelog-cliff-operator/SKILL.md) | Configures `cliff.toml`, `git-cliff-action` workflows, and single-changelog `CHANGELOG.md`. | `git-cliff`, `gh`, `git` |
+| [**`package-publish-operator`**](./skills/package-publish-operator/SKILL.md) | Publishes workspace packages to npm/GitHub Packages/GHCR with signed tags (explicit invocation). | `git tag -s`, `pnpm publish`, `gh release` |
 
 ---
 
 ## 3. Directory Layout
 
-- [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest.
-- [rules/AGENTS.md](./rules/AGENTS.md): Autonomous domain rules, Release-from-Trunk invariants, and confirmation gates.
-- [skills/github-releases-operator/SKILL.md](./skills/github-releases-operator/SKILL.md): Operational instructions.
-- [skills/github-releases-operator/references/release-engineering.md](./skills/github-releases-operator/references/release-engineering.md): Organization release standard.
-- [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings.
-- [mcp_config.json](./mcp_config.json): Native Antigravity MCP router bindings targeting `./scripts/launcher.cjs`.
+```text
+plugins/packages/github-releases/
+├── mcp.json                     # Agent Plugins 1.0.0 stdio declaration
+├── mcp_config.json              # Antigravity native launcher configuration
+├── package.json                 # Scoped npm manifest (@tupynambalucas-dev/plugin-github-releases)
+├── plugin.json                  # Authoritative Agent Plugins manifest
+├── README.md                    # Layer 3 package documentation
+├── CHANGELOG.md                 # Version history
+├── LICENSE                      # Apache License 2.0
+├── rules/
+│   └── github-releases.md       # Domain rules (model_decision)
+├── scripts/
+│   └── launcher.cjs             # Sovereign MCP launcher
+└── skills/
+    ├── changelog-cliff-operator/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── cliff-config-and-workflows.md
+    ├── package-publish-operator/
+    │   └── SKILL.md
+    └── release-please-operator/
+        ├── SKILL.md
+        └── references/
+            └── manifest-and-workflows.md
+```
 
 ---
 
 ## 4. Governance & Standards
 
-- **Language**: Documentation written strictly in en-US.
-- **Zero-Emoji**: Emojis are strictly forbidden across release titles, release descriptions, and changelogs.
-- **License**: Apache-2.0.
+- **Dual Release Engine Only**: Changesets is deprecated; migrate any legacy `.changeset/` configs to Release Please Manifest Mode.
+- **Language**: Documentation written strictly in `en-US`.
+- **License**: [Apache-2.0](./LICENSE).

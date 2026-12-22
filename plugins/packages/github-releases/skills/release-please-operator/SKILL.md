@@ -1,18 +1,26 @@
 ---
 name: release-please-operator
-description: "Configures Google Release Please Manifest Mode and dual changelogs in multi-workspace monorepos."
+description: "Configures Google Release Please Manifest Mode, reusable workflows, dual changelogs, and overflow recovery in monorepos."
 ---
 
 # Release Please Manifest Operator (`release-please-operator`)
 
-Orchestrates Google Release Please in Manifest Mode for multi-workspace monorepos (`agent-mesh`, `platform`, `docs`, `omnichannel`, `elo-organico`, `tessel`).
+Orchestrates Google Release Please in Manifest Mode for multi-workspace monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`), replacing legacy Changesets pipelines.
 
 ## 1. Core Invariants
-1. **Manifest Mode Pair**: Maintain root `release-please-config.json` (with `"node-workspace"` plugin) and `.release-please-manifest.json`.
-2. **Dual Changelog Topology**: Atomic `CHANGELOG.md` per workspace (`# Changelog - <pkg>`) plus consolidated root `CHANGELOG.md` grouped by package (`- \`<pkg>\`` / `- Other`).
-3. **Committers Footer**: Every release block concludes with `### Committers: <N>`.
 
-## 2. Workflow
-1. Audit `release-please-config.json` packages against `pnpm-workspace.yaml`.
-2. Ensure `.github/workflows/release-please.yml` uses least-privilege permissions and `cancel-in-progress: false`.
-3. Verify release PRs before merging; never run ad-hoc version bump scripts.
+1. **Manifest Mode Pair**: Maintain root `release-please-config.json` (with `"node-workspace"` plugin) and `.release-please-manifest.json` aligned 1:1 with `pnpm-workspace.yaml`.
+2. **Required Workflow Permissions**: Calling `.github/workflows/release-please.yml` MUST declare `contents: write`, `issues: write` (required for `autorelease: pending` -> `autorelease: tagged` label transitions), and `pull-requests: write`, plus `workflow_dispatch:`.
+3. **Reusable Workflow & Overflow Guard**: Delegate to `tupynambalucas-dev/.github/.github/workflows/reusable-release-please.yml@main` with `cancel-in-progress: false`. Never delete `release-please--branches--main--release-notes` while any PR still carries `autorelease: pending`.
+4. **Zero Changesets Remnants**: Never mix `@changesets/cli` or `.changeset/` with Release Please in the same repository.
+
+## 2. Operational Workflow
+
+1. **Audit Packages**: Verify every workspace package in `pnpm-workspace.yaml` exists in both `release-please-config.json` and `.release-please-manifest.json`, and root `package.json` declares a valid SemVer `"version"`.
+2. **Validate Workflow**: Ensure `.github/workflows/release-please.yml` uses `reusable-release-please.yml@main` with `secrets: inherit` and all 3 write permissions (`contents`, `issues`, `pull-requests`).
+3. **Recover Stuck Overflow PRs**: If a run fails with `Failed to find file: release-notes.md`, inspect `gh pr list --state all --label "autorelease: pending"`, remove the stale label from already-merged PRs, and re-run `release-please.yml`.
+4. **Gate Release Merges**: Verify CI checks and generated changelogs on the Release Please PR, and obtain explicit user confirmation before merging to cut production tags (`v*`) and GitHub Releases.
+
+## 3. References (Load on Demand)
+
+- [Manifest & Workflow Reference](./references/manifest-and-workflows.md): Canonical `release-please-config.json`, `.release-please-manifest.json`, workflow template, outputs (`releases_created`, `paths_released`), and recovery runbook.
