@@ -47,6 +47,7 @@
     "mcp:infisical:dev": "pnpm --filter @tupynambalucas-dev/mcp-infisical dev",
     "mcp:linkedin:build": "pnpm --filter @tupynambalucas-dev/mcp-linkedin build",
     "mcp:linkedin:dev": "pnpm --filter @tupynambalucas-dev/mcp-linkedin dev",
+    "linkedin:login": "pnpm --filter @tupynambalucas-dev/mcp-linkedin login",
     "mcp:memory:build": "pnpm --filter @tupynambalucas-dev/mcp-memory build",
     "mcp:memory:dev": "pnpm --filter @tupynambalucas-dev/mcp-memory dev",
     "mcp:playwright:build": "pnpm --filter @tupynambalucas-dev/mcp-playwright build",
