@@ -180,9 +180,10 @@ async function main() {
       }
 
       const allCookies = await context.cookies();
-      const liCookies = allCookies.filter(
-        (c) => typeof c.domain === 'string' && c.domain.toLowerCase().includes('linkedin.com')
-      );
+      const liCookies = allCookies.filter((c) => {
+        const host = typeof c.domain === 'string' ? c.domain.toLowerCase().replace(/^\.+/, '') : '';
+        return host === 'linkedin.com' || host.endsWith('.linkedin.com');
+      });
       const liAtCookie = liCookies.find((c) => c.name === 'li_at' && c.value);
 
       if (liAtCookie && liAtCookie.value) {

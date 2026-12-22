@@ -95,32 +95,72 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+const HTML_ENTITIES: Record<string, string> = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&#x27;': "'",
+  '&#x2f;': '/',
+  '&nbsp;': ' ',
+};
+
 function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/g, "'")
-    .replace(/&#x2F;/g, '/')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(Number(num)));
+  return input.replace(/&(?:amp|lt|gt|quot|nbsp|#39|#x27|#x2f|#(\d+));/gi, (match, num) => {
+    if (num !== undefined) return String.fromCharCode(Number(num));
+    return HTML_ENTITIES[match.toLowerCase()] ?? match;
+  });
+}
+
+function removeTagBlocks(html: string, tagName: string): string {
+  const openToken = `<${tagName}`;
+  const closeToken = `</${tagName}`;
+  let result = html;
+  let lower = result.toLowerCase();
+  let start = lower.indexOf(openToken);
+  while (start !== -1) {
+    const closeStart = lower.indexOf(closeToken, start + openToken.length);
+    if (closeStart === -1) {
+      result = result.slice(0, start);
+      break;
+    }
+    const closeEnd = result.indexOf('>', closeStart + closeToken.length);
+    if (closeEnd === -1) {
+      result = result.slice(0, start);
+      break;
+    }
+    result = `${result.slice(0, start)} ${result.slice(closeEnd + 1)}`;
+    lower = result.toLowerCase();
+    start = lower.indexOf(openToken);
+  }
+  return result;
 }
 
 function stripHtml(html: string): string {
-  return decodeHtmlEntities(
-    html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<li[^>]*>/gi, '\n- ')
-      .replace(/<\/?(p|div|br|h[1-6]|ul|ol)[^>]*>/gi, '\n')
-      .replace(/<[^>]+>/g, ' ')
-  )
+  const withoutBlocks = removeTagBlocks(removeTagBlocks(html, 'script'), 'style');
+  const withoutTags = withoutBlocks
+    .replace(/<li[^>]*>/gi, '\n- ')
+    .replace(/<\/?(p|div|br|h[1-6]|ul|ol)[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  return decodeHtmlEntities(withoutTags)
     .replace(/[ \t]+/g, ' ')
     .replace(/\n[ \t]+/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+function isLinkedInUrl(rawUrl: string, pathPrefixes?: string[]): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (host !== 'linkedin.com' && !host.endsWith('.linkedin.com')) return false;
+    if (!pathPrefixes || pathPrefixes.length === 0) return true;
+    return pathPrefixes.some((prefix) => parsed.pathname.startsWith(prefix));
+  } catch {
+    return false;
+  }
 }
 
 function extractFirstMatch(html: string, regex: RegExp): string {
@@ -576,7 +616,7 @@ async function searchPostsViaFirecrawl(
     const posts: HiringPostSummary[] = [];
 
     for (const item of items) {
-      if (!item.url || !item.url.includes('linkedin.com/')) continue;
+      if (!item.url || !isLinkedInUrl(item.url)) continue;
       const content = item.markdown || item.description || item.title || '';
       const requirements = extractRequirementsFromDescription(content);
       const skills = extractSkillsFromText(content);
@@ -643,7 +683,7 @@ async function searchPostsViaDuckDuckGoLite(
     if (!linkMatch) continue;
 
     const resolvedUrl = unwrapDuckDuckGoUrl(linkMatch[1]);
-    if (!resolvedUrl.includes('linkedin.com/posts') && !resolvedUrl.includes('linkedin.com/feed/update')) {
+    if (!isLinkedInUrl(resolvedUrl, ['/posts', '/feed/update'])) {
       continue;
     }
     if (seenUrls.has(resolvedUrl)) continue;

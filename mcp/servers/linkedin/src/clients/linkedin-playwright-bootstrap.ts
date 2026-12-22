@@ -138,7 +138,10 @@ async function extractSessionFromContext(
   context: PlaywrightContext
 ): Promise<{ liAt?: string; jsessionId?: string; userAgent?: string }> {
   const allCookies = await context.cookies();
-  const cookies = allCookies.filter((c) => typeof c.domain === 'string' && c.domain.toLowerCase().includes('linkedin.com'));
+  const cookies = allCookies.filter((c) => {
+    const host = typeof c.domain === 'string' ? c.domain.toLowerCase().replace(/^\.+/, '') : '';
+    return host === 'linkedin.com' || host.endsWith('.linkedin.com');
+  });
   const liAtCookie = cookies.find((c) => c.name === 'li_at' && c.value);
   if (!liAtCookie?.value) {
     return {};

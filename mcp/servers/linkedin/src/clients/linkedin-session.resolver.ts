@@ -275,9 +275,10 @@ async function tryImportFromCdp(): Promise<ResolvedSession | undefined> {
       }
     }
 
-    const linkedInCookies = cookies.filter(
-      (c) => typeof c.domain === 'string' && c.domain.toLowerCase().includes('linkedin.com')
-    );
+    const linkedInCookies = cookies.filter((c) => {
+      const host = typeof c.domain === 'string' ? c.domain.toLowerCase().replace(/^\.+/, '') : '';
+      return host === 'linkedin.com' || host.endsWith('.linkedin.com');
+    });
 
     const liAtCookie = linkedInCookies.find((c) => c.name === 'li_at' && c.value);
     if (!liAtCookie?.value) return undefined;
