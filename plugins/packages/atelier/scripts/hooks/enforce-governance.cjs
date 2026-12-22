@@ -68,13 +68,37 @@ function main() {
         return;
       }
 
-      // 2. Check for zero-emoji invariant
-      if (EMOJI_REGEX.test(content)) {
-        process.stdout.write(JSON.stringify({
-          decision: 'deny',
-          reason: 'Zero-Emoji Invariant: Emojis are strictly forbidden across all files, code comments, and documentation.'
-        }));
-        return;
+      // 2. Check for zero-emoji invariant (with strict scoped exception for client Google Docs master plans: plano-mestre-*.md)
+      const isClientMasterPlan = /(^|\/)plano-mestre-[^/]+\.md$/i.test(normalizedPath);
+      const chunks = [];
+      if (content) chunks.push(content);
+      if (Array.isArray(args.Edits)) {
+        for (const ed of args.Edits) {
+          if (ed && typeof ed.Replacement === 'string') chunks.push(ed.Replacement);
+        }
+      }
+
+      for (const chunk of chunks) {
+        if (!EMOJI_REGEX.test(chunk)) continue;
+        if (isClientMasterPlan) {
+          // Emojis allowed ONLY in H1 title, top metadata/description, and Sumario (strictly before first numbered section '## 1.' or any '## <n>.' / '### <n>.')
+          const firstNumberedSectionIdx = chunk.search(/^#{2,6}\s+\d+\./m);
+          const hasOnlyTopOrToc = /^#\s+|^>\s+|##\s+.*Sum[aá]rio/im.test(chunk);
+          const bodyPortion = firstNumberedSectionIdx >= 0 ? chunk.slice(firstNumberedSectionIdx) : (hasOnlyTopOrToc ? '' : chunk);
+          if (EMOJI_REGEX.test(bodyPortion)) {
+            process.stdout.write(JSON.stringify({
+              decision: 'deny',
+              reason: 'Scoped-Emoji Invariant (plano-mestre-*.md): Emojis are permitted ONLY in the H1 title, top metadata/description, and Sumario — never inside numbered section headings or body.'
+            }));
+            return;
+          }
+        } else {
+          process.stdout.write(JSON.stringify({
+            decision: 'deny',
+            reason: 'Zero-Emoji Invariant: Emojis are strictly forbidden across all files, code comments, and documentation.'
+          }));
+          return;
+        }
       }
     }
 

@@ -104,7 +104,17 @@ function main() {
     const fullPath = path.join(resolvedPlanDir, fileName);
     const content = fs.readFileSync(fullPath, 'utf8');
 
-    if (EMOJI_REGEX.test(content)) {
+    const isClientMasterPlan = /^plano-mestre-.+\.md$/i.test(fileName);
+    if (isClientMasterPlan) {
+      // Emojis allowed ONLY in H1 title, top metadata/description, and Sumario (strictly before first numbered section '## 1.')
+      const firstSectionIdx = content.search(/^##\s+1\./m);
+      const bodyToAudit = firstSectionIdx >= 0 ? content.slice(firstSectionIdx) : content;
+      if (EMOJI_REGEX.test(bodyToAudit)) {
+        errors.push(
+          `Scoped-Emoji violation in ${fileName}: emojis are forbidden in numbered section headings and body (allowed only in H1 title, top description, and Sumario).`
+        );
+      }
+    } else if (EMOJI_REGEX.test(content)) {
       errors.push(`Zero-Emoji violation detected in ${fileName}`);
     }
     if (content.includes('file:///')) {

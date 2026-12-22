@@ -13,9 +13,9 @@
       "plugins": ["github-flow", "github-repo", "github-actions", "github-releases", "github-org"]
     },
     "preset-cloud": {
-      "description": "Cloudflare Workers platform engineering, Hostinger operations, and machine identity portal.",
+      "description": "Cloudflare Workers platform engineering, Hostinger operations, Mercado Pago payments, and machine identity portal.",
       "defaultEnabled": false,
-      "plugins": ["cloudflare", "hostinger", "identity"]
+      "plugins": ["cloudflare", "hostinger", "mercadopago", "identity"]
     },
     "preset-workspace": {
       "description": "AppSheet, Google Workspace, browser automation, and Docusaurus documentation.",
@@ -28,13 +28,13 @@
       "plugins": ["profile"]
     },
     "preset-all": {
-      "description": "Complete organizational meta-pack combining all 15 plugins across all 5 domain packs.",
+      "description": "Complete organizational meta-pack combining all 16 plugins across all 5 domain packs.",
       "defaultEnabled": false,
       "includes": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile"],
       "plugins": [
         "atelier", "secrets", "research",
         "github-flow", "github-repo", "github-actions", "github-releases", "github-org",
-        "cloudflare", "hostinger", "identity",
+        "cloudflare", "hostinger", "mercadopago", "identity",
         "appsheet", "gwork", "web", "docusaurus",
         "profile"
       ]

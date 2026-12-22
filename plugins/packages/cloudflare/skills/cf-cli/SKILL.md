@@ -89,6 +89,17 @@ Product documentation often shows only Wrangler commands and `wrangler.jsonc` co
 
 For the current list, refer to "Commands not yet supported" in the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md).
 
+## Registrar domain search & availability
+
+`cf registrar` (and `cf registrar-sandbox` for dry testing) supports native domain discovery, TLD lookup, and authoritative availability checks:
+
+- **Check auth first**: Run `cf auth whoami`. Registrar commands require an OAuth login (`cf auth login`) or a **User API Token (`cfut_*`)** with `Registrar Domains Read` — Account API Tokens (`cfat_*`) return `HTTP 403 (code 10000)`.
+- **Search / discovery**: `cf registrar registrations search --q <keyword> [--limit <n>]` (queries `GET /accounts/{account_id}/registrar/domain-search`).
+- **Authoritative availability check**: `cf registrar registrations check <domains>` (queries `POST /accounts/{account_id}/registrar/domain-check` for real-time `registrable` status and pricing; 1–20 FQDNs per call).
+- **Supported TLDs**: `cf registrar extensions list` and `cf registrar extensions get <extension>`.
+- **Unauthenticated fallback**: If `cf auth whoami` reports not logged in (or only `cfat_*` is available), fall back to authoritative DNS (`1.1.1.1`) / RDAP queries and explicitly report `cf` auth status and the fallback method used.
+- **Purchase guardrail**: Never run `cf registrar registrations create` without explicit user confirmation, as domain registration is billable and non-refundable.
+
 ## Skill feedback
 
 If the user reports that this skill gave incorrect or outdated guidance, or is missing information, read [references/skill-feedback.md](references/skill-feedback.md).

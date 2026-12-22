@@ -15,7 +15,8 @@ Enterprise Antigravity and Claude Code domain plugin for secret management, Infi
 | Skill | Primary Focus | Tools & Targets |
 | :--- | :--- | :--- |
 | [**`infisical-vault-operator`**](./skills/infisical-vault-operator/SKILL.md) | Manages secrets across the 4 Infisical Cloud domain projects, folders, and environments via MCP. | `infisical` MCP server (`infisical_*`). |
-| [**`infisical-cli-operator`**](./skills/infisical-cli-operator/SKILL.md) | Operates the local Infisical CLI (`v0.45.15+`) across Admin (`--profile admin`), Developer (`tupynambalucas-developer-operator`), and Agent Headless modes (`infisical run`, profiles, folders, `infisical scan`). | Local `infisical` CLI & Infisical REST API. |
+| [**`infisical-cli-runtime`**](./skills/infisical-cli-runtime/SKILL.md) | Operates the local Infisical CLI (`v0.45.15+`) across Admin (`--profile admin`), Developer, and Agent Headless modes (`infisical secrets-manager run`, `.infisical.yaml` v1 bindings, profiles, folders). | Local `infisical` CLI & `.infisical.yaml`. |
+| [**`secret-leak-scanner`**](./skills/secret-leak-scanner/SKILL.md) | Runs pre-commit and git-history secret leak scans using Infisical CLI (`infisical scan`). | Local `infisical scan` & git hooks. |
 | [**`secret-rotation-operator`**](./skills/secret-rotation-operator/SKILL.md) | Orchestrates zero-downtime secret rotation, regenerates GitHub App private keys, rotates database credentials, and synchronizes Kubernetes InfisicalSecret custom resources. | Infisical REST API and rotation runbooks. |
 | [**`env-template-architect`**](./skills/env-template-architect/SKILL.md) | Authors and audits enterprise `.env.example`, `.env.*.example` (`development`, `staging`, `prod`), and `.dev.vars.example` templates plus universal root `.gitignore` Zero-`.env`-Commit rules. | Repository `.env*.example`, `.gitignore`, Vite & Turborepo configs. |
 
@@ -24,10 +25,11 @@ Enterprise Antigravity and Claude Code domain plugin for secret management, Infi
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, zero plaintext leakage invariant, Dual CLI & Machine Identity standards, Free Plan 5-identity / 4-project budget invariant, and Autonomous Domain Mandate.
+- [rules/secrets.md](./rules/secrets.md): Active domain rules, zero plaintext leakage invariant, `.infisical.yaml` GitHub Flow safety, Dual CLI & Machine Identity standards, and Free Plan 5-identity / 4-project budget invariant.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-infisical` across standalone, umbrella, and monorepo installations.
 - [skills/infisical-vault-operator/SKILL.md](./skills/infisical-vault-operator/SKILL.md): Multi-project Infisical vault management and secret querying via MCP.
-- [skills/infisical-cli-operator/SKILL.md](./skills/infisical-cli-operator/SKILL.md): Infisical CLI Admin, Developer, and Agent Headless operation, in-memory secret injection, and leak scanning.
+- [skills/infisical-cli-runtime/SKILL.md](./skills/infisical-cli-runtime/SKILL.md): Infisical CLI Admin, Developer, and Agent Headless operation, `.infisical.yaml` bindings, and in-memory secret injection.
+- [skills/secret-leak-scanner/SKILL.md](./skills/secret-leak-scanner/SKILL.md): Pre-commit and git-history secret leak scanning via Infisical CLI.
 - [skills/secret-rotation-operator/SKILL.md](./skills/secret-rotation-operator/SKILL.md): Zero-downtime secret rotation and credential regeneration.
 - [skills/env-template-architect/SKILL.md](./skills/env-template-architect/SKILL.md): Enterprise `.env*.example` / `.dev.vars.example` authoring and universal root `.gitignore` Zero-`.env`-Commit enforcement.
 - [references/infisical-rest-api-v1-schema.md](./references/infisical-rest-api-v1-schema.md): Infisical REST API v1 endpoint schemas.
@@ -96,4 +98,4 @@ agy plugin install @tupynambalucas-dev/plugin-secrets
 
 > [!IMPORTANT]
 > **Autonomous Domain Mandate (Rule 0):**
-> When requested to query, create, update, rotate, scan, or audit secrets, machine credentials, API tokens, Infisical CLI profiles, Infisical projects, `.env*.example` templates, or `.gitignore` secret exclusion rules, the agent MUST autonomously engage the Secrets skills (`infisical-vault-operator`, `infisical-cli-operator`, `secret-rotation-operator`, `env-template-architect`) and tools (`infisical_*` MCP tools and `infisical` CLI) without waiting for explicit skill invocations from the user.
+> When requested to query, create, update, rotate, scan, or audit secrets, machine credentials, API tokens, Infisical CLI profiles, `.infisical.yaml` project configs, Infisical projects, `.env*.example` templates, or `.gitignore` secret exclusion rules, the agent MUST autonomously engage the Secrets skills (`infisical-vault-operator`, `infisical-cli-runtime`, `secret-leak-scanner`, `secret-rotation-operator`, `env-template-architect`) and tools (`infisical_*` MCP tools and `infisical` CLI) without waiting for explicit skill invocations from the user.

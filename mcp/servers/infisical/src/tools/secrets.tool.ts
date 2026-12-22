@@ -6,21 +6,44 @@ import {
 import { z } from 'zod';
 import { getInfisicalAccessToken } from '../auth/infisical-auth.js';
 import { config } from '../config.js';
+import { loadInfisicalProjectConfig } from '../project-config.js';
 
-function resolveProjectId(explicitId?: string): string {
-  const id = (explicitId || config.PROJECT_ID || '').trim();
-  if (!id) {
+function resolveContext(opts: {
+  projectId?: string;
+  environment?: string;
+  secretPath?: string;
+  workingDir?: string;
+}): { projectId: string; environment: string; secretPath: string } {
+  const fileConfig = loadInfisicalProjectConfig(opts.workingDir);
+  const projectId = (opts.projectId || fileConfig?.projectId || config.PROJECT_ID || '').trim();
+  if (!projectId) {
     throw new Error(
-      'Missing projectId. Call infisical_list_projects first to discover available domain projects and pass an explicit projectId.'
+      'Missing projectId. Add .infisical.yaml in the repository root, pass workingDir, or call infisical_list_projects first and pass an explicit projectId.'
     );
   }
-  return id;
+  const environment = (opts.environment || fileConfig?.environment || config.ENVIRONMENT || 'dev').trim();
+  const secretPath = (opts.secretPath || fileConfig?.secretPath || '/').trim();
+  return { projectId, environment, secretPath };
 }
 
 export function registerSecretsTools(server: Server): void {
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     return {
       tools: [
+        {
+          name: 'infisical_resolve_project_config',
+          description:
+            'Resolves the nearest .infisical.yaml (or deprecated .infisical.json) from workingDir (or cwd) walking parent directories, returning projectId, safe environment, secretPath, and compliance warnings.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              workingDir: {
+                type: 'string',
+                description: 'Directory to start searching for .infisical.yaml (defaults to process.cwd()).',
+              },
+            },
+          },
+        },
         {
           name: 'infisical_list_projects',
           description:
@@ -100,7 +123,11 @@ export function registerSecretsTools(server: Server): void {
               },
               path: {
                 type: 'string',
-                description: 'Parent directory path (e.g. /, /hub, /commercial). Defaults to /.',
+                description: 'Parent directory path (e.g. /, /hub, /commercial). Defaults to .infisical.yaml secret-path or /.',
+              },
+              workingDir: {
+                type: 'string',
+                description: 'Optional repository directory to auto-resolve projectId, environment, and secret-path from .infisical.yaml.',
               },
             },
           },
@@ -154,6 +181,10 @@ export function registerSecretsTools(server: Server): void {
               maskValues: {
                 type: 'boolean',
                 description: 'When true, replaces secretValue with [MASKED] in the response for safe auditing.',
+              },
+              workingDir: {
+                type: 'string',
+                description: 'Optional repository directory to auto-resolve projectId, environment, and secret-path from .infisical.yaml.',
               },
             },
           },
@@ -283,6 +314,29 @@ export function registerSecretsTools(server: Server): void {
     const hostUrl = config.HOST_URL.replace(/\/$/, '');
 
     switch (name) {
+      case 'infisical_resolve_project_config': {
+        const schema = z.object({
+          workingDir: z.string().optional(),
+        });
+        const parsed = schema.parse(args || {});
+        const resolved = loadInfisicalProjectConfig(parsed.workingDir);
+        return {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(
+                resolved ?? {
+                  found: false,
+                  message: 'No .infisical.yaml or .infisical.json found in directory hierarchy.',
+                },
+                null,
+                2
+              ),
+            },
+          ],
+        };
+      }
+
       case 'infisical_list_projects': {
         const token = await getInfisicalAccessToken();
         const res = await fetch(`${hostUrl}/api/v1/workspace`, {
@@ -383,17 +437,23 @@ export function registerSecretsTools(server: Server): void {
       case 'infisical_list_folders': {
         const schema = z.object({
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          path: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          path: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.path,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const query = new URLSearchParams({
-          workspaceId: projectId,
-          environment: parsed.environment,
-          path: parsed.path,
+          workspaceId: ctx.projectId,
+          environment: ctx.environment,
+          path: ctx.secretPath,
         });
 
         const res = await fetch(`${hostUrl}/api/v1/folders?${query.toString()}`, {
@@ -415,11 +475,17 @@ export function registerSecretsTools(server: Server): void {
         const schema = z.object({
           name: z.string().min(1),
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          path: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          path: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.path,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const res = await fetch(`${hostUrl}/api/v1/folders`, {
@@ -429,10 +495,10 @@ export function registerSecretsTools(server: Server): void {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            workspaceId: projectId,
-            environment: parsed.environment,
+            workspaceId: ctx.projectId,
+            environment: ctx.environment,
             name: parsed.name,
-            path: parsed.path,
+            path: ctx.secretPath,
           }),
         });
 
@@ -450,19 +516,25 @@ export function registerSecretsTools(server: Server): void {
       case 'infisical_list_secrets': {
         const schema = z.object({
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          secretPath: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          secretPath: z.string().optional(),
           maskValues: z.boolean().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.secretPath,
+          workingDir: parsed.workingDir,
+        });
         const shouldMask = parsed.maskValues ?? config.MASK_SECRET_VALUES;
         const token = await getInfisicalAccessToken();
 
         const query = new URLSearchParams({
-          workspaceId: projectId,
-          environment: parsed.environment,
-          secretPath: parsed.secretPath,
+          workspaceId: ctx.projectId,
+          environment: ctx.environment,
+          secretPath: ctx.secretPath,
         });
 
         const res = await fetch(`${hostUrl}/api/v3/secrets/raw?${query.toString()}`, {
@@ -491,17 +563,23 @@ export function registerSecretsTools(server: Server): void {
         const schema = z.object({
           secretName: z.string(),
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          secretPath: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          secretPath: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.secretPath,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const query = new URLSearchParams({
-          workspaceId: projectId,
-          environment: parsed.environment,
-          secretPath: parsed.secretPath,
+          workspaceId: ctx.projectId,
+          environment: ctx.environment,
+          secretPath: ctx.secretPath,
         });
 
         const res = await fetch(
@@ -528,11 +606,17 @@ export function registerSecretsTools(server: Server): void {
           secretValue: z.string(),
           secretComment: z.string().optional(),
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          secretPath: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          secretPath: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.secretPath,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const res = await fetch(
@@ -544,9 +628,9 @@ export function registerSecretsTools(server: Server): void {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              workspaceId: projectId,
-              environment: parsed.environment,
-              secretPath: parsed.secretPath,
+              workspaceId: ctx.projectId,
+              environment: ctx.environment,
+              secretPath: ctx.secretPath,
               secretValue: parsed.secretValue,
               secretComment: parsed.secretComment,
             }),
@@ -569,11 +653,17 @@ export function registerSecretsTools(server: Server): void {
           secretName: z.string(),
           secretValue: z.string(),
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          secretPath: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          secretPath: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.secretPath,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const res = await fetch(
@@ -585,9 +675,9 @@ export function registerSecretsTools(server: Server): void {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              workspaceId: projectId,
-              environment: parsed.environment,
-              secretPath: parsed.secretPath,
+              workspaceId: ctx.projectId,
+              environment: ctx.environment,
+              secretPath: ctx.secretPath,
               secretValue: parsed.secretValue,
             }),
           }
@@ -608,11 +698,17 @@ export function registerSecretsTools(server: Server): void {
         const schema = z.object({
           secretName: z.string(),
           projectId: z.string().optional(),
-          environment: z.string().optional().default(config.ENVIRONMENT),
-          secretPath: z.string().optional().default('/'),
+          environment: z.string().optional(),
+          secretPath: z.string().optional(),
+          workingDir: z.string().optional(),
         });
         const parsed = schema.parse(args || {});
-        const projectId = resolveProjectId(parsed.projectId);
+        const ctx = resolveContext({
+          projectId: parsed.projectId,
+          environment: parsed.environment,
+          secretPath: parsed.secretPath,
+          workingDir: parsed.workingDir,
+        });
         const token = await getInfisicalAccessToken();
 
         const res = await fetch(
@@ -624,9 +720,9 @@ export function registerSecretsTools(server: Server): void {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              workspaceId: projectId,
-              environment: parsed.environment,
-              secretPath: parsed.secretPath,
+              workspaceId: ctx.projectId,
+              environment: ctx.environment,
+              secretPath: ctx.secretPath,
             }),
           }
         );

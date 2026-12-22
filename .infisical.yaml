@@ -1,0 +1,6 @@
+version: 1
+general: {}
+secrets-management:
+  project-id: badc3068-9411-4e9a-beee-62f094a4d730
+  environment: dev
+  secret-path: /
