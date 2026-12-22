@@ -69,6 +69,27 @@ async () => {
 | Email Sending (domains, send, limits) | `GET/POST /zones/{zone_id}/email/sending/subdomains`, `POST /accounts/{account_id}/email/sending/send` | `Email Sending` permission (or Dashboard / `wrangler email sending enable <domain>`) |
 | Email Analytics (GraphQL) | `POST /graphql` (`emailSendingAdaptiveGroups`) | `Account/Zone -> Analytics -> Read` |
 
+### Registrar Domain Discovery & Availability
+
+Use Code Mode `execute` against the Cloudflare Registrar API (or `/registrar-sandbox/*` for non-billable testing) to discover and verify unregistered domains:
+
+- **Discovery (non-authoritative)**: `GET /accounts/{account_id}/registrar/domain-search` (`query: { q, extensions?, limit? }`) — returns keyword-based domain suggestions and pricing across supported TLDs.
+- **Authoritative check**: `POST /accounts/{account_id}/registrar/domain-check` (`body: { domains: string[] }`, 1–20 FQDNs per request) — returns live registry `registrable: true/false` status, `reason` for unsupported extensions, and wholesale pricing. Always run `domain-check` before any registration.
+- **Supported extensions**: `GET /accounts/{account_id}/registrar/extensions` and `GET /accounts/{account_id}/registrar/extensions/{extension}` to inspect supported TLDs.
+- **Authentication constraint (`HTTP 403 code 10000`)**: Cloudflare Registrar endpoints do **not** accept Account API Tokens (`cfat_*`). If `whoami` returns `account:<ACCOUNT_ID>`, calling `/registrar/domain-check` fails with `HTTP 403 (code 10000)`. Use a User API Token (`cfut_*` with `Registrar Domains Read`) or OAuth (`cf auth login`); otherwise fall back to authoritative DNS (`1.1.1.1`) / RDAP lookups and state the auth status and fallback method explicitly.
+- **Purchase guardrail**: Never call `POST /accounts/{account_id}/registrar/registrations` without explicit human-in-the-loop confirmation (billable to the default payment profile and non-refundable).
+
+```javascript
+// Authoritative availability check via `execute` (requires cfut_* or OAuth session)
+async () => {
+  return cloudflare.request({
+    method: 'POST',
+    path: `/accounts/${accountId}/registrar/domain-check`,
+    body: { domains: ['example-brand.com', 'example-brand.life', 'example-brand.store'] },
+  });
+}
+```
+
 ### Managing Email Routing Rules via `execute`
 
 A routing rule requires **exactly one matcher** (`{ type: 'literal', field: 'to', value: 'addr@domain.tld' }`) and an action (`forward`, `worker`, or `drop`):

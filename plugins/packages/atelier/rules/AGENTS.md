@@ -6,7 +6,7 @@ Global organizational invariants shared across all plugins and workspaces. Domai
    - Sign all Git commits and annotated tags with SSH (`git commit -S -m "..."`) in `tupynambalucas-dev` repositories.
    - Follow Conventional Commits v1.0.0: `<type>[optional (<scope>)][!]: <description>` (`<= 72` chars target, `<= 100` max). Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 2. **Zero-Emoji Invariant**:
-   - Never emit Unicode emojis anywhere: chat, code, comments, commits, PRs, logs, or documentation.
+   - Never emit Unicode emojis anywhere in chat, code, comments, commits, PRs, logs, or technical documentation. Sole exception: client-facing Google Docs master plans (`plano-mestre-*.md` via `client-master-plan-architect`) may use subtle emojis ONLY in the H1 title, top metadata/description, and `## Sumário` — never in numbered section headings or body.
 3. **Secret Hygiene & Zero-`.env`-Commit**:
    - Never echo, log, or commit plaintext secrets, tokens, or private keys. Resolve secrets via Infisical (`infisical run -- ...`) or `${VAR_NAME}`.
    - Never commit active `.env*` or `.dev.vars` files; maintain structured `*.example` templates with `<YOUR_VARIABLE_NAME>` placeholders.

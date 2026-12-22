@@ -17,7 +17,7 @@ Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (never lo
 - **`report.md`**: Robust technical execution report (architecture verdict, implemented subsystems, PR/CI/test matrix, forensic terminal evidence, token/perf deltas, and remaining manual actions). MUST be generated as a living checkpoint whenever automated phases finish and finalized before moving the suite from `pending/` to `completed/`.
 
 ## 2. Core Invariants
-1. **Language (`pt-BR`) & Zero Emojis**: All plan artifacts are strictly in `pt-BR` with zero emojis and relative forward-slash links (`./`, `../`; never `file:///`).
+1. **Language (`pt-BR`) & Zero Emojis**: All plan artifacts are strictly in `pt-BR` with zero emojis and relative forward-slash links (`./`, `../`; never `file:///`). For client-facing Google Docs master plans (`plano-mestre-*.md`), follow `client-master-plan-architect` (emojis allowed exclusively in H1 title, top metadata/description, and `## Sumário`, never inside numbered sections or body).
 2. **Dual-Storage Parity**: Mirror every created or updated suite file identically (SHA-256 parity) to `<appDataDir>/brain/<conversation-id>/<plan-slug>/`.
 3. **Target Repo & Anti-Proliferation**: Resolve the sovereign child repo (`agent-mesh`, `foundation`, `platform`). Never create `AGENTS.md` inside `.agents/plans/`.
 4. **Living Sync on Plan Mutation**: Creating or modifying ANY module (`01-*.md`, `08-*.md`, `decisions.md`, `README.md`) triggers a mandatory atomic sync of `roadmap.md` (completed `[x]` + newly added `[ ]` tasks) and `manual-actions.md` (prune completed actions + append newly required manual actions).
