@@ -42,7 +42,7 @@ loadEnvCascade();
 
 function initializeResumesDirectory() {
   const homeDir = process.env.HOME || process.env.USERPROFILE || '.';
-  const pluginData = process.env.PLUGIN_DATA || path.join(homeDir, '.antigravity', 'data', 'profile');
+  const pluginData = process.env.LINKEDIN_DATA_DIR || process.env.PLUGIN_DATA || path.join(homeDir, '.antigravity', 'data', 'linkedin');
   const resumesDir = process.env.LINKEDIN_RESUMES_DIR || path.join(pluginData, 'resumes');
 
   try {
@@ -56,7 +56,7 @@ function initializeResumesDirectory() {
         '# Candidate Resumes Vault',
         '',
         'Place your tailored resume files (.md, .txt, .pdf) in this directory.',
-        'The @tupynambalucas-dev/plugin-profile agent inspects this location during job applications',
+        'The @tupynambalucas-dev/plugin-profile agent inspects this location during profile audits and job matching',
         'to match requirements and extract candidate profile context.',
         '',
         'Recommended naming convention:',
@@ -72,11 +72,12 @@ function initializeResumesDirectory() {
     process.stderr.write(`[launcher:${PLUGIN_NAME}] Warning: could not initialize resumes directory: ${err.message}\n`);
   }
 
+  process.env.LINKEDIN_DATA_DIR = pluginData;
   process.env.LINKEDIN_RESUMES_DIR = resumesDir;
   return resumesDir;
 }
 
-const resolvedResumesDir = initializeResumesDirectory();
+initializeResumesDirectory();
 
 function spawnCommand(bin, args, options = {}) {
   const isWin = process.platform === 'win32';
@@ -96,6 +97,13 @@ function spawnCommand(bin, args, options = {}) {
   });
 }
 
+function isUpstreamEngineRequested() {
+  const engine = (process.env.LINKEDIN_ENGINE || '').trim().toLowerCase();
+  if (engine === 'native') return false;
+  const useUpstream = (process.env.LINKEDIN_USE_UPSTREAM || '').trim().toLowerCase();
+  return engine === 'upstream' || engine === 'uvx' || useUpstream === 'true' || useUpstream === '1';
+}
+
 function resolveUpstreamArgs(forwarded = []) {
   const upstreamPkg = process.env.LINKEDIN_UPSTREAM_PACKAGE || 'mcp-server-linkedin@latest';
   const args = [upstreamPkg];
@@ -108,15 +116,9 @@ function resolveUpstreamArgs(forwarded = []) {
     args.push('--import-from-browser', browser);
   }
 
-  const hasHeadlessFlag = forwarded.some(
-    (arg) => arg === '--headless' || arg === '--no-headless'
-  );
-  if (!hasHeadlessFlag) {
-    if (process.env.LINKEDIN_HEADLESS === 'false' || process.env.LINKEDIN_NO_HEADLESS === 'true') {
-      args.push('--no-headless');
-    } else {
-      args.push('--headless');
-    }
+  const hasNoHeadlessFlag = forwarded.some((arg) => arg === '--no-headless');
+  if (!hasNoHeadlessFlag && (process.env.LINKEDIN_HEADLESS === 'false' || process.env.LINKEDIN_NO_HEADLESS === 'true')) {
+    args.push('--no-headless');
   }
 
   const hasUserDataDir = forwarded.some(
@@ -173,22 +175,21 @@ const SERVICE_CONFIGS = {
 
 const targetService = process.argv[2] || 'linkedin';
 const forwardedArgs = process.argv.slice(3);
-const serviceConfig = SERVICE_CONFIGS[targetService] || SERVICE_CONFIGS['linkedin'];
 
-const isNativeRequested = (process.env.LINKEDIN_ENGINE || '').trim().toLowerCase() === 'native';
+const serviceConfig = SERVICE_CONFIGS[targetService];
+if (!serviceConfig) {
+  process.stderr.write(`[launcher:${PLUGIN_NAME}] Unknown target service: '${targetService}'\n`);
+  process.exit(1);
+}
 
-if (isNativeRequested) {
+const useUpstream = isUpstreamEngineRequested();
+
+if (!useUpstream) {
   const resolved = resolveMcpLauncher(serviceConfig.pkg, serviceConfig.monorepoDir);
 
   if (resolved) {
     let child;
-    if (resolved.type === 'launcher') {
-      child = spawn(process.execPath, [resolved.path, ...forwardedArgs], {
-        stdio: 'inherit',
-        shell: false,
-        env: process.env
-      });
-    } else if (resolved.type === 'bin') {
+    if (resolved.type === 'launcher' || resolved.type === 'bin') {
       child = spawn(process.execPath, [resolved.path, ...forwardedArgs], {
         stdio: 'inherit',
         shell: false,
@@ -204,7 +205,7 @@ if (isNativeRequested) {
     });
   } else {
     const upstreamArgs = resolveUpstreamArgs(forwardedArgs);
-    process.stderr.write(`[launcher:${PLUGIN_NAME}] Engaging primary upstream runner for '${targetService}': uvx ${upstreamArgs.join(' ')}\n`);
+    process.stderr.write(`[launcher:${PLUGIN_NAME}] Native bundle unavailable; falling back to upstream runner for '${targetService}': uvx ${upstreamArgs.join(' ')}\n`);
     const child = spawnCommand('uvx', upstreamArgs);
     child.on('exit', (code) => process.exit(code || 0));
     child.on('error', (err) => {
@@ -213,9 +214,9 @@ if (isNativeRequested) {
     });
   }
 } else {
-  // Primary execution: upstream runner
+  // Opt-in upstream runner (requires uv + headless Chromium)
   const upstreamArgs = resolveUpstreamArgs(forwardedArgs);
-  process.stderr.write(`[launcher:${PLUGIN_NAME}] Engaging primary upstream runner for '${targetService}': uvx ${upstreamArgs.join(' ')}\n`);
+  process.stderr.write(`[launcher:${PLUGIN_NAME}] Engaging opt-in upstream runner for '${targetService}': uvx ${upstreamArgs.join(' ')}\n`);
   const child = spawnCommand('uvx', upstreamArgs);
   child.on('exit', (code) => process.exit(code || 0));
   child.on('error', (err) => {

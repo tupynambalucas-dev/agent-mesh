@@ -22,7 +22,7 @@ Activate this skill when:
 Do NOT activate this skill when:
 - Authoring the raw markdown of a GitHub profile README (use `developer-profile-architect`).
 - Directly editing LinkedIn headlines or experience bullets (use `linkedin-profile-architect`).
-- Searching active job listings or parsing Easy Apply modals (use `linkedin-job-operator` or `linkedin-application-auditor`).
+- Searching active job listings or generating job report artifacts (use `linkedin-job-operator` or `linkedin-job-researcher`).
 
 ---
 
@@ -73,6 +73,5 @@ Transform raw project milestones into compelling career achievements:
 
 ## 4. Governance Constraints
 
-1. **Zero-Emoji Invariant**: Never output emojis in career roadmaps, gap analyses, or positioning recommendations.
-2. **Confidentiality & Secret Hygiene**: Never expose proprietary organization secrets, client credentials, or internal URLs in public career case studies.
-3. **Authenticity Standard**: Ensure all career claims are strictly grounded in verifiable technical competencies and completed work.
+1. **Confidentiality & Secret Hygiene**: Never expose proprietary organization secrets, client credentials, or internal URLs in public career case studies.
+2. **Authenticity Standard**: Ensure all career claims are strictly grounded in verifiable technical competencies and completed work.

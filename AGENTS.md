@@ -39,4 +39,4 @@ pnpm typecheck
 
 - **Atelier**: `plan-architect`, `router-architect`, `skill-architect`, `rule-architect`, `hook-architect`, `plugin-architect`.
 - **GitHub Repo**: `readme-architect`, `readme-auditor`, `pnpm-workspace-architect`, `github-repo-architect`, `mani-operator`.
-- **Profile**: `developer-profile-architect`, `developer-advancement-strategist`, `linkedin-profile-architect`, `linkedin-job-operator`, `linkedin-application-auditor`, `linkedin-outreach-operator`.
+- **Profile**: `developer-profile-architect`, `developer-advancement-strategist`, `linkedin-profile-architect`, `linkedin-job-operator`, `linkedin-job-researcher`, `linkedin-outreach-operator`.
