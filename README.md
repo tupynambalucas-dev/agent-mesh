@@ -30,8 +30,7 @@ agent-mesh/
 ├── LICENSE                  # Apache License 2.0
 ├── .claude-plugin/
 │   └── marketplace.json     # Claude Code Plugin Marketplace registry
-├── .changeset/              # Changesets semantic versioning configuration
-├── .github/                 # CI/CD workflows (ci.yml, publish.yml, admin-packages.yml) & composite actions
+├── .github/                 # CI/CD workflows (ci.yml, release-please.yml, publish.yml, admin-packages.yml) & composite actions
 ├── presets/                 # Declarative domain plugin preset profiles (all, backend-api, frontend-web, docs-portal)
 ├── plugins/                 # 10 Sovereign Domain Plugins & Shared Utilities (Layer 2)
 │   └── packages/            # Deployable domain plugin packages (Layer 3)
@@ -180,8 +179,6 @@ pnpm plugins:validate
 | `pnpm plugins:validate` | Validates all 11 domain plugins in `plugins/packages/*` using `agy plugin validate . --strict`. |
 | `pnpm mcp:build` | Compiles only `@tupynambalucas-dev/mcp-*` packages. |
 | `pnpm mcp:typecheck` | Runs TypeScript validation across all `@tupynambalucas-dev/mcp-*` packages. |
-| `pnpm changeset` | Creates a new semantic versioning changeset entry. |
-| `pnpm version:packages` | Applies pending changesets to package manifests and `CHANGELOG.md` files. |
 | `pnpm packages:publish` | Publishes workspace packages and the root umbrella package (`scripts/publish-root.cjs`) to GitHub Packages. |
 
 ---
