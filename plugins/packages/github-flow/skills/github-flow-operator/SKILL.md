@@ -35,7 +35,7 @@ Activate this skill when:
    git commit -S -m "<type>(<scope>): <description>"
    ```
 
-### Workflow B: Opening a Pull Request via GitHub CLI
+### Workflow B: Opening, Merging & Cleaning Up a Pull Request via GitHub CLI
 1. Push branch to remote:
    ```bash
    git push -u origin <branch-name>
@@ -44,11 +44,20 @@ Activate this skill when:
    ```bash
    gh pr create --base main --title "<type>(<scope>): <description>"
    ```
-3. Monitor PR status:
+3. Monitor PR status and merge with remote branch deletion:
    ```bash
-   gh pr status
    gh pr checks
+   gh pr merge <pr-number> --squash --delete-branch --auto
    ```
+4. **Post-Merge Local Sync & Zero-Data-Loss Cleanup** (prevents residual local/remote branches):
+   ```bash
+   git switch main
+   git fetch origin --prune
+   git pull --ff-only
+   # Delete local branch only after confirming PR is MERGED (never force-delete unmerged work)
+   git branch -d <branch-name>
+   ```
+   *(For squash-merged PRs where `git branch -d` warns due to squashed SHA, verify `gh pr list --head <branch-name> --state merged` returns the merged PR and `git status` is clean before deleting the branch.)*
 
 ### Workflow C: Multi-Repository Orchestration with Mani (`org`)
 When operating across repositories in the `org` workspace:
@@ -56,12 +65,10 @@ When operating across repositories in the `org` workspace:
    ```bash
    mani run status
    ```
-2. Fetch or pull latest updates without submodule lockups:
-   ```bash
-   mani run fetch
-   mani run pull
-   ```
-3. Work directly on sovereign feature branches (`feat/<slug>`, `fix/<slug>`) within each repository without needing parent gitlink bump PRs.
+2. Understand `mani sync` vs `mani run pull`:
+   - `mani sync`: clones missing repositories and reconciles remotes declared in `mani.yaml`.
+   - `mani run fetch` + `mani run pull`: prunes deleted remote branches (`--prune`) and fast-forwards `main` (`--ff-only`) across all cloned repositories without losing local work.
+3. Work directly on sovereign feature branches (`feat/<slug>`, `fix/<slug>`) within each repository, merge with `--delete-branch`, then run `mani run fetch` + `mani run pull` and prune only confirmed-merged local branches.
 
 ### Workflow D: Preparing and Cutting a Release
 Follow the [Release Engineering Standard](./references/release-engineering.md). Release from a signed tag on `main`; do not create a release branch unless maintaining an already-shipped line.
@@ -93,4 +100,4 @@ Follow the [Release Engineering Standard](./references/release-engineering.md). 
 - Never bypass branch rulesets; all code reviews and automated checks must pass before merging.
 - Never push a `v*` tag or edit a release without explicit user confirmation; production tags are immutable.
 - Read the repository `AGENTS.md` and roadmap before acting; verify live state with `git` and `gh`.
-- Consult [GitHub Developer Workflow Rules](../../rules/AGENTS.md) for organization policies.
+- Consult [GitHub Developer Workflow Rules](../../rules/github-flow.md) for organization policies.
