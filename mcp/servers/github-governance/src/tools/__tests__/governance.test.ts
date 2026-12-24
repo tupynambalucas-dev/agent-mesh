@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diffAppManifestAgainstLive, extractExpectedManifestFields } from '../apps.tool.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  diffAppManifestAgainstLive,
+  extractExpectedManifestFields,
+  resolveFoundationManifestsDir,
+} from '../apps.tool.js';
 import { getToolsForScope, parseScopeArg, orgScopeTools, repoScopeTools, allTools } from '../index.js';
 import { validateRulesetRules } from '../rulesets.tool.js';
 import { updateOrgSettingsSchema } from '../repos.tool.js';
@@ -156,4 +163,22 @@ test('teams.tool: delete_org_team rejects missing confirm_delete or mismatched e
       confirm_delete: false,
     }),
   );
+});
+
+test('apps.tool: resolveFoundationManifestsDir walks up deep plugin/dist directories and honors env override', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'mcp-gov-test-'));
+  try {
+    const manifestsDir = path.join(tmpRoot, 'foundation', 'identity', 'apps', 'github');
+    const deepPluginDir = path.join(tmpRoot, 'agent-mesh', 'plugins', 'packages', 'github-org');
+    const deepDistDir = path.join(tmpRoot, 'agent-mesh', 'mcp', 'servers', 'github-governance', 'dist');
+    fs.mkdirSync(manifestsDir, { recursive: true });
+    fs.mkdirSync(deepPluginDir, { recursive: true });
+    fs.mkdirSync(deepDistDir, { recursive: true });
+
+    assert.equal(resolveFoundationManifestsDir([deepPluginDir], undefined), manifestsDir);
+    assert.equal(resolveFoundationManifestsDir([deepDistDir], undefined), manifestsDir);
+    assert.equal(resolveFoundationManifestsDir([os.tmpdir()], manifestsDir), manifestsDir);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });

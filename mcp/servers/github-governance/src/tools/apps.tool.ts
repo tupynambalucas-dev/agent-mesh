@@ -169,18 +169,46 @@ export function diffAppManifestAgainstLive(
   };
 }
 
-function resolveFoundationManifestsDir(): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), 'foundation', 'identity', 'apps', 'github'),
-    path.resolve(process.cwd(), '..', 'foundation', 'identity', 'apps', 'github'),
-    path.resolve(process.cwd(), '..', '..', 'foundation', 'identity', 'apps', 'github'),
-    path.resolve(process.cwd(), '..', '..', '..', 'foundation', 'identity', 'apps', 'github'),
-  ];
-  for (const c of candidates) {
-    if (fs.existsSync(c)) {
-      return c;
+export function resolveFoundationManifestsDir(
+  startDirs?: string[],
+  envDir: string | undefined = process.env.FOUNDATION_MANIFESTS_DIR,
+): string | null {
+  if (envDir) {
+    const resolvedEnv = path.resolve(envDir);
+    if (fs.existsSync(resolvedEnv)) {
+      return resolvedEnv;
     }
   }
+
+  const roots =
+    startDirs ??
+    [
+      process.cwd(),
+      process.argv[1] ? path.dirname(path.resolve(process.argv[1])) : undefined,
+    ].filter((dir): dir is string => Boolean(dir));
+
+  const seen = new Set<string>();
+  for (const root of roots) {
+    let current = path.resolve(root);
+    for (let depth = 0; depth <= 8; depth++) {
+      if (!seen.has(current)) {
+        seen.add(current);
+        const candidates = [
+          path.join(current, 'foundation', 'identity', 'apps', 'github'),
+          path.join(current, 'identity', 'apps', 'github'),
+        ];
+        for (const candidate of candidates) {
+          if (fs.existsSync(candidate)) {
+            return candidate;
+          }
+        }
+      }
+      const parent = path.dirname(current);
+      if (parent === current) break;
+      current = parent;
+    }
+  }
+
   return null;
 }
 
