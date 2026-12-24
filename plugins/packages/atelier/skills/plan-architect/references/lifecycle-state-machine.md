@@ -80,6 +80,6 @@ When resuming work on an existing plan in a new agent session:
 
 ## 4. Dual-Storage Synchronization Rules
 
-1. **Workspace Copy**: `<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/` (git-ignored via `.gitignore`, searchable via `.ignore` + `.rgignore` negation `!.agents/plans/**`).
+1. **Workspace Copy**: `<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/` (git-ignored via `.gitignore` alongside `.agents/references/`, both kept searchable for local `@` indexing via `.ignore` + `.rgignore` negations `!.agents/plans/**` and `!.agents/references/**`).
 2. **Session Brain Mirror**: `<appDataDir>/brain/<conversation-id>/<plan-slug>/` (byte-for-byte identical SHA-256 hashes).
 3. **Update Discipline**: Every edit to `roadmap.md`, `manual-actions.md`, numbered modules, or `report.md` MUST synchronize both copies and pass `scripts/validate-plan.cjs`.
