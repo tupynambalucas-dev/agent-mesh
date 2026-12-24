@@ -28,7 +28,7 @@ Every nested `AGENTS.md` (Layer 2 and Layer 3) MUST open with `<context-hierarch
 3. **Architectural Boundaries & Ubiquitous Language**: Non-inferable domain invariants, generated-file warnings, dependency directions, and runtime gotchas.
 4. **Navigation Table**: Clickable relative links to child routers, docs, or package entrypoints (`| Layer | Structural Unit | Context Router | Documentation | Responsibility |`).
 5. **Operational & Security Guardrails**: Vault/secret rules, forbidden patterns, and fail-closed security boundaries.
-6. **Architectural Plans & Dual-Storage Matrix** *(Layers 1-2)*: Pointer to `.agents/plans/{pending,completed,superseded}/`.
+6. **Architectural Plans & Dual-Storage Matrix** *(Layers 1-2)*: Pointer to `.agents/plans/{pending,backlog,completed,superseded}/`.
 7. **Required Skills**: Registered skill names only (never filesystem paths).
 
 ## 3. 2026 Context Engineering Principles (AAIF + Anthropic)

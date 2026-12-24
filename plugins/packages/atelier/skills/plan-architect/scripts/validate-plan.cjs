@@ -5,7 +5,7 @@
  * Part of @tupynambalucas-dev/plugin-atelier (plan-architect)
  *
  * Usage:
- *   node scripts/validate-plan.cjs <plan-dir> [--state pending|completed|superseded] [--brain <brain-dir>]
+ *   node scripts/validate-plan.cjs <plan-dir> [--state pending|backlog|completed|superseded] [--brain <brain-dir>]
  */
 
 const crypto = require('node:crypto');
@@ -41,7 +41,7 @@ function main() {
   const { planDir, state: explicitState, brainDir } = parseArgs(process.argv);
   if (!planDir) {
     console.error(
-      'Usage: node scripts/validate-plan.cjs <plan-dir> [--state pending|completed|superseded] [--brain <brain-dir>]'
+      'Usage: node scripts/validate-plan.cjs <plan-dir> [--state pending|backlog|completed|superseded] [--brain <brain-dir>]'
     );
     process.exit(1);
   }
@@ -54,11 +54,11 @@ function main() {
 
   const errors = [];
   const normalizedPath = resolvedPlanDir.replace(/\\/g, '/');
-  const lifecycleMatch = normalizedPath.match(/\/\.agents\/plans\/(pending|completed|superseded)\/([^/]+)$/);
+  const lifecycleMatch = normalizedPath.match(/\/\.agents\/plans\/(pending|backlog|completed|superseded)\/([^/]+)$/);
 
   if (!lifecycleMatch) {
     errors.push(
-      `Plan directory must follow <target-repo>/.agents/plans/{pending,completed,superseded}/<plan-slug>/ (got: ${normalizedPath})`
+      `Plan directory must follow <target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/ (got: ${normalizedPath})`
     );
   }
 
@@ -82,8 +82,8 @@ function main() {
     }
   }
 
-  // Required files for pending and completed suites
-  if (inferredState === 'pending' || inferredState === 'completed') {
+  // Required files for pending, backlog, and completed suites
+  if (inferredState === 'pending' || inferredState === 'backlog' || inferredState === 'completed') {
     const requiredFiles = ['README.md', 'decisions.md', 'roadmap.md', 'manual-actions.md'];
     if (inferredState === 'completed') {
       requiredFiles.push('report.md');
@@ -134,7 +134,10 @@ function main() {
   }
 
   // Enforce lean pending-only manual-actions.md (completed manual actions must be pruned to roadmap.md/report.md)
-  if ((inferredState === 'pending' || inferredState === 'completed') && mdFiles.includes('manual-actions.md')) {
+  if (
+    (inferredState === 'pending' || inferredState === 'backlog' || inferredState === 'completed') &&
+    mdFiles.includes('manual-actions.md')
+  ) {
     const manualTxt = fs.readFileSync(path.join(resolvedPlanDir, 'manual-actions.md'), 'utf8');
     const completedManual = (manualTxt.match(/^\s*-\s*\[[xX]\]/gm) || []).length;
     if (completedManual > 0) {
@@ -151,7 +154,10 @@ function main() {
   }
 
   // Enforce decisions.md cross-references to numbered modules and completion status
-  if ((inferredState === 'pending' || inferredState === 'completed') && mdFiles.includes('decisions.md')) {
+  if (
+    (inferredState === 'pending' || inferredState === 'backlog' || inferredState === 'completed') &&
+    mdFiles.includes('decisions.md')
+  ) {
     const decisionsTxt = fs.readFileSync(path.join(resolvedPlanDir, 'decisions.md'), 'utf8');
     const declaresNone = /nenhuma\s+decisao\s+pendente/i.test(decisionsTxt);
     const refsNumberedModule = /\]\(\.\/\d{2}-[^)]+\.md(?:#[^)]+)?\)/.test(decisionsTxt);

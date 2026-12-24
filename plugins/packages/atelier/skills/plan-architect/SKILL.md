@@ -1,14 +1,14 @@
 ---
 name: plan-architect
-description: "Manages pt-BR architectural plan suites in .agents/plans/{pending,completed,superseded}/ with decisions, living roadmap, manual-actions, report, and Dual-Storage."
+description: "Manages pt-BR plan suites in .agents/plans/{pending,backlog,completed,superseded}/ with decisions, roadmap, report, and Dual-Storage."
 ---
 
 # Architectural Plan & Lifecycle Architect (`plan-architect`)
 
-Governs Spec-Driven Development (SDD) plan suites inside `<target-repo>/.agents/plans/{pending,completed,superseded}/<plan-slug>/` in Brazilian Portuguese (`pt-BR`).
+Governs Spec-Driven Development (SDD) plan suites inside `<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/` in Brazilian Portuguese (`pt-BR`).
 
-## 1. Mandatory 3-Folder Taxonomy & Special Artifacts
-Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (never loose files or root `plans/`) containing these mandatory special artifacts:
+## 1. Mandatory 4-Folder Taxonomy & Special Artifacts
+Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (active execution) or `backlog/<plan-slug>/` (deferred future architecture awaiting scale/business triggers) — never loose files or root `plans/` — containing these mandatory special artifacts:
 - `README.md`: Master blueprint, Mermaid architecture diagram, quantitative baseline, and Suite Catalog.
 - `01-*.md`, `02-*.md`, ...: Ordered technical modules in execution sequence.
 - **`decisions.md`**: Dedicated Decision Register containing **exclusively the architectural, security, and operational decisions that must be made** (and tracked until ratified). Every decision (`D-01`, `D-02`, ...) MUST cross-reference its respective technical module(s) via relative markdown links (`[01-...](./01-...)`), list options with tradeoffs, mark the recommended option, and track status (`Pendente` / `Decidida` / `Adiada`). When zero decisions are required, state explicitly: `"Nenhuma decisao pendente."`.
@@ -23,10 +23,11 @@ Every plan MUST be a modular folder suite under `pending/<plan-slug>/` (never lo
 4. **Living Sync on Plan Mutation**: Creating or modifying ANY module (`01-*.md`, `08-*.md`, `decisions.md`, `README.md`) triggers a mandatory atomic sync of `roadmap.md` (completed `[x]` + newly added `[ ]` tasks) and `manual-actions.md` (prune completed actions + append newly required manual actions).
 
 ## 3. Lifecycle Workflows & Validation
-1. **Create (`pending/`)**: Read [references/suite-templates.md](./references/suite-templates.md), author `README.md`, `01-*.md`, `decisions.md`, `manual-actions.md`, `roadmap.md`, sync Dual-Storage, and run validator.
-2. **Execute & Checkpoint**: Record ratified decisions in `decisions.md` before executing gated phases; update `roadmap.md` after every phase; whenever a manual action finishes, **remove it from `manual-actions.md`** and record its completion evidence in `roadmap.md` + `report.md`, then sync Dual-Storage.
-3. **Finalize (`completed/`)**: Once 100% of `roadmap.md` is `[x]`, `decisions.md` has zero pending (`- [ ]`) decisions, `manual-actions.md` has zero pending actions (`0` checkboxes, declaring `"Nenhuma acao manual pendente."`), and `report.md` is finalized, move `<plan-slug>/` to `completed/`, sync Dual-Storage, and validate with `--state completed`.
-4. **Supersede (`superseded/`)**: Move obsolete plans to `superseded/` and record lineage.
+1. **Create (`pending/` or `backlog/`)**: Read [references/suite-templates.md](./references/suite-templates.md), author `README.md` (with explicit activation triggers when in `backlog/`), `01-*.md`, `decisions.md`, `manual-actions.md`, `roadmap.md`, sync Dual-Storage, and run validator.
+2. **Activate (`backlog/ -> pending/`)**: Once scale/business triggers are met and ratified, move `<plan-slug>/` from `backlog/` to `pending/`, update status in `README.md`/`roadmap.md`, and sync Dual-Storage.
+3. **Execute & Checkpoint (`pending/`)**: Record ratified decisions in `decisions.md` before executing gated phases; update `roadmap.md` after every phase; whenever a manual action finishes, **remove it from `manual-actions.md`** and record its completion evidence in `roadmap.md` + `report.md`, then sync Dual-Storage.
+4. **Finalize (`completed/`)**: Once 100% of `roadmap.md` is `[x]`, `decisions.md` has zero pending (`- [ ]`) decisions, `manual-actions.md` has zero pending actions (`0` checkboxes, declaring `"Nenhuma acao manual pendente."`), and `report.md` is finalized, move `<plan-slug>/` to `completed/`, sync Dual-Storage, and validate with `--state completed`.
+5. **Supersede (`superseded/`)**: Move obsolete plans (from `pending/`, `backlog/`, or `completed/`) to `superseded/` and record lineage.
 
 Validate every mutation with:
 ```bash

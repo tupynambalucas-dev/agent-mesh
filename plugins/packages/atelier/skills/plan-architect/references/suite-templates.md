@@ -1,6 +1,6 @@
 # Enterprise Plan Suite Templates (`pt-BR`)
 
-Authoritative Brazilian Portuguese (`pt-BR`) templates for every file inside `<target-repo>/.agents/plans/{pending,completed}/<plan-slug>/`.
+Authoritative Brazilian Portuguese (`pt-BR`) templates for every file inside `<target-repo>/.agents/plans/{pending,backlog,completed}/<plan-slug>/`.
 
 ## Contents
 - [1. Master `README.md` Template](#1-master-readmemd-template)
@@ -66,6 +66,7 @@ flowchart TD
 ## 4. Navegacao
 
 - [Planos Pendentes](../)
+- [Planos em Backlog](../../backlog/)
 - [Planos Concluidos](../../completed/)
 - [Planos Substituidos](../../superseded/)
 - [Contexto Raiz do Repositorio](../../../../AGENTS.md)
