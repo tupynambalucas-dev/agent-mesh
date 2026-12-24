@@ -2,7 +2,7 @@
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { registerToolHandlers } from './tools/index.js';
+import { parseScopeArg, registerToolHandlers } from './tools/index.js';
 
 async function main() {
   if (process.argv.includes('--http') || process.env.MCP_TRANSPORT === 'http') {
@@ -10,23 +10,25 @@ async function main() {
     return;
   }
 
+  const scope = parseScopeArg(process.argv.slice(2), process.env.MCP_SCOPE);
+
   const server = new Server(
     {
-      name: 'github-org-mcp',
-      version: '1.0.0',
+      name: `github-governance-mcp-${scope}`,
+      version: '1.3.0',
     },
     {
       capabilities: {
         tools: {},
       },
-    }
+    },
   );
 
-  registerToolHandlers(server);
+  registerToolHandlers(server, scope);
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write('GitHub Org MCP server running on stdio\n');
+  process.stderr.write(`GitHub Governance MCP server running on stdio (scope=${scope})\n`);
 }
 
 main().catch((err: unknown) => {

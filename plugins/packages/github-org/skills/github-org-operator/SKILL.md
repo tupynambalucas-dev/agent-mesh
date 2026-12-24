@@ -1,45 +1,34 @@
 ---
 name: github-org-operator
-description: Automates organization RBAC, team creation, membership assignments, repository provisioning, and repository transfer runbooks.
+description: Automates organization RBAC, nested teams, Predefined Organization Roles, custom properties, and org governance via mcp-github-governance.
 ---
 
 # GitHub Organization Operator Skill
 
-Use this skill to manage GitHub organization teams, assign repository RBAC permissions, create repositories, and manage collaborator access across GitHub organizations, with default bindings for `tupynambalucas-dev`.
+Use this skill to manage GitHub organization teams, Predefined Organization Roles, repository Custom Properties, org security posture, and GitHub App drift across GitHub organizations, with default bindings for `tupynambalucas-dev`.
 
 ## Activation Triggers
 
 Activate this skill when:
-- Creating a new repository under the organization.
-- Creating or configuring organization teams.
-- Adding or modifying team memberships and repository permissions.
-- Changing repository visibility (public/private).
-- Executing repository transfer procedures.
-- Auditing organization starter workflow templates (`workflow-templates/`) and global release notes configurations (`.github/release.yml`) in `tupynambalucas-dev/.github`.
+- Creating, nesting, updating, or auditing organization teams and memberships.
+- Assigning or revoking Predefined Organization Roles on teams.
+- Managing repository Custom Properties schemas or batch values.
+- Updating organization security posture (`default_repository_permission`, `web_commit_signoff_required`, Dependabot defaults).
+- Auditing GitHub App permissions and bidirectional drift against `foundation/identity/apps/github/*/manifest.json`.
 
-## Operational Standards
+## Operational Standards (MCP-First, Zero `admin:org` on `gh` CLI)
 
-1. Use GitHub CLI (`gh`) or `@octokit/rest` via the `cortex-github` MCP server.
-2. Organization target defaults to `tupynambalucas-dev` within enterprise workspaces, or accepts `<target-org>` for external organizations.
-3. Default visibility for new organization projects is `private` unless explicitly directed.
-4. Always enforce the Zero-Emoji Policy across repository descriptions and team names.
+1. **MCP-First**: Always execute governance reads and mutations through `@tupynambalucas-dev/mcp-github-governance` (`--scope=org`), authenticated via Tier 1 GitHub App `tupynambalucas-org-manager` (ephemeral 60-minute IATs).
+2. **Zero `admin:org` Elevation**: Never request `gh auth refresh -s admin:org` on the developer's workstation CLI for operations covered by `org-manager`.
+3. **Human-in-the-Loop Ceiling**: Billing/Budgets, organization 2FA enforcement, and Org/Repo Secret mutations remain outside the MCP write surface.
+4. **Guardrails**: Destructive tools (`delete_org_team`, `remove_team_membership`, `revoke_org_role_from_team`) require explicit `confirm_*=true` flags (plus matching `expected_slug` on team deletion).
+5. **Zero-Emoji & Defaults**: Organization defaults to `tupynambalucas-dev`; default visibility for new projects is `private`; strictly enforce Zero-Emoji in team names and descriptions.
 
-## Script Helpers & Runbooks
+## Primary MCP Tools (`github-org`, `--scope=org`)
 
-- **Role Verification Pre-flight**:
-  ```bash
-  node ./scripts/resolve-operator-role.js
-  ```
-- **Bootstrap Functional Teams**:
-  ```bash
-  # In enterprise workspaces (defaults to tupynambalucas-dev):
-  bash ./scripts/bootstrap-teams.sh "tupynambalucas-dev"
-  # In external organizations:
-  bash ./scripts/bootstrap-teams.sh "<target_org>"
-  ```
-- **Synchronize Repository Permissions**:
-  ```bash
-  bash ./scripts/sync-team-permissions.sh "tupynambalucas-dev"
-  ```
+- **Teams**: `list_org_teams`, `create_org_team`, `update_org_team`, `delete_org_team`, `set_team_membership`, `remove_team_membership`, `set_team_repo_permission`, `remove_team_repo_permission`.
+- **Organization Roles**: `list_org_roles`, `list_org_role_teams`, `assign_org_role_to_team`, `revoke_org_role_from_team`.
+- **Custom Properties**: `list_org_custom_properties`, `upsert_org_custom_properties_schema`, `set_repos_custom_properties`.
+- **Org Posture & Audits**: `get_org_settings`, `update_org_settings`, `list_org_repos`, `audit_github_apps`, `list_dependabot_alerts`, `list_secret_scanning_alerts`.
 
-For detailed team matrix and Fine-Grained PAT permissions, consult [rbac-matrix.md](./references/rbac-matrix.md). For new developer workstation setup and token vs. GitHub App machine identity governance, consult [developer-onboarding.md](./references/developer-onboarding.md).
+For the authoritative GitHub Team Nested Teams & Predefined Organization Roles topology, consult [rbac-matrix.md](./references/rbac-matrix.md). For workstation onboarding and machine identity SoD, consult [developer-onboarding.md](./references/developer-onboarding.md).
