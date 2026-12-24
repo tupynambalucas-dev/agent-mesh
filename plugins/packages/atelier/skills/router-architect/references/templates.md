@@ -46,7 +46,7 @@ pnpm test
 
 ## Architectural Plans & Dual-Storage Matrix
 
-- Plans reside under `.agents/plans/{pending,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
+- Plans reside under `.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 

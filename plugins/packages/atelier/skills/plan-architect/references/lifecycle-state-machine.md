@@ -14,33 +14,41 @@ Detailed operational rules governing state transitions, multi-session continuity
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending: New plan suite authored (README.md + 01..N + decisions.md + manual-actions.md + roadmap.md)
+    [*] --> pending: Active plan suite authored (README.md + 01..N + decisions.md + manual-actions.md + roadmap.md)
+    [*] --> backlog: Future/deferred plan suite authored awaiting scale or business triggers
+    backlog --> pending: Activation trigger met and maintainer approves -> move folder to pending/
+    pending --> backlog: Active plan deferred pending future trigger -> move folder to backlog/
     pending --> pending: Partial execution (ratify decisions.md + update roadmap.md + prune manual-actions.md)
     pending --> completed: All roadmap & decisions resolved + manual-actions empty + report.md finalized -> move to completed/
+    backlog --> superseded: Deferred architecture replaced before activation -> move folder to superseded/
     pending --> superseded: Replaced or abandoned -> move folder to superseded/
     completed --> superseded: Architecture later replaced by newer generation -> move to superseded/
 ```
 
 ### Mandatory Transition Guards
-1. **Creation Guard (`[*] -> pending/`)**:
-   - Every new plan MUST be created inside `<target-repo>/.agents/plans/pending/<plan-slug>/`.
+1. **Creation Guard (`[*] -> pending/` or `[*] -> backlog/`)**:
+   - Every new active plan MUST be created inside `<target-repo>/.agents/plans/pending/<plan-slug>/`.
+   - Future/deferred architectural plans awaiting explicit scale, cost, or prerequisite triggers MUST be created inside `<target-repo>/.agents/plans/backlog/<plan-slug>/` and declare their objective activation triggers in `README.md`.
    - Never create loose markdown files at `<target-repo>/.agents/plans/<slug>.md`.
    - Must include at minimum: `README.md`, at least one ordered specification (`01-*.md`), `decisions.md`, `manual-actions.md`, and `roadmap.md`.
    - `decisions.md` MUST cross-reference the respective numbered technical modules (`./01-*.md`, etc.) for every decision that must be taken (or explicitly declare `"Nenhuma decisao pendente."`).
-2. **Incremental Progress Guard (`pending/ -> pending/`)**:
+2. **Activation & Deferral Guard (`backlog/ <-> pending/`)**:
+   - Moving a suite from `backlog/` to `pending/` requires verifying the activation triggers documented in `README.md`, updating the state header in `README.md`/`roadmap.md`, and syncing Dual-Storage.
+   - Moving a suite from `pending/` to `backlog/` records the deferral reason and reactivation trigger in `roadmap.md`.
+3. **Incremental Progress Guard (`pending/ -> pending/`)**:
    - Whenever an agent executes only part of a plan (for example, Phase 1 out of 4), the agent MUST update `roadmap.md` before ending the turn:
      - Mark finished checkboxes `- [x]` with commit/PR/test references.
      - Append a timestamped row to the **Registro Incremental de Execucao** table stating the exact next step.
    - **Decision Ratification Guard**: Record maintainer choices directly in `decisions.md` (marking status `Decidida` and `- [x]` with rationale and date) before executing phases that depend on those decisions.
    - **Manual Actions Pruning Guard**: Whenever a manual action is completed, **REMOVE** that completed section and its checkboxes from `manual-actions.md` so the file always stays clean with **only still-pending manual actions**, promoting its completion history and forensic evidence to `roadmap.md` and `report.md`.
-3. **Completion Guard (`pending/ -> completed/`)**:
+4. **Completion Guard (`pending/ -> completed/`)**:
    - A plan folder MUST NOT be moved to `completed/` until:
      1. Every actionable checkbox in `roadmap.md` is `[x]` (or explicitly marked canceled with rationale).
      2. Every decision in `decisions.md` is resolved (`0` unchecked `- [ ]` pending decisions).
      3. `manual-actions.md` contains zero remaining checkboxes (`0` `- [ ]` and `0` `- [x]`) and explicitly declares `"Nenhuma acao manual pendente."`.
      4. `report.md` is authored inside `<plan-slug>/` containing verifiable test/build/API evidence.
    - Move the **entire `<plan-slug>/` directory** into `<target-repo>/.agents/plans/completed/<plan-slug>/` so plans, roadmaps, manual actions, and execution reports stay permanently co-located.
-4. **Supersession Guard (`pending|completed -> superseded/`)**:
+5. **Supersession Guard (`pending|backlog|completed -> superseded/`)**:
    - When consolidating fragmented plans or retiring obsolete drafts, move the old files/folders to `<target-repo>/.agents/plans/superseded/` rather than leaving stale drafts in `pending/`.
    - Document the replaced files in the new suite's lineage table.
 
@@ -72,6 +80,6 @@ When resuming work on an existing plan in a new agent session:
 
 ## 4. Dual-Storage Synchronization Rules
 
-1. **Workspace Copy**: `<target-repo>/.agents/plans/{pending,completed}/<plan-slug>/` (git-ignored via `.gitignore`, searchable via `.ignore` + `.rgignore` negation `!.agents/plans/**`).
+1. **Workspace Copy**: `<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/` (git-ignored via `.gitignore`, searchable via `.ignore` + `.rgignore` negation `!.agents/plans/**`).
 2. **Session Brain Mirror**: `<appDataDir>/brain/<conversation-id>/<plan-slug>/` (byte-for-byte identical SHA-256 hashes).
 3. **Update Discipline**: Every edit to `roadmap.md`, `manual-actions.md`, numbered modules, or `report.md` MUST synchronize both copies and pass `scripts/validate-plan.cjs`.

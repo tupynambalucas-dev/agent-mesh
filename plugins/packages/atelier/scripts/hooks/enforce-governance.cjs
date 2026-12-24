@@ -48,13 +48,13 @@ function main() {
         return;
       }
 
-      // 1b. Enforce 3-state lifecycle folder taxonomy on new plan writes under .agents/plans/
+      // 1b. Enforce 4-state lifecycle folder taxonomy on new plan writes under .agents/plans/
       if (['write_file', 'write_to_file', 'Write'].includes(toolName) && /\/\.agents\/plans\//i.test(normalizedPath)) {
-        const hasLifecycleSuite = /\/\.agents\/plans\/(pending|completed|superseded)\/[^/]+\/.+/i.test(normalizedPath);
+        const hasLifecycleSuite = /\/\.agents\/plans\/(pending|backlog|completed|superseded)\/[^/]+\/.+/i.test(normalizedPath);
         if (!hasLifecycleSuite) {
           process.stdout.write(JSON.stringify({
             decision: 'deny',
-            reason: 'Plan Lifecycle Folder Invariant: New plan artifacts under ".agents/plans/" MUST be written inside a modular suite folder at "<target-repo>/.agents/plans/{pending,completed,superseded}/<plan-slug>/" (use pending/<plan-slug>/ for new plans).'
+            reason: 'Plan Lifecycle Folder Invariant: New plan artifacts under ".agents/plans/" MUST be written inside a modular suite folder at "<target-repo>/.agents/plans/{pending,backlog,completed,superseded}/<plan-slug>/" (use pending/<plan-slug>/ for active plans or backlog/<plan-slug>/ for deferred future plans).'
           }));
           return;
         }
