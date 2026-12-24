@@ -21,13 +21,15 @@ Activate this skill when:
 ## 2. Supported Profiles
 
 1. **`manager` (`tupynambalucas-org-manager` - Tier 1 Control Plane)**:
-   - Full organizational administration, member management, branch protection rulesets, and security auditing (Secret Scanning, Dependabot).
-2. **`automation` (`tupynambalucas-automation` - Tier 2A Execution & Delivery Plane)**:
-   - CI/CD workflows, package publishing, container builds, and automated release PR generation (`contents: write`, `pull_requests: write`, `packages: write`, `actions: write`).
-3. **`guardian` (`tupynambalucas-guardian` - Tier 2B Protection, Policy & Approval Plane)**:
-   - Separation of Duties (SoD) policy enforcement, 7 Quality Gates verification, and formal PR review submission (`contents: read`, `pull_requests: write`, `checks: read`, `statuses: read`, `security_events: read`).
+   - Executive Governance Plane (21 permissions: org administration, members/teams, custom org/repo roles, custom properties, rulesets, secrets/variables, security/vulnerability/secret-scanning alerts). Zero overlap with `contents`, `pull_requests`, `actions`, or `packages`.
+2. **`automation` (`tupynambalucas-org-automation` - Tier 2A Execution & Delivery Plane)**:
+   - CI/CD workflows, package publishing, build attestations, environments, and automated release PR generation (15 permissions: `contents: write`, `pull_requests: write`, `packages: write`, `actions: write`, `workflows: write`, `environments: write`, `attestations: write`, etc.).
+3. **`guardian` (`tupynambalucas-org-guardian` - Tier 2B Protection, Policy & Approval Plane)**:
+   - Separation of Duties (SoD) policy enforcement, 7 Quality Gates verification, and formal PR review submission (8 permissions: `contents: write`, `pull_requests: write`, `issues: write`, `checks: read`, `statuses: read`, `security_events: read`, `vulnerability_alerts: read`, `metadata: read`).
 4. **`developer-tools` (`tupynambalucas-developer-tools` - Tier 3 Workstation & CLI Plane)**:
-   - Scoped developer workstation and CLI (`gh-tl`) operations (`contents: write`, `pull_requests: write`, `issues: write`, `actions: read`).
+   - Scoped developer workstation and CLI (`gh-tl`) OAuth Device-Flow operations (12 permissions: `contents: write`, `pull_requests: write`, `issues: write`, `discussions: write`, `workflows: write`, `actions: read`, `checks: read`, `statuses: read`, `deployments: read`, `members: read`, `organization_events: read`, `metadata: read`).
+
+> **In-Place Hardening Rule**: Never delete or reinstall an existing GitHub App just to add or remove permissions — always edit permissions in-place under `Organization Settings > Developer settings > GitHub Apps > <app> > Permissions & events` so `App ID`, `Installation ID`, `botUserId`, and Infisical `.pem` keys remain intact.
 
 ---
 

@@ -2,11 +2,13 @@
 
 /**
  * Automated GitHub App Provisioning via Manifest Flow
- * Encapsulated within @tupynambalucas-dev/agent-plugin-plugin-github-org
+ * Encapsulated within @tupynambalucas-dev/plugin-identity
  *
  * Usage:
  *   node provision-app.js --profile=manager
- *   node provision-app.js --profile=assistant
+ *   node provision-app.js --profile=automation
+ *   node provision-app.js --profile=guardian
+ *   node provision-app.js --profile=developer-tools
  */
 
 import http from 'node:http';
@@ -30,43 +32,58 @@ const PROFILES = {
     appName: 'tupynambalucas-org-manager',
     description: 'High-privilege organizational governance operator for tupynambalucas-dev.',
     permissions: {
-      organization_administration: 'write',
-      members: 'write',
+      actions_variables: 'write',
       administration: 'write',
-      contents: 'write',
-      pull_requests: 'write',
-      issues: 'write',
-      actions: 'write',
-      packages: 'write',
+      dependabot_secrets: 'write',
+      environments: 'write',
+      members: 'write',
+      metadata: 'read',
+      organization_actions_variables: 'write',
+      organization_administration: 'write',
+      organization_custom_org_roles: 'write',
+      organization_custom_properties: 'write',
+      organization_custom_roles: 'write',
+      organization_events: 'read',
+      organization_plan: 'read',
+      organization_projects: 'write',
+      organization_secrets: 'write',
+      repository_creation: 'write',
+      repository_custom_properties: 'write',
       secret_scanning_alerts: 'write',
-      dependabot_alerts: 'write',
+      secrets: 'write',
+      security_events: 'write',
+      vulnerability_alerts: 'write',
     },
     events: [],
   },
   automation: {
-    appName: 'tupynambalucas-automation',
+    appName: 'tupynambalucas-org-automation',
     description: 'Autonomous CI/CD, continuous delivery, and repository automation identity for tupynambalucas-dev.',
     permissions: {
       actions: 'write',
+      artifact_metadata: 'write',
+      attestations: 'write',
       checks: 'write',
       contents: 'write',
       deployments: 'write',
+      environments: 'write',
       issues: 'write',
       metadata: 'read',
       packages: 'write',
       pull_requests: 'write',
+      secret_scanning_alerts: 'read',
       statuses: 'write',
+      vulnerability_alerts: 'read',
       workflows: 'write',
-      attestations: 'write',
     },
     events: [],
   },
   guardian: {
-    appName: 'tupynambalucas-guardian',
+    appName: 'tupynambalucas-org-guardian',
     description: 'Autonomous policy enforcement, security compliance auditing, and Pull Request quality gate guardian for tupynambalucas-dev.',
     permissions: {
       checks: 'read',
-      contents: 'read',
+      contents: 'write',
       issues: 'write',
       metadata: 'read',
       pull_requests: 'write',
@@ -80,11 +97,18 @@ const PROFILES = {
     appName: 'tupynambalucas-developer-tools',
     description: 'Developer workstation identity, CLI extensions (gh-tl), and autonomous agent workflows for tupynambalucas-dev.',
     permissions: {
-      contents: 'write',
-      pull_requests: 'write',
-      issues: 'write',
       actions: 'read',
-      packages: 'read',
+      checks: 'read',
+      contents: 'write',
+      deployments: 'read',
+      discussions: 'write',
+      issues: 'write',
+      members: 'read',
+      metadata: 'read',
+      organization_events: 'read',
+      pull_requests: 'write',
+      statuses: 'read',
+      workflows: 'write',
     },
     events: [],
   },
@@ -96,8 +120,10 @@ function tryLoadDeclarativeManifest(profileName) {
   const mapping = {
     manager: 'org-manager',
     'org-manager': 'org-manager',
-    automation: 'automation',
-    guardian: 'guardian',
+    automation: 'org-automation',
+    'org-automation': 'org-automation',
+    guardian: 'org-guardian',
+    'org-guardian': 'org-guardian',
     'developer-tools': 'developer-tools',
   };
   const dirName = mapping[profileName] || profileName;
@@ -109,7 +135,8 @@ function tryLoadDeclarativeManifest(profileName) {
   for (const p of candidatePaths) {
     if (fs.existsSync(p)) {
       try {
-        return JSON.parse(fs.readFileSync(p, 'utf8'));
+        const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
+        return raw.provider === 'github' && raw.github ? raw.github : raw;
       } catch {}
     }
   }
