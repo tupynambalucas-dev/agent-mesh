@@ -5,26 +5,176 @@ import {
   config,
   formatMcpResponse,
   getOctokitClient,
-  getAppJwtOctokit,
 } from '@tupynambalucas-dev/mcp-core-github';
 
 export const auditGithubAppsToolDefinition = {
   name: 'audit_github_apps',
-  description: 'Audit GitHub Apps metadata, installations, permissions, and declarative alignment across the organization.',
+  description:
+    'Audit GitHub Apps metadata, installations, permissions, and bidirectional declarative alignment across all organization apps.',
   inputSchema: {
     type: 'object',
     properties: {
       org: { type: 'string', description: 'Organization name (defaults to GITHUB_ORG)' },
-      detect_drift: { type: 'boolean', description: 'Whether to compare against foundation declarative manifests' },
+      detect_drift: {
+        type: 'boolean',
+        description: 'Whether to compare against foundation declarative manifests',
+      },
     },
   },
 };
+
+export interface DeclarativeAppManifest {
+  name?: string;
+  default_permissions?: Record<string, string>;
+  default_events?: string[];
+  github?: {
+    name?: string;
+    default_permissions?: Record<string, string>;
+    default_events?: string[];
+  };
+  portal?: {
+    tier?: string;
+    fallbackAppId?: string;
+  };
+}
+
+export interface LiveAppInstallation {
+  id: number;
+  app_id: number;
+  app_slug: string;
+  permissions?: Record<string, string>;
+  events?: string[];
+  repository_selection?: string;
+}
+
+export interface AppDriftReport {
+  slug: string;
+  manifest_dir: string;
+  status: 'IN_SYNC' | 'DRIFT_DETECTED' | 'MISSING_INSTALLATION' | 'MISSING_MANIFEST';
+  app_id?: number;
+  installation_id?: number;
+  missing_permissions: string[];
+  mismatched_permissions: string[];
+  extra_permissions: string[];
+  missing_events: string[];
+  extra_events: string[];
+  drifts: string[];
+}
+
+export function extractExpectedManifestFields(manifest: DeclarativeAppManifest) {
+  const gh = manifest.github ?? manifest;
+  return {
+    name: gh.name ?? manifest.name ?? '',
+    permissions: gh.default_permissions ?? manifest.default_permissions ?? {},
+    events: gh.default_events ?? manifest.default_events ?? [],
+  };
+}
+
+export function diffAppManifestAgainstLive(
+  manifestDirName: string,
+  manifest: DeclarativeAppManifest | null,
+  live: LiveAppInstallation | null,
+): AppDriftReport {
+  if (manifest && !live) {
+    const expected = extractExpectedManifestFields(manifest);
+    return {
+      slug: expected.name || manifestDirName,
+      manifest_dir: manifestDirName,
+      status: 'MISSING_INSTALLATION',
+      missing_permissions: Object.entries(expected.permissions).map(([k, v]) => `${k}:${v}`),
+      mismatched_permissions: [],
+      extra_permissions: [],
+      missing_events: [...expected.events],
+      extra_events: [],
+      drifts: [`App '${expected.name || manifestDirName}' declared in foundation manifest is not installed in org`],
+    };
+  }
+
+  if (!manifest && live) {
+    const livePerms = live.permissions ?? {};
+    const liveEvents = live.events ?? [];
+    return {
+      slug: live.app_slug,
+      manifest_dir: manifestDirName,
+      status: 'MISSING_MANIFEST',
+      app_id: live.app_id,
+      installation_id: live.id,
+      missing_permissions: [],
+      mismatched_permissions: [],
+      extra_permissions: Object.entries(livePerms)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}:${v}`),
+      missing_events: [],
+      extra_events: [...liveEvents].sort(),
+      drifts: [`Live installation '${live.app_slug}' has no matching manifest in foundation/identity/apps/github/`],
+    };
+  }
+
+  const expected = extractExpectedManifestFields(manifest!);
+  const livePerms = live!.permissions ?? {};
+  const expectedPerms = expected.permissions;
+
+  const missing_permissions: string[] = [];
+  const mismatched_permissions: string[] = [];
+  const extra_permissions: string[] = [];
+  const drifts: string[] = [];
+
+  if (expected.name && live!.app_slug !== expected.name) {
+    drifts.push(`Name drift: live '${live!.app_slug}' !== manifest '${expected.name}'`);
+  }
+
+  for (const [perm, expectedAccess] of Object.entries(expectedPerms).sort(([a], [b]) => a.localeCompare(b))) {
+    const liveAccess = livePerms[perm];
+    if (!liveAccess) {
+      missing_permissions.push(`${perm}:${expectedAccess}`);
+      drifts.push(`Missing permission '${perm}': expected '${expectedAccess}', live 'none'`);
+    } else if (liveAccess !== expectedAccess) {
+      mismatched_permissions.push(`${perm}(live:${liveAccess},expected:${expectedAccess})`);
+      drifts.push(`Permission mismatch '${perm}': live '${liveAccess}' !== expected '${expectedAccess}'`);
+    }
+  }
+
+  for (const [perm, liveAccess] of Object.entries(livePerms).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!(perm in expectedPerms)) {
+      extra_permissions.push(`${perm}:${liveAccess}`);
+      drifts.push(`Extra live permission '${perm}:${liveAccess}' not declared in manifest`);
+    }
+  }
+
+  const expectedEventSet = new Set(expected.events);
+  const liveEventSet = new Set(live!.events ?? []);
+
+  const missing_events = expected.events.filter((ev) => !liveEventSet.has(ev)).sort();
+  const extra_events = (live!.events ?? []).filter((ev) => !expectedEventSet.has(ev)).sort();
+
+  if (missing_events.length > 0) {
+    drifts.push(`Missing webhook event(s): ${missing_events.join(', ')}`);
+  }
+  if (extra_events.length > 0) {
+    drifts.push(`Extra live webhook event(s): ${extra_events.join(', ')}`);
+  }
+
+  return {
+    slug: live!.app_slug,
+    manifest_dir: manifestDirName,
+    status: drifts.length === 0 ? 'IN_SYNC' : 'DRIFT_DETECTED',
+    app_id: live!.app_id,
+    installation_id: live!.id,
+    missing_permissions,
+    mismatched_permissions,
+    extra_permissions,
+    missing_events,
+    extra_events,
+    drifts,
+  };
+}
 
 function resolveFoundationManifestsDir(): string | null {
   const candidates = [
     path.resolve(process.cwd(), 'foundation', 'identity', 'apps', 'github'),
     path.resolve(process.cwd(), '..', 'foundation', 'identity', 'apps', 'github'),
     path.resolve(process.cwd(), '..', '..', 'foundation', 'identity', 'apps', 'github'),
+    path.resolve(process.cwd(), '..', '..', '..', 'foundation', 'identity', 'apps', 'github'),
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) {
@@ -39,104 +189,77 @@ export async function handleAuditGithubApps(args: unknown) {
     org: z.string().optional().default(config.GITHUB_ORG),
     detect_drift: z.boolean().optional().default(true),
   });
-  const parsed = schema.parse(args);
+  const parsed = schema.parse(args ?? {});
   const octokit = await getOctokitClient('org-manager');
 
-  let installations: unknown[] = [];
-  try {
-    const res = await octokit.request('GET /orgs/{org}/installations', {
-      org: parsed.org,
-    });
-    installations = res.data.installations || [];
-  } catch {
-    // Non-fatal if token doesn't have org_administration
-  }
+  const res = await octokit.request('GET /orgs/{org}/installations', {
+    org: parsed.org,
+    per_page: 100,
+  });
+  const installations = (res.data.installations || []) as unknown as LiveAppInstallation[];
 
   const result: Record<string, unknown> = {
     organization: parsed.org,
     installations_count: installations.length,
-    installations,
+    installations: installations.map((inst) => ({
+      app_slug: inst.app_slug,
+      app_id: inst.app_id,
+      installation_id: inst.id,
+      repository_selection: inst.repository_selection,
+      permissions_count: Object.keys(inst.permissions ?? {}).length,
+      events: inst.events ?? [],
+    })),
   };
 
   if (parsed.detect_drift) {
     const foundationDir = resolveFoundationManifestsDir();
-    const appAudits: Record<string, unknown>[] = [];
-    const tiers: ('org-manager' | 'automation' | 'guardian')[] = ['org-manager', 'automation', 'guardian'];
+    const manifestMap = new Map<string, { dirName: string; manifest: DeclarativeAppManifest }>();
 
-    for (const tier of tiers) {
-      let manifest: Record<string, unknown> | null = null;
-      if (foundationDir) {
-        const mPath = path.join(foundationDir, tier, 'manifest.json');
-        if (fs.existsSync(mPath)) {
-          try {
-            manifest = JSON.parse(fs.readFileSync(mPath, 'utf8'));
-          } catch {}
+    if (foundationDir) {
+      for (const entry of fs.readdirSync(foundationDir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const mPath = path.join(foundationDir, entry.name, 'manifest.json');
+        if (!fs.existsSync(mPath)) continue;
+        try {
+          const manifest = JSON.parse(fs.readFileSync(mPath, 'utf8')) as DeclarativeAppManifest;
+          const expected = extractExpectedManifestFields(manifest);
+          const key = expected.name || entry.name;
+          manifestMap.set(key, { dirName: entry.name, manifest });
+        } catch {
+          // Skip malformed JSON
         }
-      }
-
-      try {
-        const appClient = await getAppJwtOctokit(tier);
-        if (appClient) {
-          const appRes = await appClient.request('GET /app');
-          const live = appRes.data as {
-            id: number;
-            slug: string;
-            name: string;
-            description?: string;
-            permissions?: Record<string, string>;
-            events?: string[];
-          } | null;
-
-          if (live) {
-            const drifts: string[] = [];
-
-            if (manifest) {
-              if (live.name !== manifest.name) {
-                drifts.push(`Name drift: live '${live.name}' !== manifest '${manifest.name}'`);
-              }
-              const expectedPerms = (manifest.default_permissions as Record<string, string>) || {};
-              const livePerms = (live.permissions as Record<string, string>) || {};
-              for (const [p, access] of Object.entries(expectedPerms)) {
-                if (livePerms[p] !== access) {
-                  drifts.push(`Permission drift on '${p}': live '${livePerms[p] || 'none'}' !== expected '${access}'`);
-                }
-              }
-              const expectedEvents = (manifest.default_events as string[]) || [];
-              const liveEvents = new Set(live.events || []);
-              const missingEvents = expectedEvents.filter((ev) => !liveEvents.has(ev));
-              if (missingEvents.length > 0) {
-                drifts.push(`Missing webhook event(s): ${missingEvents.join(', ')}`);
-              }
-            }
-
-            appAudits.push({
-              tier,
-              status: drifts.length === 0 ? 'IN_SYNC' : 'DRIFT_DETECTED',
-              app_id: live.id,
-              slug: live.slug,
-              name: live.name,
-              drifts,
-              live_permissions: live.permissions,
-              live_events: live.events || [],
-            });
-          }
-        } else {
-          appAudits.push({
-            tier,
-            status: 'NO_CREDENTIALS',
-            manifest_target: manifest ? manifest.name : 'unknown',
-          });
-        }
-      } catch (err: unknown) {
-        appAudits.push({
-          tier,
-          status: 'ERROR',
-          error: (err as Error).message,
-        });
       }
     }
 
+    const matchedKeys = new Set<string>();
+    const appAudits: AppDriftReport[] = [];
+
+    for (const inst of installations) {
+      const entry =
+        manifestMap.get(inst.app_slug) ??
+        Array.from(manifestMap.values()).find(
+          (v) => v.manifest.portal?.fallbackAppId && String(v.manifest.portal.fallbackAppId) === String(inst.app_id),
+        );
+
+      if (entry) {
+        const key = extractExpectedManifestFields(entry.manifest).name || entry.dirName;
+        matchedKeys.add(key);
+        appAudits.push(diffAppManifestAgainstLive(entry.dirName, entry.manifest, inst));
+      } else {
+        appAudits.push(diffAppManifestAgainstLive(inst.app_slug, null, inst));
+      }
+    }
+
+    for (const [key, entry] of manifestMap.entries()) {
+      if (!matchedKeys.has(key)) {
+        appAudits.push(diffAppManifestAgainstLive(entry.dirName, entry.manifest, null));
+      }
+    }
+
+    appAudits.sort((a, b) => a.slug.localeCompare(b.slug));
+    result.foundation_manifests_dir = foundationDir;
     result.apps_audit = appAudits;
+    result.total_drifts = appAudits.reduce((sum, a) => sum + a.drifts.length, 0);
   }
 
   return formatMcpResponse(result);

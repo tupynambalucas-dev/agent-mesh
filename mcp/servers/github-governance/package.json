@@ -24,6 +24,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsup",
     "start": "node dist/bin.cjs",
+    "test": "tsx --test src/tools/__tests__/governance.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

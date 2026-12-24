@@ -1,65 +1,39 @@
-# GitHub App MCP Server Specification (`mcp-github-org`)
+# GitHub Governance MCP Server Specification (`@tupynambalucas-dev/mcp-github-governance`)
 
-The in-house `@tupynambalucas-dev/mcp-github-org` server operates via an organizational **Tier 1 GitHub App installation** (`tupynambalucas-org-manager`) using `@octokit/auth-app` via `@tupynambalucas-dev/mcp-core-github`.
+The in-house `@tupynambalucas-dev/mcp-github-governance` server operates via the organizational **Tier 1 GitHub App** (`tupynambalucas-org-manager`) using `@octokit/auth-app` via `@tupynambalucas-dev/mcp-core-github` (60-minute ephemeral IATs, zero `admin:org` on workstation `gh` CLI).
 
 ---
 
-## 1. Available Tools
+## 1. Scope Isolation (`--scope=all|org|repo`)
 
-### `get_repo_info`
-Fetches repository metadata, visibility, default branch, topics, and permissions.
-```json
-{
-  "owner": "tupynambalucas-dev",
-  "repo": "org"
-}
-```
+To prevent schema duplication across plugins:
+- `plugins/packages/github-org/mcp.json` launches with `--scope=org` (21 tools).
+- `plugins/packages/github-repo/mcp.json` launches with `--scope=repo` (7 tools).
+- Direct CLI invocation defaults to `--scope=all` (all 28 tools).
 
-### `list_org_repos`
-Lists repositories under an organization with visibility and pagination.
-```json
-{
-  "org": "tupynambalucas-dev",
-  "type": "all",
-  "per_page": 30
-}
-```
+---
 
-### `list_rulesets`
-Retrieves repository or organization branch and tag protection rulesets.
-```json
-{
-  "owner": "tupynambalucas-dev",
-  "repo": "agent-mesh"
-}
-```
+## 2. Organization Scope Tools (`--scope=org`)
 
-### `get_ruleset`
-Retrieves full configuration rules, bypass actors, and conditions for a specific ruleset.
-```json
-{
-  "owner": "tupynambalucas-dev",
-  "repo": "agent-mesh",
-  "ruleset_id": 12345
-}
-```
+| Domain | Read Tools | Write / Destructive Tools |
+| :--- | :--- | :--- |
+| **Org Posture & Repos** | `list_org_repos`, `get_org_settings` | `update_org_settings` (strict governance whitelist; blocks billing/email/2FA) |
+| **Teams & Hierarchy** | `list_org_teams` | `create_org_team`, `update_org_team`, `delete_org_team` (`confirm_delete` + `expected_slug`), `set_team_membership`, `remove_team_membership` (`confirm_remove`), `set_team_repo_permission`, `remove_team_repo_permission` |
+| **Organization Roles** | `list_org_roles`, `list_org_role_teams` | `assign_org_role_to_team`, `revoke_org_role_from_team` (`confirm_revoke`) |
+| **Custom Properties** | `list_org_custom_properties` | `upsert_org_custom_properties_schema`, `set_repos_custom_properties` |
+| **Apps & Security** | `audit_github_apps` (bidirectional 4-App SSOT drift), `list_dependabot_alerts`, `list_secret_scanning_alerts` | — |
 
-### `list_dependabot_alerts`
-Queries Dependabot vulnerability alerts for a repository.
-```json
-{
-  "owner": "tupynambalucas-dev",
-  "repo": "agent-mesh",
-  "state": "open"
-}
-```
+---
 
-### `list_secret_scanning_alerts`
-Queries detected secret scanning alerts (requires GitHub App secret scanning permissions).
-```json
-{
-  "owner": "tupynambalucas-dev",
-  "repo": "agent-mesh",
-  "state": "open"
-}
-```
+## 3. Repository Scope Tools (`--scope=repo`)
+
+| Domain | Read Tools | Write / Destructive Tools |
+| :--- | :--- | :--- |
+| **Repo Settings & Envs** | `get_repo_info` | `update_repo_settings`, `update_repo_environment` |
+| **Rulesets (Branch/Tag/Push)** | `list_rulesets`, `get_ruleset` | `upsert_repo_ruleset` (validates `*.ext` in `file_extension_restriction`), `delete_repo_ruleset` (`confirm_delete`) |
+
+---
+
+## 4. Security Ceiling (Human-in-the-Loop)
+
+Billing/Budgets, organization 2FA enforcement, and Org/Repo Secret mutations are intentionally excluded from the MCP write surface.

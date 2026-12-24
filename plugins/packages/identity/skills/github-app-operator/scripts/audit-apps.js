@@ -2,7 +2,7 @@
 
 /**
  * Declarative GitHub Apps Drift Auditor & Webhook Reconciler
- * Part of @tupynambalucas-dev/plugin-github-org
+ * Part of @tupynambalucas-dev/plugin-identity
  *
  * Usage:
  *   node audit-apps.js
@@ -237,6 +237,11 @@ async function audit() {
           permDrifts.push(`${perm}: expected '${access}', actual '${livePerms[perm] || 'none'}'`);
         }
       }
+      for (const [perm, access] of Object.entries(livePerms)) {
+        if (!(perm in manifestPerms)) {
+          permDrifts.push(`${perm}: unexpected extra permission '${access}' (not in manifest)`);
+        }
+      }
       if (permDrifts.length > 0) {
         drifts.push({
           field: 'permissions',
@@ -306,6 +311,11 @@ async function audit() {
       for (const [perm, access] of Object.entries(manifestPerms)) {
         if (livePerms[perm] !== access) {
           permDrifts.push(`${perm}: expected '${access}', actual '${livePerms[perm] || 'none'}'`);
+        }
+      }
+      for (const [perm, access] of Object.entries(livePerms)) {
+        if (!(perm in manifestPerms)) {
+          permDrifts.push(`${perm}: unexpected extra permission '${access}' (not in manifest)`);
         }
       }
       if (permDrifts.length > 0) {

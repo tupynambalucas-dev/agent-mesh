@@ -1,63 +1,46 @@
-# Organization RBAC Matrix and Role Specifications
+# Organization RBAC Matrix and Predefined Organization Roles (`tupynambalucas-dev`)
 
-This document defines the Role-Based Access Control (RBAC) matrix for the `tupynambalucas-dev`
-organization and monorepo repositories.
-
----
-
-## 1. Functional Teams & Granular Roles
-
-Access to repositories and services within the organization is managed through functional teams
-rather than direct user bindings.
-
-| Team Slug           | Description                                                    | Typical Role    | Primary Repositories & Workspaces       |
-| :------------------ | :------------------------------------------------------------- | :-------------- | :-------------------------------------- |
-| `lead-architects`   | Technical leads, system architects, and strategic architecture owners | Admin / Maintain | Architecture ADRs, `org`, critical workflows |
-| `core-maintainers`  | Core repository maintainers, PR reviewers, release operators, CODEOWNERS | Maintain      | Global `CODEOWNERS` across all organization repos |
-| `security-managers` | Security operations, compliance, vulnerability auditing       | Audit / Read    | All organization repositories (read/sec)|
-| `infra-ops`         | Platform and DevOps engineers managing infrastructure and CI/CD| Maintain        | `platform`, `.github`, `org`       |
-| `core-engineers`    | Core software engineers and application developers             | Write           | `agent-mesh`, `platform`, `tessel`   |
-| `technical-writers` | Technical writers, documentation maintainers, content curators | Maintain / Read | `docs` (maintain), other repos (read)   |
-| `creative-team`     | Designers and creative professionals managing brand assets     | Write / Read    | `docs` (write), `.github` (write)       |
-| `contractors`       | External contractors, specialized consultants, and partners   | Write (scoped)  | Delegated repositories only (on demand) |
+This document defines the Role-Based Access Control (RBAC) architecture for `tupynambalucas-dev` on **GitHub Team**, using **Nested Teams**, **Predefined Organization Roles**, and **Zero-Trust** defaults (`default_repository_permission: none`).
 
 ---
 
-## 2. Organization Repository Access Matrix
+## 1. Nested Team Hierarchy & Privacy
 
-The current active access matrix across organization repositories is enforced as follows:
+Access is granted through functional teams and Predefined Organization Roles rather than direct user bindings or redundant per-repository overrides.
 
-| Repository        | `lead-architects` | `core-maintainers` | `security-managers` | `infra-ops` | `core-engineers` | `technical-writers` | `creative-team` | `contractors` |
-| :---------------- | :---------------: | :----------------: | :-----------------: | :---------: | :--------------: | :-----------------: | :-------------: | :-----------: |
-| `org`             | `admin`           | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
-| `agent-mesh`      | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | Delegated     |
-| `foundation`      | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
-| `platform`        | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `pull`          | None          |
-| `docs`            | `maintain`        | `maintain`         | `pull`              | `pull`      | `push`           | `maintain`          | `push`          | Delegated     |
-| `.github`         | `maintain`        | `maintain`         | `pull`              | `maintain`  | `push`           | `pull`              | `push`          | None          |
-| `tessel`          | `maintain`        | `maintain`         | `pull`              | `pull`      | `push`           | `pull`              | `pull`          | None          |
+```text
+engineering (parent, privacy: closed, id: 21307343)
+├── lead-architects   (privacy: closed)
+├── core-maintainers  (privacy: closed)
+├── core-engineers    (privacy: closed)
+└── infra-ops         (privacy: closed)
+
+security-managers     (top-level, privacy: closed)
+technical-writers     (top-level, privacy: closed)
+creative-team         (top-level, privacy: closed)
+contractors           (top-level, privacy: secret, id: 20300221 — isolated)
+```
 
 ---
 
-## 3. Organization Fine-Grained PAT Permissions
+## 2. Predefined Organization Roles Mapping
 
-When configuring a Fine-Grained Personal Access Token (PAT) for the organization, assign the
-following scopes:
+Managed via `assign_org_role_to_team` / `revoke_org_role_from_team` in `@tupynambalucas-dev/mcp-github-governance`:
 
-### Repository Permissions (`tupynambalucas-dev/*`)
+| Team Slug | Parent | Privacy | Assigned Organization Roles (IDs) | Targeted Per-Repo Exceptions |
+| :--- | :--- | :---: | :--- | :--- |
+| `engineering` | — | `closed` | None (structural parent for mentions & hierarchy) | None |
+| `lead-architects` | `engineering` | `closed` | `all_repo_admin` (`8136`), `app_manager` (`33679`) | None |
+| `core-maintainers` | `engineering` | `closed` | `all_repo_maintain` (`8135`) | None |
+| `core-engineers` | `engineering` | `closed` | `all_repo_write` (`8134`) | None |
+| `infra-ops` | `engineering` | `closed` | `ci_cd_admin` (`26237`), `all_repo_write` (`8134`) | None |
+| `security-managers` | — | `closed` | `security_manager` (`138`) | None |
+| `technical-writers` | — | `closed` | `all_repo_triage` (`8133`) | `docs`: `maintain` |
+| `creative-team` | — | `closed` | None | `docs`: `push` (no write access on `.github`) |
+| `contractors` | — | `secret` | None | Strictly on-demand per delegated repository |
 
-- **Administration**: `Read & Write`
-- **Metadata**: `Read-only`
-- **Contents**: `Read & Write`
-- **Pull Requests**: `Read & Write`
-- **Issues**: `Read & Write`
-- **Actions**: `Read & Write`
-- **Secrets**: `Read & Write`
-- **Custom Properties**: `Read & Write`
-- **Security Events**: `Read-only`
+---
 
-### Organization Permissions (`@tupynambalucas-dev`)
+## 3. Machine Identity Governance (Zero Static PATs)
 
-- **Members**: `Read & Write`
-- **Secrets**: `Read & Write`
-- **Administration**: `Read-only`
+Do not mint static Fine-Grained PATs or elevate `gh` CLI with `admin:org` for routine governance. Use the Tier 1 GitHub App `tupynambalucas-org-manager` (App ID `5648756`, Installation ID `179571234`) via `@tupynambalucas-dev/mcp-github-governance`, which issues ephemeral 60-minute Installation Access Tokens strictly scoped to the 21 Governance Plane permissions declared in `foundation/identity/apps/github/org-manager/manifest.json`.
