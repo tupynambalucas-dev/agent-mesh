@@ -71,5 +71,6 @@ node plugins/packages/identity/skills/github-app-operator/scripts/audit-apps.js 
 
 ## 4. Reference Links
 
+- [GitHub App Permissions UI-to-API Reference (`2026-03-10`)](./references/github-app-permissions-2026.md)
 - [Machine Identity Domain Rules](../../rules/identity.md)
 - [App Manifest Architect](../app-manifest-architect/SKILL.md)
