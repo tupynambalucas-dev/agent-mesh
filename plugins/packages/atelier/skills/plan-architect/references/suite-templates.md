@@ -190,14 +190,14 @@ Checklist sequencial e rastreabilidade incremental de execucao. Deve ser atualiz
 
 ## 5. Dedicated `manual-actions.md` Template
 
-Always separate human-in-the-loop operations from automated agent tasks. **Pruning Rule:** Keep `manual-actions.md` strictly clean — whenever a manual action is completed, **remove** it from `manual-actions.md` and move its evidence/history to `roadmap.md` and `report.md` (never leave `- [x]` completed items in `manual-actions.md`).
+Always separate human-in-the-loop operations from automated agent tasks. **Tracking Rule:** Keep `manual-actions.md` as a living checklist — whenever a manual action is completed, **mark its checkboxes `- [x]`** (preserving the completed item in place for auditability) and record its milestone in `roadmap.md` and `report.md`.
 
 ```markdown
-# Acoes Manuais Pendentes do Mantenedor (`<plan-slug>`)
+# Acoes Manuais do Mantenedor (`<plan-slug>`)
 
-Runbook enxuto contendo **exclusivamente as acoes manuais ainda pendentes** (paineis web com 2FA/Sudo Mode, autorizacoes OAuth, cadastro de segredos em cofres externos ou confirmacoes destrutivas). Todas as etapas ja concluidas devem ser removidas deste documento e registradas no historico de [roadmap.md](./roadmap.md) e [report.md](./report.md).
+Runbook vivo contendo as acoes manuais do plano (paineis web com 2FA/Sudo Mode, autorizacoes OAuth, cadastro de segredos em cofres externos ou confirmacoes destrutivas). A medida que cada etapa for concluida, marque os checkboxes como `- [x]` (mantendo o registro no documento) e sincronize [roadmap.md](./roadmap.md) e [report.md](./report.md).
 
-*(Caso nao restem acoes manuais pendentes, substitua o corpo por: "Nenhuma acao manual pendente.")*
+*(Caso o plano nao exija nenhuma acao manual, substitua o corpo por: "Nenhuma acao manual pendente.")*
 
 ---
 

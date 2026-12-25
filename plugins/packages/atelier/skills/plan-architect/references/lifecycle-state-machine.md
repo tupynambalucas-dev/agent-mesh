@@ -18,8 +18,8 @@ stateDiagram-v2
     [*] --> backlog: Future/deferred plan suite authored awaiting scale or business triggers
     backlog --> pending: Activation trigger met and maintainer approves -> move folder to pending/
     pending --> backlog: Active plan deferred pending future trigger -> move folder to backlog/
-    pending --> pending: Partial execution (ratify decisions.md + update roadmap.md + prune manual-actions.md)
-    pending --> completed: All roadmap & decisions resolved + manual-actions empty + report.md finalized -> move to completed/
+    pending --> pending: Partial execution (ratify decisions.md + update roadmap.md + check off manual-actions.md)
+    pending --> completed: All roadmap, decisions & manual-actions resolved (0 unchecked) + report.md finalized -> move to completed/
     backlog --> superseded: Deferred architecture replaced before activation -> move folder to superseded/
     pending --> superseded: Replaced or abandoned -> move folder to superseded/
     completed --> superseded: Architecture later replaced by newer generation -> move to superseded/
@@ -40,12 +40,12 @@ stateDiagram-v2
      - Mark finished checkboxes `- [x]` with commit/PR/test references.
      - Append a timestamped row to the **Registro Incremental de Execucao** table stating the exact next step.
    - **Decision Ratification Guard**: Record maintainer choices directly in `decisions.md` (marking status `Decidida` and `- [x]` with rationale and date) before executing phases that depend on those decisions.
-   - **Manual Actions Pruning Guard**: Whenever a manual action is completed, **REMOVE** that completed section and its checkboxes from `manual-actions.md` so the file always stays clean with **only still-pending manual actions**, promoting its completion history and forensic evidence to `roadmap.md` and `report.md`.
+   - **Manual Actions Tracking Guard**: Whenever a manual action is completed, **mark its checkboxes `- [x]`** in `manual-actions.md` (preserving the completed entry with status/date rather than deleting it) and record its completion evidence in `roadmap.md` and `report.md`.
 4. **Completion Guard (`pending/ -> completed/`)**:
    - A plan folder MUST NOT be moved to `completed/` until:
      1. Every actionable checkbox in `roadmap.md` is `[x]` (or explicitly marked canceled with rationale).
      2. Every decision in `decisions.md` is resolved (`0` unchecked `- [ ]` pending decisions).
-     3. `manual-actions.md` contains zero remaining checkboxes (`0` `- [ ]` and `0` `- [x]`) and explicitly declares `"Nenhuma acao manual pendente."`.
+     3. `manual-actions.md` contains zero unchecked pending checkboxes (`0` `- [ ]`; completed items remain checked `- [x]`, or `"Nenhuma acao manual pendente."` when none were required).
      4. `report.md` is authored inside `<plan-slug>/` containing verifiable test/build/API evidence.
    - Move the **entire `<plan-slug>/` directory** into `<target-repo>/.agents/plans/completed/<plan-slug>/` so plans, roadmaps, manual actions, and execution reports stay permanently co-located.
 5. **Supersession Guard (`pending|backlog|completed -> superseded/`)**:
