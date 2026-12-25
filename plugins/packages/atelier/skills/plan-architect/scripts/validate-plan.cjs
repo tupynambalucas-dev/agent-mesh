@@ -133,23 +133,12 @@ function main() {
     }
   }
 
-  // Enforce lean pending-only manual-actions.md (completed manual actions must be pruned to roadmap.md/report.md)
-  if (
-    (inferredState === 'pending' || inferredState === 'backlog' || inferredState === 'completed') &&
-    mdFiles.includes('manual-actions.md')
-  ) {
+  // Enforce living manual-actions.md (completed checkboxes '- [x]' are preserved; completed plans must have zero unchecked '- [ ]')
+  if (inferredState === 'completed' && mdFiles.includes('manual-actions.md')) {
     const manualTxt = fs.readFileSync(path.join(resolvedPlanDir, 'manual-actions.md'), 'utf8');
-    const completedManual = (manualTxt.match(/^\s*-\s*\[[xX]\]/gm) || []).length;
-    if (completedManual > 0) {
-      errors.push(
-        `manual-actions.md contains ${completedManual} completed checkbox(es) ('- [x]'). Remove completed manual actions from manual-actions.md and promote their history to roadmap.md/report.md.`
-      );
-    }
-    if (inferredState === 'completed') {
-      const pendingManual = (manualTxt.match(/^\s*-\s*\[\s\]/gm) || []).length;
-      if (pendingManual > 0) {
-        errors.push(`Completed plan still contains ${pendingManual} unchecked pending item(s) in manual-actions.md.`);
-      }
+    const pendingManual = (manualTxt.match(/^\s*-\s*\[\s\]/gm) || []).length;
+    if (pendingManual > 0) {
+      errors.push(`Completed plan still contains ${pendingManual} unchecked pending item(s) in manual-actions.md.`);
     }
   }
 
