@@ -26,7 +26,7 @@ Enterprise Antigravity and Claude Code domain plugin for Google AppSheet applica
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, primary key invariants, formula typography, and Autonomous Domain Mandate.
+- [rules/appsheet.md](./rules/appsheet.md): Active domain rules, primary key invariants, formula typography, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher for AppSheet data and browser automation.
 - [skills/appsheet-prompt-architect/SKILL.md](./skills/appsheet-prompt-architect/SKILL.md): Relational schema derivation and AppSheet initialization URLs.
 - [skills/appsheet-data-operator/SKILL.md](./skills/appsheet-data-operator/SKILL.md): AppSheet REST API v2 operations.
@@ -52,7 +52,7 @@ The plugin consumes the following environment variables:
 
 ## 5. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -65,7 +65,7 @@ The plugin consumes the following environment variables:
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {

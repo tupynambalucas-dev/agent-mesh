@@ -23,7 +23,7 @@ Enterprise Antigravity and Claude Code domain plugin for technical documentation
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, Diataxis quadrant mandates, MDX v3 compatibility standards, Crowdin isolation, and Autonomous Domain Mandate.
+- [rules/docusaurus.md](./rules/docusaurus.md): Active domain rules, Diataxis quadrant mandates, MDX v3 compatibility standards, Crowdin isolation, and Autonomous Domain Mandate.
 - [skills/docusaurus-architect/SKILL.md](./skills/docusaurus-architect/SKILL.md): Diataxis quadrant design and category management.
 - [skills/docusaurus-mdx-architect/SKILL.md](./skills/docusaurus-mdx-architect/SKILL.md): MDX v3 syntax guidelines and component rules.
 - [skills/docusaurus-auditor/SKILL.md](./skills/docusaurus-auditor/SKILL.md): Verification procedures and audit runbooks.
@@ -32,7 +32,7 @@ Enterprise Antigravity and Claude Code domain plugin for technical documentation
 
 ## 4. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -45,7 +45,7 @@ Enterprise Antigravity and Claude Code domain plugin for technical documentation
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {

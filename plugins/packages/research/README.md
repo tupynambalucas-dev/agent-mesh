@@ -22,7 +22,7 @@ Enterprise Antigravity and Claude Code domain plugin for autonomous technical re
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, source attribution invariant, token-conservation scraping, zero speculative APIs, and Autonomous Domain Mandate.
+- [rules/research.md](./rules/research.md): Active domain rules, source attribution invariant, token-conservation scraping, zero speculative APIs, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-firecrawl` across standalone, umbrella, and monorepo installations.
 - [skills/documentation-researcher/SKILL.md](./skills/documentation-researcher/SKILL.md): Live documentation lookup workflow and Context7 procedures.
 - [skills/web-deep-researcher/SKILL.md](./skills/web-deep-researcher/SKILL.md): Deep web crawling, mapping, and markdown extraction workflows.
@@ -47,7 +47,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 
 ## 5. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -60,7 +60,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {

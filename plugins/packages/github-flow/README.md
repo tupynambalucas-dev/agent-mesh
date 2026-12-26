@@ -21,7 +21,7 @@ Enterprise Antigravity and Claude Code domain plugin for single-branch Git devel
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, SSH signing requirements, Conventional Commits standards, branching strategies, and Autonomous Domain Mandate.
+- [rules/github-flow.md](./rules/github-flow.md): Active domain rules, SSH signing requirements, Conventional Commits standards, branching strategies, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-github-flow`.
 - [skills/github-flow-operator/SKILL.md](./skills/github-flow-operator/SKILL.md): Git workflow execution, Conventional Commits, SSH signing, and pull requests.
 - [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings for `@tupynambalucas-dev/mcp-github-flow`.

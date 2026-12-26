@@ -28,6 +28,18 @@ tasks:
      1. The remote tracking branch is gone (`[gone]` after `git fetch --prune`).
      2. `gh pr list --head <branch> --state merged` returns the merged PR (confirming zero unmerged commits will be lost).
 
+## Nested Meta-Repositories & Selective vs. Recursive Sync
+- **No implicit recursion**: `mani` reads only the active `mani.yaml` (it does not auto-discover child `mani.yaml` files unless explicitly imported via `import:`).
+- **Bootstrap 1-step vs. `import:`**:
+  - When a nested meta-repository (e.g., `org` -> `ecosystem`) is not yet cloned on a fresh workstation, `import: [./ecosystem/mani.yaml]` fails until `ecosystem` exists on disk.
+  - Therefore, the root `org/mani.yaml` declares both the sub-meta-repo (`ecosystem`, `tags: [meta, ecosystem]`) and its child products (`tags: [ecosystem, commercial|internal|clients, ...]`) so `mani sync --parallel` clones the entire tree recursively in 1 step, while `ecosystem/mani.yaml` and `user/mani.yaml` remain self-contained for standalone checkouts.
+- **Selective Synchronization Flags**:
+  - Full org recursive clone: `mani sync --parallel`
+  - Only core repos: `mani sync --tags core --parallel`
+  - Only sub-meta-repo without children: `mani sync --tags meta`
+  - Only ecosystem + all children recursively: `mani sync --tags ecosystem --parallel`
+  - Only specific tier or boolean expression: `mani sync --tags commercial` or `mani sync --tags-expr "ecosystem && !clients"`
+
 ## Troubleshooting
 - **Dirty working tree on `mani run pull`**: Inspect with `mani run status`, commit or stash changes in the target child repo before pulling.
 - **Diverged local `main` on `--ff-only`**: Do not force-reset blindly; inspect `git log --oneline origin/main..main` first to confirm no unpushed commits exist.
