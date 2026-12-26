@@ -4,22 +4,19 @@ Structural syntax, relative linking rules, and `<context-hierarchy>` XML grammar
 
 ---
 
-## 1. `<context-hierarchy>` XML Directive (Layers 2 & 3)
+## 1. `<context-hierarchy>` Compact XML Directive (Layers 2 & 3)
 
 Every Layer-2 and Layer-3 `AGENTS.md` MUST begin with `<context-hierarchy>` before the H1 heading:
 
 - **`src` (required)**: Verified relative path from the current file to each parent `AGENTS.md` (`../AGENTS.md`, `../../AGENTS.md`, `../../../AGENTS.md`). Never use absolute filesystem paths or external URLs.
 - **`type` (required)**: `global-rules` (Layer-1 repo root) or `bounded-context-rules` (Layer-2 subsystem).
-- **`<system-instruction>`**: Imperative instruction naming the exact bounded context or package (`stop now and read`).
+- **Compact Form (Default)**: Omit repetitive `<system-instruction>` prose in new or refactored routers (~50% token savings); `audit-agents.cjs` validates `<parent src="...">` deterministically.
 
 ### Layer-2 Example (1 Level Deep)
 
 ```xml
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the Machine Identities & Portal bounded context (foundation/identity). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 ```
 
@@ -29,9 +26,6 @@ Every Layer-2 and Layer-3 `AGENTS.md` MUST begin with `<context-hierarchy>` befo
 <context-hierarchy>
   <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in @tupynambalucas-dev/identity-portal-api (foundation/identity/portal/api). If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 ```
 

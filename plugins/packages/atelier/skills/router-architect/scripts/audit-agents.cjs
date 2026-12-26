@@ -124,10 +124,15 @@ function auditRepo(repoName, repoRoot, nestedRoots, skillSet) {
   const readmeDirs = new Set(files.filter((f) => path.basename(f) === 'README.md').map((f) => path.dirname(f)));
   const agentDirs = new Set(agentsFiles.map((f) => path.dirname(f)));
 
+  const agentsContent = new Map();
+  for (const f of agentsFiles) {
+    agentsContent.set(path.resolve(f), fs.readFileSync(f, 'utf8'));
+  }
+
   const results = [];
   for (const f of agentsFiles) {
     const rel = path.relative(repoRoot, f).replace(/\\/g, '/');
-    const txt = fs.readFileSync(f, 'utf8');
+    const txt = agentsContent.get(path.resolve(f));
     const lines = txt.split(/\r?\n/).length;
     const dir = path.dirname(f);
     const isRoot = rel === 'AGENTS.md';
@@ -143,8 +148,23 @@ function auditRepo(repoName, repoRoot, nestedRoots, skillSet) {
       high.push('Missing <context-hierarchy> XML directive');
     }
 
+    const parentPaths = [];
     for (const m of txt.matchAll(/<parent\s+src="([^"]+)"/g)) {
-      if (!fs.existsSync(path.resolve(dir, m[1]))) high.push(`Broken <parent> path: ${m[1]}`);
+      const resolvedParent = path.resolve(dir, m[1]);
+      if (!fs.existsSync(resolvedParent)) high.push(`Broken <parent> path: ${m[1]}`);
+      else parentPaths.push(resolvedParent);
+    }
+
+    // Coverage check: verify the nearest (deepest) parent AGENTS.md indexes this child router
+    if (!isRoot && !isPluginRule && parentPaths.length > 0) {
+      const immediateParent = [...parentPaths].sort((a, b) => path.dirname(b).length - path.dirname(a).length)[0];
+      const parentTxt = agentsContent.get(immediateParent);
+      if (parentTxt) {
+        const expectedRel = path.relative(path.dirname(immediateParent), f).replace(/\\/g, '/');
+        if (!parentTxt.includes(expectedRel)) {
+          medium.push(`Not indexed in parent router (${path.relative(repoRoot, immediateParent).replace(/\\/g, '/')})`);
+        }
+      }
     }
 
     for (const m of txt.matchAll(/\[[^\]]+\]\((\.\.?\/[^)#\s]+)/g)) {
@@ -181,7 +201,7 @@ function auditRepo(repoName, repoRoot, nestedRoots, skillSet) {
   const seen = new Set();
   for (const f of files) {
     const norm = f.replace(/\\/g, '/');
-    if (!/(^|\/)(package\.json|go\.mod|wrangler\.(jsonc|json|toml)|pyproject\.toml)$/.test(norm)) continue;
+    if (!/(^|\/)(package\.json|go\.mod|wrangler\.(jsonc|json|toml)|pyproject\.toml|versions\.tf|mapping\.yaml)$/.test(norm)) continue;
     const d = path.dirname(f);
     if (d === repoRoot || seen.has(d)) continue;
     seen.add(d);

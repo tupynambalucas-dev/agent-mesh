@@ -61,9 +61,6 @@ pnpm test
 ```markdown
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the <Subsystem Name> bounded context (<repo>/<subsystem>). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # <Subsystem Name> Bounded Context Agent Context Router
@@ -97,7 +94,7 @@ pnpm --filter @tupynambalucas-dev/<pkg-b> typecheck
 
 ## Architectural Plans & Dual-Storage Matrix
 
-- Active plans reside under `../.agents/plans/{pending,completed}/` in `pt-BR` and stay mirrored in Dual-Storage.
+- Active plans reside under `../.agents/plans/{pending,backlog,completed,superseded}/` in `pt-BR` and stay mirrored in Dual-Storage.
 
 ## Required Skills
 
@@ -112,9 +109,6 @@ pnpm --filter @tupynambalucas-dev/<pkg-b> typecheck
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in @tupynambalucas-dev/<pkg> (<repo>/<subsystem>/<pkg>). If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # <Package Name> Agent Context Router (`@tupynambalucas-dev/<pkg>`)
@@ -163,9 +157,6 @@ Use ONLY for declarative catalogs backed by build-time schema validation/codegen
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the Declarative Catalog (<repo>/<subsystem>/<catalog>). If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # <Catalog Name> Agent Context Router (`<repo>/<subsystem>/<catalog>`)
