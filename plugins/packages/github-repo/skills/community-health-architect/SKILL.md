@@ -13,12 +13,14 @@ This skill defines the authoritative specifications for authoring, auditing, and
 
 | File | Canonical Location | Standard / Foundation | Purpose |
 | :--- | :--- | :--- | :--- |
+| `ACCESSIBILITY.md` | Root or `.github/` | WCAG 2.2 AA | Documents accessibility goals, known barriers, and reporting channels (org-wide default). |
 | `CODE_OF_CONDUCT.md` | Root or `.github/` | Contributor Covenant v2.1 | Defines standards for acceptable behavior, harassment policies, and enforcement contacts. |
 | `CONTRIBUTING.md` | Root or `.github/` | GitHub Open Source Guide | Communicates guidelines for submitting PRs, branch conventions, commit signing, and local setups. |
 | `SECURITY.md` | Root or `.github/` | GitHub Security Advisory standard | Defines vulnerability reporting procedures, supported versions table, and response SLAs. |
+| `VULNERABILITY_REPORT.yml` | Strictly `.github/` | GitHub Form Schema | Customizes Private Vulnerability Reporting intake form (org-wide default). |
 | `SUPPORT.md` | Root or `.github/` | GitHub Support standard | Directs users to discussion forums, documentation hubs, and issue trackers. |
 | `CHANGELOG.md` | Root | Keep a Changelog v1.1.0 & SemVer | Documents user-facing changes grouped by version and category. |
-| `GOVERNANCE.md` | Root or `.github/` | Open Source Governance Model | Describes decision-making models, maintainer roles, and project leadership. |
+| `GOVERNANCE.md` | Root or `.github/` | Open Source Governance Model | Describes decision-making models, maintainer roles, and Machine Identity SoD. |
 
 ---
 
@@ -60,9 +62,9 @@ GitHub evaluates default community health files strictly from the **public** `<o
 1. Target repository: `.github/` -> root `/` -> `docs/`.
 2. Fallback (`<org>/.github` public repo): `.github/` -> root `/` -> `docs/`.
 
-- **`.github-private` Non-Inheritance**: `.github-private` NEVER broadcasts community health defaults; it hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms. Do NOT duplicate `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE.md` in `.github-private`.
-- **Mandatory `.github/` Subdirectory Inside `.github` & `.github-private`**: `workflows/`, `ISSUE_TEMPLATE/`, `DISCUSSION_TEMPLATE/`, `FUNDING.yml`, `VULNERABILITY_REPORT.yml`, `release.yml`, and `CODEOWNERS` MUST stay inside `.github/`. Conversely, `profile/`, `workflow-templates/`, `agents/`, and `copilot/` MUST stay at repository root.
-- **Multiple PR Templates**: Maintain `.github/PULL_REQUEST_TEMPLATE.md` (default) alongside `.github/PULL_REQUEST_TEMPLATE/{feature,bugfix,governance,release}.md` in public `<org>/.github`, selectable org-wide via `?quick_pull=1&template=<file>.md` or `gh pr create --template <file>.md`.
+- **`.github-private` Non-Inheritance**: `.github-private` NEVER broadcasts community health defaults; it hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms. Do NOT duplicate `ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE/` in `.github-private`.
+- **Strict Root vs `.github/` Placement**: Keep root-eligible defaults (`ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `SUPPORT.md`, `PULL_REQUEST_TEMPLATE/*.md`, `workflow-templates/`, `profile/`, `agents/`, `copilot/`) at repository root. Keep ONLY GitHub-mandated hidden assets inside `.github/` (`workflows/`, `ISSUE_TEMPLATE/`, `DISCUSSION_TEMPLATE/`, `VULNERABILITY_REPORT.yml`, `FUNDING.yml`, `CODEOWNERS`, `dependabot.yml`, `release.yml`).
+- **Multi-Template PRs & Form Schemas**: Maintain root `PULL_REQUEST_TEMPLATE/{feature,bugfix,governance,release}.md` in public `<org>/.github` (no single `PULL_REQUEST_TEMPLATE.md` clutter), selectable via `?quick_pull=1&template=<file>.md` or `gh pr create --template <file>.md`. Consult [GitHub Form Schema & 3-Repo Placement Matrix](./references/github-form-schema-and-layout.md) before authoring YAML forms (`ISSUE_TEMPLATE/*.yml`, `DISCUSSION_TEMPLATE/*.yml`, `VULNERABILITY_REPORT.yml`).
 
 When auditing a repository:
 - Check whether the repository overrides the organization default or inherits it from `tupynambalucas-dev/.github`.
