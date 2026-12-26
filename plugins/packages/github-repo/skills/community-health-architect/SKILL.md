@@ -54,13 +54,16 @@ This skill defines the authoritative specifications for authoring, auditing, and
 
 ---
 
-## 3. Order of Precedence & Multi-Repo Fallback
+## 3. Order of Precedence, `.github` vs `.github-private` & Multiple PR Templates
 
-GitHub evaluates community health files in the following order:
-1. `.github/` directory within the target repository.
-2. Root directory of the target repository.
-3. Centralized organization repository named `.github` (which provides fallback defaults for any repo lacking a local file).
+GitHub evaluates default community health files strictly from the **public** `<org>/.github` repository (applying to **both public and private** repositories in the organization):
+1. Target repository: `.github/` -> root `/` -> `docs/`.
+2. Fallback (`<org>/.github` public repo): `.github/` -> root `/` -> `docs/`.
+
+- **`.github-private` Non-Inheritance**: `.github-private` NEVER broadcasts community health defaults; it hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms. Do NOT duplicate `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE.md` in `.github-private`.
+- **Mandatory `.github/` Subdirectory Inside `.github` & `.github-private`**: `workflows/`, `ISSUE_TEMPLATE/`, `DISCUSSION_TEMPLATE/`, `FUNDING.yml`, `VULNERABILITY_REPORT.yml`, `release.yml`, and `CODEOWNERS` MUST stay inside `.github/`. Conversely, `profile/`, `workflow-templates/`, `agents/`, and `copilot/` MUST stay at repository root.
+- **Multiple PR Templates**: Maintain `.github/PULL_REQUEST_TEMPLATE.md` (default) alongside `.github/PULL_REQUEST_TEMPLATE/{feature,bugfix,governance,release}.md` in public `<org>/.github`, selectable org-wide via `?quick_pull=1&template=<file>.md` or `gh pr create --template <file>.md`.
 
 When auditing a repository:
-- Check whether the repository overrides the organization default or inherits it from `org/.github`.
+- Check whether the repository overrides the organization default or inherits it from `tupynambalucas-dev/.github`.
 - If an override is required (e.g., custom `SECURITY.md` for platform infrastructure), author it locally using these templates.
