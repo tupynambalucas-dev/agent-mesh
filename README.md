@@ -8,11 +8,11 @@ Universal enterprise AI agent substrate, domain plugin marketplace, modular skil
 
 `agent-mesh` operates as both an **Enterprise Agent Marketplace & Monorepo Hub** and a **Public Umbrella Package (`@tupynambalucas-dev/agent-mesh`)**. Capabilities are partitioned into sovereign, independently versioned packages that can be consumed either all at once via the umbrella package or selectively per domain:
 
-- **14 Domain Plugins** ([`plugins/`](./plugins/README.md)): Self-contained plugins compliant with `agent-plugins.org` v1.0.0 and native Antigravity with dedicated manifests (`plugin.json`), dual-mode MCP bindings (`mcp.json` + `mcp_config.json`), domain rules (`rules/AGENTS.md`), modular skills, and sovereign launchers (`scripts/launcher.cjs`).
-- **9 Sovereign MCP Servers & 1 Core Library** ([`mcp/`](./mcp/README.md)): Domain-scoped dual-transport TypeScript services (`mcp/servers/*`) compiled via `tsup` into self-contained CommonJS bundles (`dist/bin.cjs` for Stdio and `dist/index.cjs` for Fastify HTTP on port `:8080`), backed by shared internal libraries (`mcp/core/*`).
+- **22 Domain Plugins** ([`plugins/`](./plugins/README.md)): Self-contained plugins compliant with `agent-plugins.org` v1.0.0 and native Antigravity with dedicated manifests (`plugin.json`), dual-mode MCP bindings (`mcp.json` + `mcp_config.json`), conditional domain rules (`rules/<plugin>.md`), modular skills, and sovereign launchers (`scripts/launcher.cjs`).
+- **12 Sovereign MCP Servers & 2 Core Libraries** ([`mcp/`](./mcp/README.md)): Domain-scoped dual-transport TypeScript services (`mcp/servers/*`) compiled via `tsup` into self-contained CommonJS bundles (`dist/bin.cjs` for Stdio and `dist/index.cjs` for Fastify HTTP on port `:8080`), backed by shared internal libraries (`mcp/core/*`).
 - **4 Declarative Presets** ([`presets/`](./references/reference/umbrella-package-and-presets.md)): Pre-configured domain filter profiles (`all.json`, `backend-api.json`, `frontend-web.json`, `docs-portal.json`).
 - **1 Marketplace Registry** ([`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json)): Canonical manifest enabling selective plugin discovery and installation in Anthropic Claude Code.
-- **Release & Orchestration Scripts** ([`scripts/`](./scripts/README.md)): Two-stage monorepo and root umbrella package release pipeline (`publish-root.cjs`).
+- **Release & Orchestration Scripts** ([`scripts/`](./scripts/README.md)): Token budget auditing, multi-harness plugin compilation, pack installation, and two-stage root umbrella package publishing (`publish-root.mts`).
 - **Documentation Hub** ([`references/`](./references/README.md)): Authoritative technical documentation organized according to the Diátaxis framework (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`).
 - **AI Planning & Verification Hub** ([`.agents/`](./.agents/README.md)): Deep technical analyses, architectural master plans, and verification reports.
 
@@ -50,9 +50,9 @@ agent-mesh/
 
 | Subsystem | Scope / Role | Documentation | Agent Context | Responsibilities |
 | :--- | :--- | :--- | :--- | :--- |
-| **`plugins/`** | Domain Plugins Hub | [`plugins/README.md`](./plugins/README.md) | [`plugins/AGENTS.md`](./plugins/AGENTS.md) | Houses all 10 cross-vendor domain plugins (`plugins/packages/*`). |
-| **`mcp/`** | MCP Servers & Core | [`mcp/README.md`](./mcp/README.md) | [`mcp/AGENTS.md`](./mcp/AGENTS.md) | Houses 8 dual-transport MCP servers (`mcp/servers/*`) and shared auth (`mcp/core/github`). |
-| **`scripts/`** | Release Automation | [`scripts/README.md`](./scripts/README.md) | [`scripts/AGENTS.md`](./scripts/AGENTS.md) | Idempotent GitHub Packages umbrella publisher (`publish-root.cjs`). |
+| **`plugins/`** | Domain Plugins Hub | [`plugins/README.md`](./plugins/README.md) | [`plugins/AGENTS.md`](./plugins/AGENTS.md) | Houses all 22 cross-vendor domain plugins (`plugins/packages/*`). |
+| **`mcp/`** | MCP Servers & Core | [`mcp/README.md`](./mcp/README.md) | [`mcp/AGENTS.md`](./mcp/AGENTS.md) | Houses 12 dual-transport MCP servers (`mcp/servers/*`) and 2 shared cores (`mcp/core/*`). |
+| **`scripts/`** | Release Automation | [`scripts/README.md`](./scripts/README.md) | [`scripts/AGENTS.md`](./scripts/AGENTS.md) | Token auditing, multi-harness compilation, pack installation, and root publishing (`publish-root.mts`). |
 | **`references/`** | Diátaxis Hub | [`references/README.md`](./references/README.md) | [`references/AGENTS.md`](./references/AGENTS.md) | Tutorials, how-to guides, reference catalogs, and architectural explanations. |
 | **`.agents/`** | Planning & Audits | [`.agents/README.md`](./.agents/README.md) | [`.agents/AGENTS.md`](./.agents/AGENTS.md) | Master architectural plans, lifecycle analyses, and verification reports. |
 
@@ -79,15 +79,19 @@ agent-mesh/
 
 | MCP Package | Directory | Documentation | Agent Context | Transport & Scope |
 | :--- | :--- | :--- | :--- | :--- |
+| `@tupynambalucas-dev/mcp-core-communications` | `mcp/core/communications` | [`README.md`](./mcp/core/communications/README.md) | [`AGENTS.md`](./mcp/core/communications/AGENTS.md) | Shared Kernel for Communications MCP servers (429 backoff, redaction, Zero-Emoji, `dryRun`). |
 | `@tupynambalucas-dev/mcp-core-github` | `mcp/core/github` | [`README.md`](./mcp/core/github/README.md) | [`AGENTS.md`](./mcp/core/github/AGENTS.md) | Shared 3-Tier GitHub App authentication and Zod tool schemas. |
 | `@tupynambalucas-dev/mcp-appsheet` | `mcp/servers/appsheet` | [`README.md`](./mcp/servers/appsheet/README.md) | [`AGENTS.md`](./mcp/servers/appsheet/AGENTS.md) | Dual-transport (`stdio` + HTTP `:8080`) AppSheet API v2 connector. |
+| `@tupynambalucas-dev/mcp-communications` | `mcp/servers/communications` | [`README.md`](./mcp/servers/communications/README.md) | [`AGENTS.md`](./mcp/servers/communications/AGENTS.md) | Stateless Edge Notifications Worker (`notify.tupynambalucas.dev`) client server. |
+| `@tupynambalucas-dev/mcp-discord` | `mcp/servers/discord` | [`README.md`](./mcp/servers/discord/README.md) | [`AGENTS.md`](./mcp/servers/discord/AGENTS.md) | Sovereign stateless Discord REST API v10 control plane with modular toolsets. |
 | `@tupynambalucas-dev/mcp-firecrawl` | `mcp/servers/firecrawl` | [`README.md`](./mcp/servers/firecrawl/README.md) | [`AGENTS.md`](./mcp/servers/firecrawl/AGENTS.md) | Dual-transport Firecrawl web search, scraping, mapping, and crawling server. |
 | `@tupynambalucas-dev/mcp-github-delivery` | `mcp/servers/github-delivery` | [`README.md`](./mcp/servers/github-delivery/README.md) | [`AGENTS.md`](./mcp/servers/github-delivery/AGENTS.md) | Tier 2/3 developer workflow server (branches, PRs, quality gates, Actions, releases). |
 | `@tupynambalucas-dev/mcp-github-governance` | `mcp/servers/github-governance` | [`README.md`](./mcp/servers/github-governance/README.md) | [`AGENTS.md`](./mcp/servers/github-governance/AGENTS.md) | Tier-1 organization governance, rulesets, GitHub Apps, Dependabot, and Secret Scanning server. |
 | `@tupynambalucas-dev/mcp-gwork` | `mcp/servers/gwork` | [`README.md`](./mcp/servers/gwork/README.md) | [`AGENTS.md`](./mcp/servers/gwork/AGENTS.md) | Google Workspace Drive, Sheets, and Docs automation server. |
 | `@tupynambalucas-dev/mcp-infisical` | `mcp/servers/infisical` | [`README.md`](./mcp/servers/infisical/README.md) | [`AGENTS.md`](./mcp/servers/infisical/AGENTS.md) | Infisical Universal Auth secret vault management server. |
-| `@tupynambalucas-dev/mcp-linkedin` | `mcp/servers/linkedin` | [`README.md`](./mcp/servers/linkedin/README.md) | [`AGENTS.md`](./mcp/servers/linkedin/AGENTS.md) | Dual-transport (`stdio` + HTTP `:8080`) LinkedIn intelligence, job matching, and Easy Apply server. |
+| `@tupynambalucas-dev/mcp-linkedin` | `mcp/servers/linkedin` | [`README.md`](./mcp/servers/linkedin/README.md) | [`AGENTS.md`](./mcp/servers/linkedin/AGENTS.md) | Dual-transport (`stdio` + HTTP `:8080`) LinkedIn intelligence, job discovery, and resume catalog server. |
 | `@tupynambalucas-dev/mcp-memory` | `mcp/servers/memory` | [`README.md`](./mcp/servers/memory/README.md) | [`AGENTS.md`](./mcp/servers/memory/AGENTS.md) | Persistent agent vector memory and semantic knowledge retrieval server. |
+| `@tupynambalucas-dev/mcp-meta` | `mcp/servers/meta` | [`README.md`](./mcp/servers/meta/README.md) | [`AGENTS.md`](./mcp/servers/meta/AGENTS.md) | Sovereign stateless Meta Graph API v21+ WhatsApp & Instagram control plane server. |
 | `@tupynambalucas-dev/mcp-playwright` | `mcp/servers/playwright` | [`README.md`](./mcp/servers/playwright/README.md) | [`AGENTS.md`](./mcp/servers/playwright/AGENTS.md) | Sovereign multi-mode Playwright server with automatic `@playwright/mcp` fallback. |
 
 ---
@@ -179,7 +183,7 @@ pnpm plugins:validate
 | `pnpm plugins:validate` | Validates all 11 domain plugins in `plugins/packages/*` using `agy plugin validate . --strict`. |
 | `pnpm mcp:build` | Compiles only `@tupynambalucas-dev/mcp-*` packages. |
 | `pnpm mcp:typecheck` | Runs TypeScript validation across all `@tupynambalucas-dev/mcp-*` packages. |
-| `pnpm packages:publish` | Publishes workspace packages and the root umbrella package (`scripts/publish-root.cjs`) to GitHub Packages. |
+| `pnpm packages:publish` | Publishes workspace packages and the root umbrella package (`scripts/publish-root.mts`) to GitHub Packages. |
 
 ---
 
