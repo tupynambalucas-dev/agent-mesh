@@ -25,11 +25,11 @@
     },
     {
       "name": "preset-cloud",
-      "description": "Cloudflare Workers platform engineering, Hostinger, Mercado Pago, and machine identity portal pack.",
+      "description": "Cloudflare Workers, Google Cloud (GCP), Google Admin, Hostinger, Mercado Pago, and machine identity portal pack.",
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/cloudflare",
-      "dependencies": ["cloudflare", "hostinger", "mercadopago", "identity"]
+      "dependencies": ["cloudflare", "gcp", "google-admin", "hostinger", "mercadopago", "identity"]
     },
     {
       "name": "preset-workspace",
@@ -164,6 +164,20 @@
       "version": "1.1.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/identity"
+    },
+    {
+      "name": "gcp",
+      "description": "Google Cloud Platform DDD hierarchy, group-based IAM auditing, OpenTofu IaC, hybrid Remote MCPs, and gcloud CLI Pre-Flight.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/gcp"
+    },
+    {
+      "name": "google-admin",
+      "description": "Google Cloud Identity Free & Admin Console governance: Groups Administrator (zero DWD), OUs, security groups, and directory sync.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/google-admin"
     }
   ]
 }

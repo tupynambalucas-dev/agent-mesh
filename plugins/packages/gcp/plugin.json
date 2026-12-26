@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gcp",
+  "version": "1.0.0",
+  "description": "Google Cloud Platform DDD hierarchy, group-based IAM auditing, OpenTofu IaC, hybrid Remote MCPs, and gcloud CLI Identity Pre-Flight.",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "gcp",
+    "google-cloud",
+    "gcloud",
+    "iam",
+    "opentofu",
+    "wif",
+    "oidc",
+    "mcp"
+  ]
+}

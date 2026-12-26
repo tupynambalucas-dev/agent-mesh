@@ -7,7 +7,7 @@
 
 # Domain Plugins Subsystem Agent Context Router
 
-Layer-2 context router for all 18 Antigravity and Claude Code domain plugins in `plugins/packages/*`. Individual plugins are governed here and by their conditional `rules/<plugin>.md` files (no per-plugin `AGENTS.md`).
+Layer-2 context router for all 20 Antigravity and Claude Code domain plugins in `plugins/packages/*`. Individual plugins are governed here and by their conditional `rules/<plugin>.md` files (no per-plugin `AGENTS.md`).
 
 ## Verification Commands (Commands-First)
 
@@ -27,11 +27,13 @@ pnpm plugins:build
 | [packages/communications/](./packages/communications/) | `@tupynambalucas-dev/plugin-communications` | [rules/communications.md](./packages/communications/rules/communications.md) | [README.md](./packages/communications/README.md) | [plugin.json](./packages/communications/plugin.json) |
 | [packages/discord/](./packages/discord/) | `@tupynambalucas-dev/plugin-discord` | [rules/discord.md](./packages/discord/rules/discord.md) | [README.md](./packages/discord/README.md) | [plugin.json](./packages/discord/plugin.json) |
 | [packages/docusaurus/](./packages/docusaurus/) | `@tupynambalucas-dev/plugin-docusaurus` | [rules/docusaurus.md](./packages/docusaurus/rules/docusaurus.md) | [README.md](./packages/docusaurus/README.md) | [plugin.json](./packages/docusaurus/plugin.json) |
+| [packages/gcp/](./packages/gcp/) | `@tupynambalucas-dev/plugin-gcp` | [rules/gcp.md](./packages/gcp/rules/gcp.md) | [README.md](./packages/gcp/README.md) | [plugin.json](./packages/gcp/plugin.json) |
 | [packages/github-actions/](./packages/github-actions/) | `@tupynambalucas-dev/plugin-github-actions` | [rules/github-actions.md](./packages/github-actions/rules/github-actions.md) | [README.md](./packages/github-actions/README.md) | [plugin.json](./packages/github-actions/plugin.json) |
 | [packages/github-flow/](./packages/github-flow/) | `@tupynambalucas-dev/plugin-github-flow` | [rules/github-flow.md](./packages/github-flow/rules/github-flow.md) | [README.md](./packages/github-flow/README.md) | [plugin.json](./packages/github-flow/plugin.json) |
 | [packages/github-org/](./packages/github-org/) | `@tupynambalucas-dev/plugin-github-org` | [rules/github-org.md](./packages/github-org/rules/github-org.md) | [README.md](./packages/github-org/README.md) | [plugin.json](./packages/github-org/plugin.json) |
 | [packages/github-releases/](./packages/github-releases/) | `@tupynambalucas-dev/plugin-github-releases` | [rules/github-releases.md](./packages/github-releases/rules/github-releases.md) | [README.md](./packages/github-releases/README.md) | [plugin.json](./packages/github-releases/plugin.json) |
 | [packages/github-repo/](./packages/github-repo/) | `@tupynambalucas-dev/plugin-github-repo` | [rules/github-repo.md](./packages/github-repo/rules/github-repo.md) | [README.md](./packages/github-repo/README.md) | [plugin.json](./packages/github-repo/plugin.json) |
+| [packages/google-admin/](./packages/google-admin/) | `@tupynambalucas-dev/plugin-google-admin` | [rules/google-admin.md](./packages/google-admin/rules/google-admin.md) | [README.md](./packages/google-admin/README.md) | [plugin.json](./packages/google-admin/plugin.json) |
 | [packages/gwork/](./packages/gwork/) | `@tupynambalucas-dev/plugin-gwork` | [rules/gwork.md](./packages/gwork/rules/gwork.md) | [README.md](./packages/gwork/README.md) | [plugin.json](./packages/gwork/plugin.json) |
 | [packages/identity/](./packages/identity/) | `@tupynambalucas-dev/plugin-identity` | [rules/identity.md](./packages/identity/rules/identity.md) | [README.md](./packages/identity/README.md) | [plugin.json](./packages/identity/plugin.json) |
 | [packages/meta/](./packages/meta/) | `@tupynambalucas-dev/plugin-meta` | [rules/meta.md](./packages/meta/rules/meta.md) | [README.md](./packages/meta/README.md) | [plugin.json](./packages/meta/plugin.json) |
