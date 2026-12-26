@@ -17,6 +17,7 @@ Enterprise Antigravity and Claude Code domain plugin for Google Workspace automa
 | [**`gwork-drive-operator`**](./skills/gwork-drive-operator/SKILL.md) | Provides deep search and lifecycle management over Google Drive folders, permissions, file sharing, and cross-format exports. | Google Drive API v3. |
 | [**`gwork-sheets-architect`**](./skills/gwork-sheets-architect/SKILL.md) | Programmatically synthesizes enterprise-grade multi-table workbooks formatted specifically to serve as backing databases for Google AppSheet or analytics. | Google Sheets API v4. |
 | [**`gwork-docs-architect`**](./skills/gwork-docs-architect/SKILL.md) | Converts markdown technical plans and specifications into richly formatted Google Docs conforming to organizational typographic standards. | Google Docs API v1. |
+| [**`gwork-cli-operator`**](./skills/gwork-cli-operator/SKILL.md) | Operates official Google Workspace CLI (`gwscli`) with Windows setup, Scope Pre-Flight, dynamic schemas, and MCP routing. | `gwscli` (`@googleworkspace/gwscli`), Workspace MCP `/mcp/v1`. |
 
 ---
 
@@ -28,6 +29,7 @@ Enterprise Antigravity and Claude Code domain plugin for Google Workspace automa
 - [skills/gwork-drive-operator/SKILL.md](./skills/gwork-drive-operator/SKILL.md): Google Drive folder taxonomy and lifecycle operations.
 - [skills/gwork-sheets-architect/SKILL.md](./skills/gwork-sheets-architect/SKILL.md): Google Sheets relational database synthesis for AppSheet.
 - [skills/gwork-docs-architect/SKILL.md](./skills/gwork-docs-architect/SKILL.md): Google Docs typographic hierarchy and publishing runbook.
+- [skills/gwork-cli-operator/SKILL.md](./skills/gwork-cli-operator/SKILL.md): Official `gwscli` CLI setup, Scope Pre-Flight, and hybrid MCP routing.
 - [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings for `@tupynambalucas-dev/mcp-gwork`.
 - [mcp_config.json](./mcp_config.json): Native Antigravity MCP router bindings targeting `./scripts/launcher.cjs`.
 

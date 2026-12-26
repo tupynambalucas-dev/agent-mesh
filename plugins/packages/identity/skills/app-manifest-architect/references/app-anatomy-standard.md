@@ -1,6 +1,6 @@
 # App Anatomy & Taxonomy Standard (`foundation/identity/apps/`)
 
-Authoritative specification for the **3-File App Anatomy** (`manifest.json` + `description.md` + `README.md`), the **Scope Prefix & Environment Suffix Taxonomy**, and the **Zod v4 Unified Manifest Schema** (`@tupynambalucas-dev/identity-portal-core`).
+Authoritative specification for the **3-File App Anatomy** (`app.config.ts` + `description.md` + `README.md`), the **Scope Prefix & Environment Suffix Taxonomy**, and the **Zod v4 Unified App Definition Schema** (`@tupynambalucas-dev/identity-core` + `@tupynambalucas-dev/identity-apps`).
 
 ---
 
@@ -15,7 +15,7 @@ Portal URL: https://identity-portal.tupynambalucas.dev/apps/<slug>
 
 | Level | Scope Prefix | Ownership | Branding / App Name | GCP Project (`<= 30 chars`) | Example |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **1 — Organizational** | `org-` | `foundation/`, `agent-mesh/` | `tupynambalucas-org-<domain>` | `tupynambalucas-dev-core` (single central project) | `org-manager`, `org-automation`, `org-guardian`, `org-workspace` |
+| **1 — Organizational** | `org-` | `foundation/`, `agent-mesh/` | `tupynambalucas-org-<domain>` | `tupynambalucas-sso` / `tupynambalucas-workspace` | `org-manager`, `org-automation`, `org-guardian`, `org-directory`, `org-sso`, `org-workspace` |
 | **2 — SaaS Product** | `saas-` | `ecosystem/commercial/` | Product brand (`Omnichannel`, `Tessel`) | `tupynambalucas-<product>` | `saas-omnichannel` |
 | **3 — B2B Client** | `client-` | `ecosystem/clients/` | `<Client> Integration` | `client-<client>-prod` | `client-acme` |
 | **4 — Open Source** | `oss-` | `ecosystem/oss/` | `tupynambalucas-oss-<project>` | `tupynambalucas-oss-<project>` | `oss-cli-kit` |
@@ -29,9 +29,9 @@ Portal URL: https://identity-portal.tupynambalucas.dev/apps/<slug>
 
 Every app directory MUST contain **exactly 3 files** (legacy `portal.json`, `app-config.json`, `scopes.json`, `permissions.*`, and Layer-4+ per-app `AGENTS.md` files are prohibited; declarative app folders are governed collectively by the Layer-3 Catalog router `foundation/identity/apps/AGENTS.md` and indexed in `foundation/identity/apps/README.md` under the 3-Layer Ceiling):
 
-1. **`manifest.json`**: Single declarative JSON validated at build-time by `UnifiedAppManifestSchema` (`z.discriminatedUnion('provider', ...)`). Separates provider configuration (`github`, `gcloud`, or `discord`) from portal presentation and immutable identity metadata (`portal`).
-2. **`description.md`**: Canonical 5-part GFM Markdown description (en-US, zero emojis) starting with `<!-- portal-summary: <pt-BR summary> -->` (invisible on GitHub; extracted for portal cards and `<meta name="description">`).
-3. **`README.md`**: Technical identity specification (en-US, zero emojis) conforming to **Archetype D** of `readme-architect` (`## 1. Overview`, `## 2. Identity & Vault Specification`, `## 3. Directory Layout`, `## 4. Governance & Context`).
+1. **`app.config.ts`**: Single typed TypeScript module calling `defineApp()` validated at compile/build time by `UnifiedAppDefinitionSchema` (`z.discriminatedUnion('provider', ...)`). Declares `summary` directly, separates provider configuration (`config`, including `authentication: 'private-key' | 'workload-federation' | 'oauth-user'` for GitHub) from portal presentation (`portal`), and compiles to provider-native JSON via `compilers.ts`.
+2. **`description.md`**: Canonical 100% pure GFM Markdown description (`en-US`, zero emojis, **no** `<!-- portal-summary: ... -->` comments), embedded at build time by `scripts/embed-descriptions.mjs`.
+3. **`README.md`**: Technical identity specification (`en-US`, zero emojis) conforming to **Archetype D** of `readme-architect` (`## 1. Overview`, `## 2. Identity & Vault Specification`, `## 3. Directory Layout`, `## 4. Governance & Context`).
 
 ---
 
