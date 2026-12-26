@@ -1,42 +1,40 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
   <parent src="../../../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the @tupynambalucas-dev/mcp-infisical package context. If you have not read the parent mcp/AGENTS.md and root AGENTS.md in this session, read them first.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="bounded-context-rules" />
 </context-hierarchy>
 
-# Infisical MCP Server Agent Context (`@tupynambalucas-dev/mcp-infisical`)
+# Infisical MCP Server Agent Context Router (`@tupynambalucas-dev/mcp-infisical`)
 
-This bounded context encapsulates the in-house Model Context Protocol server providing Universal Auth secret management and project lifecycle automation for Infisical Vault.
-
+Layer-3 context router for `@tupynambalucas-dev/mcp-infisical`, the self-contained dual-transport MCP server providing Universal Auth secret management and project lifecycle automation for Infisical Cloud.
 
 ## Verification Commands (Commands-First)
 
 ```bash
 pnpm --filter @tupynambalucas-dev/mcp-infisical build
 pnpm --filter @tupynambalucas-dev/mcp-infisical typecheck
+pnpm --filter @tupynambalucas-dev/mcp-infisical test
 ```
 
-## Directory Layout
+## Architectural Boundaries & Ubiquitous Language
 
-- [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-infisical`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.
-- [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio server configuration targeting `./scripts/launcher.cjs`.
-- [tsup.config.ts](./tsup.config.ts): Declarative `tsup` configuration bundling all dependencies (`noExternal`) into `dist/bin.cjs` and `dist/index.cjs`.
-- [src/bin.ts](./src/bin.ts): Stdio transport entrypoint executing the MCP server over standard input/output.
-- [src/index.ts](./src/index.ts): Fastify Streamable HTTP transport entrypoint listening on `:8080`.
-- [src/config.ts](./src/config.ts): Configuration schema via Zod (`INFISICAL_HOST_URL`, `INFISICAL_CLIENT_ID`, `INFISICAL_CLIENT_SECRET`).
-- [src/auth/infisical-auth.ts](./src/auth/infisical-auth.ts): Machine Identity Universal Auth client and token caching provider.
-- [src/tools/secrets.tool.ts](./src/tools/secrets.tool.ts): Complete project and secret lifecycle tools (`infisical_list_secrets`, `infisical_get_secret`, `infisical_create_secret`, etc.).
-- [README.md](./README.md): Developer architecture, credentials, and tool reference.
+- **Self-Contained Dual Transport**: Bundles `dist/bin.cjs` (Stdio) and `dist/index.cjs` (Fastify Streamable HTTP on `:8080`) via `tsup` (`noExternal`).
+- **Universal Auth Token Caching**: Authenticates Machine Identities via `INFISICAL_CLIENT_ID` and `INFISICAL_CLIENT_SECRET` against `INFISICAL_HOST_URL` with in-memory token caching.
 
-## Operational Guardrails
+## Navigation Table
 
-- MUST route all logging to `process.stderr`. Never output debug information to `process.stdout`.
-- MUST NEVER print or log secret values in plain text in terminal output or error messages.
-- Production secrets (`env=prod`) must never be retrieved into developer sessions.
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Developer architecture, credentials, and tool reference. |
+| **Cfg** | **Launcher & Manifest** | [`scripts/launcher.cjs`](./scripts/launcher.cjs), [`mcp.json`](./mcp.json), [`tsup.config.ts`](./tsup.config.ts) | Sovereign `.env` cascade launcher, Agent Plugins 1.0.0 manifest, and `tsup` config. |
+| **Src** | **Transport & Auth** | [`src/bin.ts`](./src/bin.ts), [`src/index.ts`](./src/index.ts), [`src/config.ts`](./src/config.ts), [`src/auth/infisical-auth.ts`](./src/auth/infisical-auth.ts) | Stdio/HTTP entrypoints, Zod env schema, and Universal Auth client. |
+| **Src** | **Vault Tools** | [`src/tools/secrets.tool.ts`](./src/tools/secrets.tool.ts) | Project, folder, and secret CRUD tools (`infisical_*`). |
+
+## Operational & Security Guardrails
+
+- **Stdio Stream Purity**: Route all diagnostic logs to `process.stderr`; never write debug output to `process.stdout`.
+- **Zero Secret Echo**: NEVER print, log, or leak plaintext secret values or Universal Auth credentials in terminal output or error messages.
+- **Environment Isolation**: Production secrets (`env=prod`) MUST NOT be retrieved into developer sessions.
 
 ## Required Skills
 
-- **`infisical-vault-operator`**: Active when managing Infisical Cloud projects, folders, and environments.
-- **`secret-rotation-operator`**: Active when executing secret rotation workflows.
+- **Secrets**: `infisical-vault-operator`, `infisical-cli-runtime`, `secret-rotation-operator`, `secret-leak-scanner`.

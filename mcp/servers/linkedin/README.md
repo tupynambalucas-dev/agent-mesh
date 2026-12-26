@@ -4,7 +4,7 @@ Lightweight, HTTP-first dual-transport Model Context Protocol server for LinkedI
 
 ---
 
-## Technology Stack
+## 1. Technology Stack
 
 | Layer             | Technology                                                |
 | :---------------- | :-------------------------------------------------------- |
@@ -18,7 +18,7 @@ Lightweight, HTTP-first dual-transport Model Context Protocol server for LinkedI
 
 ---
 
-## Available Tools
+## 2. Available Tools
 
 | Tool                            | Description                                                                                 | Required Params              | Safety Level |
 | :------------------------------ | :------------------------------------------------------------------------------------------ | :--------------------------- | :----------- |
@@ -40,7 +40,7 @@ Lightweight, HTTP-first dual-transport Model Context Protocol server for LinkedI
 
 ---
 
-## Performance & Low-Resource Architecture
+## 3. Performance & Low-Resource Architecture
 
 1. **Zero-Browser Native Execution (`LINKEDIN_ENGINE=native`, default)**: Runs directly from `dist/bin.cjs` (~25MB RAM, <100ms startup), eliminating the cold-start latency and 300-600MB memory footprint of headless Chromium/Playwright.
 2. **4-Tier Session Resolution & One-Time Login**: Resolves `li_at` + `JSESSIONID` from `LINKEDIN_SESSION_COOKIE`, `$PLUGIN_DATA/session.json` (captured via `pnpm linkedin:login`), browser CDP, Firefox `cookies.sqlite`, or lazy Playwright headless bootstrap.
@@ -50,7 +50,7 @@ Lightweight, HTTP-first dual-transport Model Context Protocol server for LinkedI
 
 ---
 
-## Configuration & Environment
+## 4. Configuration & Environment
 
 | Variable                        | Required | Default                 | Description                                                                        |
 | :------------------------------ | :------: | :---------------------- | :--------------------------------------------------------------------------------- |

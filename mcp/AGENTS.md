@@ -1,65 +1,56 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the mcp bounded context of agent-mesh. If you have not read "../AGENTS.md" in this session, read it first before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# MCP Subsystem Agent Context
+# MCP Subsystem Agent Context Router
 
-This document defines the bounded context router for all in-house Model Context Protocol servers in `mcp/servers/*` and shared core libraries in `mcp/core/*`.
+Layer-2 context router for all in-house Model Context Protocol servers (`mcp/servers/*`) and shared core libraries (`mcp/core/*`) in `agent-mesh`.
 
 ## Verification Commands (Commands-First)
 
 ```bash
 pnpm mcp:build
-pnpm typecheck
-pnpm test
+pnpm mcp:typecheck
+pnpm --filter @tupynambalucas-dev/mcp-core-communications test
 ```
 
-## 1. Deployable MCP Servers (`servers/*`)
+## Architectural Boundaries & Ubiquitous Language
 
-| Server Directory | NPM Package | AGENTS Router | Documentation | Lifecycle Role & Status |
-| :--- | :--- | :--- | :--- | :--- |
-| [servers/appsheet/](./servers/appsheet/) | `@tupynambalucas-dev/mcp-appsheet` | [AGENTS.md](./servers/appsheet/AGENTS.md) | [README.md](./servers/appsheet/README.md) | Active: Relational schema modeling and REST API v2 CRUD automation (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/communications/](./servers/communications/) | `@tupynambalucas-dev/mcp-communications` | [AGENTS.md](./servers/communications/AGENTS.md) | [README.md](./servers/communications/README.md) | Active: Stateless Edge Notifications Worker (`notify.tupynambalucas.dev`) health and Zero-Leakage alert dispatch (`dist/bin.cjs`). |
-| [servers/discord/](./servers/discord/) | `@tupynambalucas-dev/mcp-discord` | [AGENTS.md](./servers/discord/AGENTS.md) | [README.md](./servers/discord/README.md) | Active: Sovereign stateless Discord REST API v10 control plane with modular toolsets, RBAC self-lockout prevention, `dryRun` gates, and 3 MCP resources (`dist/bin.cjs` + `dist/index.cjs`). |
-| [servers/meta/](./servers/meta/) | `@tupynambalucas-dev/mcp-meta` | [AGENTS.md](./servers/meta/AGENTS.md) | [README.md](./servers/meta/README.md) | Active: Sovereign stateless Meta Graph API v21+ control plane for WhatsApp Business Cloud API, Instagram publishing, and App diagnostics (`dist/bin.cjs` + `dist/index.cjs`). |
-| [servers/firecrawl/](./servers/firecrawl/) | `@tupynambalucas-dev/mcp-firecrawl` | [AGENTS.md](./servers/firecrawl/AGENTS.md) | [README.md](./servers/firecrawl/README.md) | Active: Deep web scraping, crawling, site mapping, and markdown extraction (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/github-delivery/](./servers/github-delivery/) | `@tupynambalucas-dev/mcp-github-delivery` | [AGENTS.md](./servers/github-delivery/AGENTS.md) | [README.md](./servers/github-delivery/README.md) | Active: Tier 2/3 developer Git workflows, branches, PRs, quality gates, and Actions/releases diagnostics (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/github-governance/](./servers/github-governance/) | `@tupynambalucas-dev/mcp-github-governance` | [AGENTS.md](./servers/github-governance/AGENTS.md) | [README.md](./servers/github-governance/README.md) | Active: Tier 1 GitHub App authenticated organization RBAC, teams, rulesets, GitHub Apps, and security auditing (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/gwork/](./servers/gwork/) | `@tupynambalucas-dev/mcp-gwork` | [AGENTS.md](./servers/gwork/AGENTS.md) | [README.md](./servers/gwork/README.md) | Active: Drive folder taxonomy, Sheets synthesis, and Docs publishing (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/infisical/](./servers/infisical/) | `@tupynambalucas-dev/mcp-infisical` | [AGENTS.md](./servers/infisical/AGENTS.md) | [README.md](./servers/infisical/README.md) | Active: Universal Auth machine tokens, secret CRUD, and vault management (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/memory/](./servers/memory/) | `@tupynambalucas-dev/mcp-memory` | [AGENTS.md](./servers/memory/AGENTS.md) | [README.md](./servers/memory/README.md) | Active: Semantic RAG vector store, episodic memory, and chat history (`dist/bin.cjs` + `scripts/launcher.cjs`). |
-| [servers/playwright/](./servers/playwright/) | `@tupynambalucas-dev/mcp-playwright` | [AGENTS.md](./servers/playwright/AGENTS.md) | [README.md](./servers/playwright/README.md) | Active Sovereign Engine: Executes bundled `dist/bin.cjs` when local `playwright` is resolvable, with resilient fallback to `@playwright/mcp@0.0.84` in unbundled consumers. |
-| [servers/linkedin/](./servers/linkedin/) | `@tupynambalucas-dev/mcp-linkedin` | [AGENTS.md](./servers/linkedin/AGENTS.md) | [README.md](./servers/linkedin/README.md) | Active: LinkedIn profile intelligence, ATS keyword extraction, multi-vector job discovery, and Easy Apply automation (`dist/bin.cjs` + `scripts/launcher.cjs`). |
+- **Subsystem-Internal Partitioning**: `mcp/servers/*` hosts executable MCP servers bundled via `tsup` (`noExternal`) into standalone CommonJS binaries (`dist/bin.cjs` Stdio and `dist/index.cjs` Fastify Streamable HTTP on `:8080`); `mcp/core/*` hosts non-executable shared libraries (`tsc` -> `dist/index.js`) consumed via `workspace:*` and inlined into server bundles.
+- **Dependency Direction**: `mcp/servers/*` -> `mcp/core/*`; core libraries MUST NOT import from servers or declare executable transports.
+- **Catalog Consumption**: Consume `@modelcontextprotocol/sdk`, `fastify`, `@octokit/*`, `googleapis`, `firecrawl`, `playwright`, and `ws` via `catalog:mcp-stack`; `zod` and `dotenv` via `catalog:shared`; build tools via `catalog:`.
+- **3-Layer Ceiling**: Intermediate grouping directories (`servers/`, `core/`) MUST NOT contain `AGENTS.md` or `README.md`.
 
-## 2. Shared Core Libraries (`core/*`)
+## Bounded Context Navigation
 
-| Core Directory | NPM Package | AGENTS Router | Documentation | Lifecycle Role & Status |
-| :--- | :--- | :--- | :--- | :--- |
-| [core/communications/](./core/communications/) | `@tupynambalucas-dev/mcp-core-communications` | [AGENTS.md](./core/communications/AGENTS.md) | [README.md](./core/communications/README.md) | Active Library: Shared Kernel for Communications MCP servers (429 backoff REST client, secret redaction, Zero-Emoji, `dryRun`, and Zod schemas). |
-| [core/github/](./core/github/) | `@tupynambalucas-dev/mcp-core-github` | [AGENTS.md](./core/github/AGENTS.md) | [README.md](./core/github/README.md) | Active Library: Shared Three-Tier GitHub App authentication, Octokit client factory, and Zod schemas (`dist/index.js`, inlined into server bundles). |
+| Layer | Structural Unit | Context Router | Documentation | Responsibility |
+| :---: | :--- | :--- | :--- | :--- |
+| **3** | **Core: Communications** (`@tupynambalucas-dev/mcp-core-communications`) | [`core/communications/AGENTS.md`](./core/communications/AGENTS.md) | [`core/communications/README.md`](./core/communications/README.md) | Shared Kernel: 429 backoff REST client, secret redaction, Zero-Emoji, `dryRun`, and Zod schemas. |
+| **3** | **Core: GitHub** (`@tupynambalucas-dev/mcp-core-github`) | [`core/github/AGENTS.md`](./core/github/AGENTS.md) | [`core/github/README.md`](./core/github/README.md) | Shared Three-Tier GitHub App auth, Octokit client factory, and common Zod schemas. |
+| **3** | **Server: AppSheet** (`@tupynambalucas-dev/mcp-appsheet`) | [`servers/appsheet/AGENTS.md`](./servers/appsheet/AGENTS.md) | [`servers/appsheet/README.md`](./servers/appsheet/README.md) | AppSheet REST API v2 CRUD, relational queries, and workflow action triggers. |
+| **3** | **Server: Communications** (`@tupynambalucas-dev/mcp-communications`) | [`servers/communications/AGENTS.md`](./servers/communications/AGENTS.md) | [`servers/communications/README.md`](./servers/communications/README.md) | Stateless Edge Notifications Worker (`notify.tupynambalucas.dev`) health and alert dispatch. |
+| **3** | **Server: Discord** (`@tupynambalucas-dev/mcp-discord`) | [`servers/discord/AGENTS.md`](./servers/discord/AGENTS.md) | [`servers/discord/README.md`](./servers/discord/README.md) | Sovereign stateless Discord REST API v10 control plane with modular toolsets and safety gates. |
+| **3** | **Server: Firecrawl** (`@tupynambalucas-dev/mcp-firecrawl`) | [`servers/firecrawl/AGENTS.md`](./servers/firecrawl/AGENTS.md) | [`servers/firecrawl/README.md`](./servers/firecrawl/README.md) | Deep web scraping, crawling, site mapping, and structured markdown extraction. |
+| **3** | **Server: GitHub Delivery** (`@tupynambalucas-dev/mcp-github-delivery`) | [`servers/github-delivery/AGENTS.md`](./servers/github-delivery/AGENTS.md) | [`servers/github-delivery/README.md`](./servers/github-delivery/README.md) | Tier 2/3 developer Git workflows, PRs, quality gates, Actions diagnostics, and releases. |
+| **3** | **Server: GitHub Governance** (`@tupynambalucas-dev/mcp-github-governance`) | [`servers/github-governance/AGENTS.md`](./servers/github-governance/AGENTS.md) | [`servers/github-governance/README.md`](./servers/github-governance/README.md) | Tier 1 GitHub App org RBAC, teams, rulesets, GitHub Apps, and security auditing. |
+| **3** | **Server: Google Workspace** (`@tupynambalucas-dev/mcp-gwork`) | [`servers/gwork/AGENTS.md`](./servers/gwork/AGENTS.md) | [`servers/gwork/README.md`](./servers/gwork/README.md) | Drive folder taxonomy, 1NF Sheets synthesis, and Google Docs publishing. |
+| **3** | **Server: Infisical** (`@tupynambalucas-dev/mcp-infisical`) | [`servers/infisical/AGENTS.md`](./servers/infisical/AGENTS.md) | [`servers/infisical/README.md`](./servers/infisical/README.md) | Universal Auth machine tokens, project lifecycle, and secret CRUD operations. |
+| **3** | **Server: LinkedIn** (`@tupynambalucas-dev/mcp-linkedin`) | [`servers/linkedin/AGENTS.md`](./servers/linkedin/AGENTS.md) | [`servers/linkedin/README.md`](./servers/linkedin/README.md) | HTTP-first Voyager profile extraction, Guest Jobs discovery, and resume catalog management. |
+| **3** | **Server: Memory** (`@tupynambalucas-dev/mcp-memory`) | [`servers/memory/AGENTS.md`](./servers/memory/AGENTS.md) | [`servers/memory/README.md`](./servers/memory/README.md) | Semantic RAG vector store, episodic chat history, and knowledge graph traversal. |
+| **3** | **Server: Meta** (`@tupynambalucas-dev/mcp-meta`) | [`servers/meta/AGENTS.md`](./servers/meta/AGENTS.md) | [`servers/meta/README.md`](./servers/meta/README.md) | Sovereign stateless Meta Graph API v21+ control plane for WhatsApp, Instagram, and App diagnostics. |
+| **3** | **Server: Playwright** (`@tupynambalucas-dev/mcp-playwright`) | [`servers/playwright/AGENTS.md`](./servers/playwright/AGENTS.md) | [`servers/playwright/README.md`](./servers/playwright/README.md) | Sovereign multi-mode browser engine with automatic `@playwright/mcp@0.0.84` fallback. |
 
-## Architecture & Conventions
+## Operational & Security Guardrails
 
-1. **Subsystem-Internal Partitioning & Self-Contained Bundling**:
-   - `mcp/servers/*`: Executable server daemons bundled via `tsup` (`tsup.config.ts` with `noExternal`) into standalone CommonJS binaries `dist/bin.cjs` (Stdio) and `dist/index.cjs` (Fastify Streamable HTTP on `:8080`), accompanied by a sovereign `scripts/launcher.cjs` and `mcp.json`.
-   - `mcp/core/*`: Non-executable shared libraries consumed via `workspace:*`, compiled with `tsc` (`dist/index.js`), and inlined into downstream server bundles during `tsup` builds.
-   - Intermediate grouping directories (`servers/`, `core/`) MUST NOT contain `AGENTS.md` or `README.md` files to preserve the 3-Layer Bounded Context Ceiling.
-2. **Catalog Consumption**:
-   - Packages MUST use `catalog:mcp-stack` for `@modelcontextprotocol/sdk`, `fastify`, `@octokit/*`, `googleapis`, `firecrawl`, `playwright`, and `ws`.
-   - Packages MUST use `catalog:shared` for `zod` and `dotenv`.
-   - Packages MUST use `catalog:` for build and dev tooling (`@types/node`, `typescript`, `tsup`, `tsx`, `rimraf`).
-3. **Build Pipeline & Committed Bundles**:
-   - Build all MCP servers and core libraries via Turborepo: `pnpm mcp:build`.
-   - Build individual MCP target: `pnpm mcp:<target>:build` (e.g. `pnpm mcp:github-org:build`, `pnpm mcp:github-flow:build`, `pnpm mcp:core-github:build`).
-   - All `mcp/servers/*/dist/` directories are tracked in Git (`!mcp/servers/*/dist/`) so external consumers using `github:tupynambalucas-dev/agent-mesh` can run MCP servers without building or installing SDK dependencies.
+- **Stdio Stream Purity**: NEVER print diagnostic logs to `stdout` in stdio mode; route all logs to `stderr`.
+- **Committed Bundles**: Always run `pnpm mcp:build` and commit updated `mcp/servers/*/dist/*.cjs` files after source changes in `mcp/servers/*` or `mcp/core/*`.
+- **Fail-Safe Validation**: Validate all tool arguments via strict Zod schemas, fail gracefully on missing credentials without crashing, and enforce zero hardcoded paths.
 
-## Operational Guardrails
+## Architectural Plans & Dual-Storage Matrix
 
-- MUST NOT print debug logs to `stdout` in stdio mode; use `stderr` for all diagnostic logging.
-- MUST run `pnpm mcp:build` and commit updated `dist/*.cjs` files whenever modifying source code in `mcp/servers/*` or `mcp/core/*`.
-- MUST handle missing credentials gracefully with descriptive errors instead of process crashes.
-- MUST enforce strict input validation via Zod schemas on all tool arguments.
-- MUST maintain zero-hardcoded-path discipline across all tools and transports.
+- Active plans reside under `../.agents/plans/{pending,backlog,completed,superseded}/` in `pt-BR` and stay mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
+
+## Required Skills
+
+- **Atelier**: `router-architect`, `plugin-architect`.
+- **GitHub Repo**: `pnpm-workspace-architect`, `readme-architect`, `readme-auditor`.

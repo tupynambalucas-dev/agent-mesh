@@ -1,15 +1,11 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
   <parent src="../../../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the @tupynambalucas-dev/mcp-gwork package context. If you have not read the parent mcp/AGENTS.md and root AGENTS.md in this session, read them first.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="bounded-context-rules" />
 </context-hierarchy>
 
-# Google Workspace MCP Server Agent Context (`@tupynambalucas-dev/mcp-gwork`)
+# Google Workspace MCP Server Agent Context Router (`@tupynambalucas-dev/mcp-gwork`)
 
-This bounded context encapsulates the in-house Model Context Protocol server providing Google Drive, Google Sheets, and Google Docs lifecycle automation.
-
+Layer-3 context router for `@tupynambalucas-dev/mcp-gwork`, the self-contained dual-transport MCP server providing Google Drive, Google Sheets, and Google Docs lifecycle automation.
 
 ## Verification Commands (Commands-First)
 
@@ -18,28 +14,26 @@ pnpm --filter @tupynambalucas-dev/mcp-gwork build
 pnpm --filter @tupynambalucas-dev/mcp-gwork typecheck
 ```
 
-## Directory Layout
+## Architectural Boundaries & Ubiquitous Language
 
-- [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-gwork`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.
-- [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio server configuration targeting `./scripts/launcher.cjs`.
-- [tsup.config.ts](./tsup.config.ts): Declarative `tsup` configuration bundling all dependencies (`noExternal`) into `dist/bin.cjs` and `dist/index.cjs`.
-- [src/bin.ts](./src/bin.ts): Stdio transport entrypoint executing the MCP server over standard input/output.
-- [src/index.ts](./src/index.ts): Fastify Streamable HTTP transport entrypoint listening on `:8080`.
-- [src/config.ts](./src/config.ts): Configuration schema via Zod (`GOOGLE_SERVICE_ACCOUNT_JSON`).
-- [src/auth/google-auth.ts](./src/auth/google-auth.ts): Google Cloud Service Account JWT client authentication.
-- [src/tools/drive.tool.ts](./src/tools/drive.tool.ts): `search_drive_files` - Queries Google Drive folder hierarchies and files.
-- [src/tools/sheets.tool.ts](./src/tools/sheets.tool.ts): `create_spreadsheet` - Generates multi-sheet tabular workbooks for AppSheet ingestion.
-- [src/tools/docs.tool.ts](./src/tools/docs.tool.ts): `create_document` - Creates formatted Google Docs from technical specs.
-- [README.md](./README.md): Developer architecture, credentials, and tool reference.
+- **Self-Contained Dual Transport**: Bundles `dist/bin.cjs` (Stdio) and `dist/index.cjs` (Fastify Streamable HTTP on `:8080`) via `tsup` (`noExternal`).
+- **1NF Tabular Modeling**: Spreadsheets synthesized via `create_spreadsheet` follow strict 1NF tabular modeling (frozen header row 1, no merged cells) for AppSheet and analytics compatibility.
 
-## Operational Guardrails
+## Navigation Table
 
-- MUST NOT print debug logs to `stdout`; route all logging to `process.stderr`.
-- Service Account credentials must be resolved dynamically and never committed to version control.
-- Google Sheets generation must follow 1NF tabular modeling rules (frozen row 1, no merged cells).
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Developer architecture, credentials, and tool reference. |
+| **Cfg** | **Launcher & Manifest** | [`scripts/launcher.cjs`](./scripts/launcher.cjs), [`mcp.json`](./mcp.json), [`tsup.config.ts`](./tsup.config.ts) | Sovereign `.env` cascade launcher, Agent Plugins 1.0.0 manifest, and `tsup` config. |
+| **Src** | **Transport & Auth** | [`src/bin.ts`](./src/bin.ts), [`src/index.ts`](./src/index.ts), [`src/config.ts`](./src/config.ts), [`src/auth/google-auth.ts`](./src/auth/google-auth.ts) | Stdio/HTTP entrypoints, Zod config, and Google Service Account JWT auth. |
+| **Src** | **Workspace Tools** | [`src/tools/drive.tool.ts`](./src/tools/drive.tool.ts), [`src/tools/sheets.tool.ts`](./src/tools/sheets.tool.ts), [`src/tools/docs.tool.ts`](./src/tools/docs.tool.ts) | `search_drive_files`, `create_spreadsheet`, and `create_document` handlers. |
+
+## Operational & Security Guardrails
+
+- **Stdio Stream Purity**: Route all diagnostic logs to `process.stderr`; never write debug output to `process.stdout`.
+- **Credential Hygiene**: Resolve `GOOGLE_SERVICE_ACCOUNT_JSON` or OAuth tokens dynamically via Infisical or local env; never commit credentials.
+- **Strict Validation**: Validate all incoming tool parameters with strict Zod schemas.
 
 ## Required Skills
 
-- **`gwork-drive-operator`**: Active when searching and organizing Google Drive folders and files.
-- **`gwork-sheets-architect`**: Active when generating structured spreadsheets for AppSheet databases.
-- **`gwork-docs-architect`**: Active when publishing formatted technical specifications into Google Docs.
+- **Google Workspace**: `gwork-drive-operator`, `gwork-sheets-architect`, `gwork-docs-architect`, `gwork-cli-operator`.

@@ -11,7 +11,11 @@ This directory houses the root umbrella package release script for `@tupynambalu
 
 | File | Purpose | Invoked By |
 | :--- | :--- | :--- |
-| [`publish-root.cjs`](./publish-root.cjs) | Idempotently publishes the root umbrella package `@tupynambalucas-dev/agent-mesh` to GitHub Packages (`npm.pkg.github.com`), gracefully treating `409 Conflict` (`E409`) as a successful no-op when the version already exists. | `pnpm run packages:publish` in [`package.json`](../package.json) and [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) |
+| [`audit-token-budget.mts`](./audit-token-budget.mts) | Audits always-on token budgets (`<= 3,500`), skill description caps, and line caps. | `pnpm run plugins:audit-tokens` in [`package.json`](../package.json) |
+| [`build-plugins.mts`](./build-plugins.mts) | Compiles multi-harness Claude Code plugin outputs into `dist-plugins/`. | `pnpm run plugins:build` in [`package.json`](../package.json) |
+| [`install-pack.mts`](./install-pack.mts) | Installs preset packs locally via atomic physical copy (zero symlinks). | `pnpm run mesh:install` in [`package.json`](../package.json) |
+| [`mesh-use.mts`](./mesh-use.mts) | Updates `org/.agents/plugins.json` pack filters (`include_only`/`exclude`). | `pnpm run mesh:use` in [`package.json`](../package.json) |
+| [`publish-root.mts`](./publish-root.mts) | Idempotently publishes the root umbrella package `@tupynambalucas-dev/agent-mesh` to GitHub Packages (`npm.pkg.github.com`), gracefully treating `409 Conflict` (`E409`) as a successful no-op when the version already exists. | `pnpm run packages:publish` in [`package.json`](../package.json) and [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) |
 
 ---
 
@@ -26,9 +30,9 @@ Package publication across the `agent-mesh` monorepo executes in two determinist
    Publishes all workspace packages (`plugins/packages/*`, `mcp/servers/*`, `mcp/core/*`) to `https://npm.pkg.github.com` using the registries configured in [`pnpm-workspace.yaml`](../pnpm-workspace.yaml).
 2. **Root Umbrella Package Publication**:
    ```bash
-   node ./scripts/publish-root.cjs
+   node ./scripts/publish-root.mts
    ```
-   Because `pnpm -r publish` skips the root workspace manifest when publishing sub-packages, `publish-root.cjs` executes `pnpm publish --access public --no-git-checks --report-summary` at the repository root so `@tupynambalucas-dev/agent-mesh` (bundling `plugins/packages/`, `mcp/`, `presets/`, and `.claude-plugin/`) is published alongside the sub-packages.
+   Because `pnpm -r publish` skips the root workspace manifest when publishing sub-packages, `publish-root.mts` executes `pnpm publish --access public --no-git-checks --report-summary` at the repository root so `@tupynambalucas-dev/agent-mesh` (bundling `plugins/packages/`, `mcp/`, `presets/`, and `.claude-plugin/`) is published alongside the sub-packages.
 
 ---
 

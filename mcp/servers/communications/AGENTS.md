@@ -1,14 +1,11 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="subsystem-rules" />
-  <system-instruction>
-    AGENT: You are operating in the mcp-communications server package (Layer 3). Read "../../AGENTS.md" before editing.
-  </system-instruction>
+  <parent src="../../../AGENTS.md" type="global-rules" />
+  <parent src="../../AGENTS.md" type="bounded-context-rules" />
 </context-hierarchy>
 
-# MCP Server: `@tupynambalucas-dev/mcp-communications` (`tupynambalucas.dev`)
+# Communications Edge Notifications MCP Server Agent Context Router (`@tupynambalucas-dev/mcp-communications`)
 
-Stateless MCP server (`dist/bin.cjs`) exposing Discord REST API v10 channel/RBAC/webhook management and Edge Notifications Worker dispatch tools for `tupynambalucas.dev`.
-
+Layer-3 context router for `@tupynambalucas-dev/mcp-communications`, the stateless Stdio MCP server (`dist/bin.cjs`) for the `tupynambalucas.dev` Edge Notifications Worker (`https://notify.tupynambalucas.dev`).
 
 ## Verification Commands (Commands-First)
 
@@ -17,8 +14,26 @@ pnpm --filter @tupynambalucas-dev/mcp-communications build
 pnpm --filter @tupynambalucas-dev/mcp-communications typecheck
 ```
 
-## Guardrails
+## Architectural Boundaries & Ubiquitous Language
 
-- Never log or return plaintext `DISCORD_BOT_TOKEN` or `NOTIFICATIONS_API_KEY`.
-- Always enforce `allowed_mentions: { parse: [] }` when executing Discord webhooks.
-- Never require a persistent WebSocket Gateway or Docker daemon; keep all operations 100% stateless REST via native `fetch`.
+- **Shared Kernel Consumer**: Inlines `@tupynambalucas-dev/mcp-core-communications` (`createRestClient`, `redactSecrets`, Zod schemas) into `dist/bin.cjs` via `tsup`.
+- **Single-Responsibility Edge Client**: Exposes `notifications_health`, `notifications_dispatch_alert`, and `notifications_dispatch_app_change` over stateless native `fetch`; Discord guild control-plane operations belong exclusively in `@tupynambalucas-dev/mcp-discord`.
+- **Zero-Leakage Drift Pointers**: `notifications_dispatch_app_change` dispatches metadata/drift pointers only — never plaintext secrets or credential payloads.
+
+## Navigation Table
+
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Tool overview, environment variables, and build commands. |
+| **Src** | **Stdio Entrypoint** | [`src/bin.ts`](./src/bin.ts) | MCP server registration and Edge Notifications Worker REST tool handlers. |
+| **Cfg** | **Build Config** | [`tsup.config.ts`](./tsup.config.ts), [`package.json`](./package.json) | `tsup` self-contained `dist/bin.cjs` bundling configuration. |
+
+## Operational & Security Guardrails
+
+- **Secret Hygiene**: Never log or return plaintext `NOTIFICATIONS_API_KEY` or bearer headers; route all errors through `redactSecrets()`.
+- **Stateless REST Only**: Never require a persistent WebSocket Gateway or Docker daemon; keep all operations 100% stateless REST via native `fetch`.
+- **Stdio Stream Purity**: Route all diagnostic logs to `process.stderr`; never write non-protocol data to `process.stdout`.
+
+## Required Skills
+
+- **Communications**: `edge-notifications-operator`.
