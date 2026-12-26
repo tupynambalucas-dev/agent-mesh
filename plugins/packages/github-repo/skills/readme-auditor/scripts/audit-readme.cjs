@@ -65,17 +65,27 @@ function main() {
       process.exit(1);
     }
     const readmes = collectSiblingReadmes(dir);
+    const rootReadme = path.join(dir, 'README.md');
+    const rootContent = fs.existsSync(rootReadme) ? fs.readFileSync(rootReadme, 'utf8') : '';
     let failed = 0;
+    const unindexed = [];
     for (const f of readmes) {
+      const rel = path.relative(dir, f).replace(/\\/g, '/');
       const errs = auditFile(f);
       if (errs.length) {
-        console.error(`[FAIL] ${path.relative(dir, f)}: ${errs.join('; ')}`);
+        console.error(`[FAIL] ${rel}: ${errs.join('; ')}`);
         failed++;
       } else {
-        console.log(`[OK]   ${path.relative(dir, f)}`);
+        console.log(`[OK]   ${rel}`);
+      }
+      if (rootContent && rel !== 'README.md' && !rootContent.includes(rel)) {
+        unindexed.push(rel);
       }
     }
-    console.log(`\nSummary: audited=${readmes.length} failed=${failed}`);
+    if (unindexed.length) {
+      console.log(`[WARN] Child READMEs not linked in root README.md: ${unindexed.join(', ')}`);
+    }
+    console.log(`\nSummary: audited=${readmes.length} failed=${failed} unindexed=${unindexed.length}`);
     process.exit(failed > 0 ? 1 : 0);
   }
 

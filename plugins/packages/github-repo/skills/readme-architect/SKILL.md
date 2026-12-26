@@ -11,7 +11,7 @@ Scaffolds and standardizes `README.md` files across Layer 1 (Root), Layer 2 (Sub
 1. **Canonical H1**: `# <Title> (\`<identifier>\`)` matching `package.json` `"name"` or `<org>/<repo>`, followed by a 1-2 sentence executive summary.
 2. **Numbered Sections**: Top-level `##` sections MUST be sequentially numbered (`## 1. ...`, `## 2. ...`) and separated by `---`.
 3. **Recursive Navigation**: Link every child subsystem/package `README.md` and `AGENTS.md` using verified relative paths (`./`, `../`).
-4. **AGENTS-README Co-existence**: Every Layer 1-3 `AGENTS.md` requires a sibling `README.md`; never create boilerplate `README.md` at Layer 4+.
+4. **AGENTS-README Co-existence & L1 vs. L3 Separation**: Every Layer 1-3 `AGENTS.md` requires a sibling `README.md`; never create boilerplate `README.md` at Layer 4+. Keep responsibilities disjoint: `AGENTS.md` is the lean L1 operational cache for AI agents (exact commands, non-inferable invariants, pointers), while `README.md` is the Layer-3 human & just-in-time reference (architecture diagrams, onboarding, configuration tables, examples).
 
 ## 2. Archetype Selection
 Read [references/archetypes.md](./references/archetypes.md) to load the exact section layout for:
