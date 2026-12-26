@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-admin",
+  "version": "1.0.0",
+  "description": "Google Cloud Identity Free & Admin Console governance: Groups Administrator (zero DWD), OUs, security groups, and directory sync.",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "google-admin",
+    "cloud-identity",
+    "groups",
+    "directory",
+    "rbac",
+    "zero-dwd"
+  ]
+}
