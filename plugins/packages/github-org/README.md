@@ -25,7 +25,7 @@ Enterprise Antigravity and Claude Code domain plugin for GitHub organization adm
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, SSH commit signing standards, branch protection rulesets, secret scanning hygiene, and Autonomous Domain Mandate.
+- [rules/github-org.md](./rules/github-org.md): Active domain rules, SSH commit signing standards, branch protection rulesets, secret scanning hygiene, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-github-org` across standalone, umbrella, and monorepo installations.
 - [skills/github-org-operator/SKILL.md](./skills/github-org-operator/SKILL.md): Organization RBAC, team management, and repository provisioning.
 - [skills/github-ruleset-operator/SKILL.md](./skills/github-ruleset-operator/SKILL.md): Branch protection rulesets and tag policies.
@@ -52,7 +52,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 
 ## 5. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -65,7 +65,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {

@@ -26,7 +26,7 @@ Enterprise Antigravity and Claude Code domain plugin for dynamic multi-mode Play
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, multi-mode standards (extension pairing vs headless), snapshot navigation, settle timeouts, and Autonomous Domain Mandate.
+- [rules/web.md](./rules/web.md): Active domain rules, multi-mode standards (extension pairing vs headless), snapshot navigation, settle timeouts, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher managing dynamic Playwright modes and Firecrawl execution.
 - [skills/browser-operator/SKILL.md](./skills/browser-operator/SKILL.md): Playwright browser automation procedures.
 - [skills/browser-auditor/SKILL.md](./skills/browser-auditor/SKILL.md): Non-intrusive desktop pairing procedures.
@@ -56,7 +56,7 @@ The plugin dynamically configures Playwright based on environment variables load
 
 ## 5. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -69,7 +69,7 @@ The plugin dynamically configures Playwright based on environment variables load
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {

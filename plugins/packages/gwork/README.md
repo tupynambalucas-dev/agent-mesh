@@ -23,7 +23,7 @@ Enterprise Antigravity and Claude Code domain plugin for Google Workspace automa
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/AGENTS.md](./rules/AGENTS.md): Active domain rules, service account credential hygiene, 1NF Sheets modeling standards, Drive hierarchies, Docs typography, and Autonomous Domain Mandate.
+- [rules/gwork.md](./rules/gwork.md): Active domain rules, service account credential hygiene, 1NF Sheets modeling standards, Drive hierarchies, Docs typography, and Autonomous Domain Mandate.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-gwork` across standalone, umbrella, and monorepo installations.
 - [skills/gwork-drive-operator/SKILL.md](./skills/gwork-drive-operator/SKILL.md): Google Drive folder taxonomy and lifecycle operations.
 - [skills/gwork-sheets-architect/SKILL.md](./skills/gwork-sheets-architect/SKILL.md): Google Sheets relational database synthesis for AppSheet.
@@ -48,7 +48,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 
 ## 5. Usage & Activation
 
-### Antigravity (`agy`) — External Repositories (Umbrella Package)
+### Antigravity (`agy`) â€” External Repositories (Umbrella Package)
 
 ```json
 {
@@ -61,7 +61,7 @@ The underlying MCP servers consumed by this plugin require the following environ
 }
 ```
 
-### Antigravity (`agy`) — Meta-Repository Root (`org`)
+### Antigravity (`agy`) â€” Meta-Repository Root (`org`)
 
 ```json
 {
