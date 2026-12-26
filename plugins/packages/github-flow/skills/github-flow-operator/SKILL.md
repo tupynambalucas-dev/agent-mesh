@@ -22,28 +22,26 @@ Activate this skill when:
 
 ## 2. Operational Workflows
 
-### Workflow A: Preparing and Creating a Conventional Commit
-1. Verify working directory status:
+### Workflow A: Atomic Conventional Commits
+1. Stage changes by logical concern (avoid monolithic commits mixing schema, code, tests, and docs):
    ```bash
-   git status
+   git status && git add <files-for-one-concern>
    ```
-2. Validate commit message against [Conventional Commits](./references/conventional-commits.md):
-   - Format: `<type>(<scope>): <description>`
-   - Constraint: Zero emojis, imperative verb, under 72 chars.
-3. Commit with cryptographic SSH signing:
+2. Commit with SSH signing per [Conventional Commits](./references/conventional-commits.md) (`<type>(<scope>): <description>`, `<= 72` chars, zero emojis):
    ```bash
    git commit -S -m "<type>(<scope>): <description>"
    ```
 
-### Workflow B: Opening, Merging & Cleaning Up a Pull Request via GitHub CLI
-1. Push branch to remote:
-   ```bash
+### Workflow B: Opening, Merging & Cleaning Up a Pull Request
+1. Push branch and open PR using a PowerShell-safe single-quoted here-string (`--body-file -`) or org template (`feature.md`, `bugfix.md`, `governance.md`, `release.md`; see [Stacked PRs & PR Hygiene](./references/stacked-prs.md)):
+   ```powershell
    git push -u origin <branch-name>
+   @'
+   ## Summary
+   ...
+   '@ | gh pr create --base main --title "<type>(<scope>): <description>" --body-file -
    ```
-2. Create PR targeting `main`:
-   ```bash
-   gh pr create --base main --title "<type>(<scope>): <description>"
-   ```
+   *(Never pass markdown backticks inside PowerShell double-quoted `--body "..."`.)*
 3. Monitor PR status and merge with remote branch deletion:
    ```bash
    gh pr checks
@@ -92,6 +90,9 @@ Follow the [Release Engineering Standard](./references/release-engineering.md). 
 ### Workflow E: Hotfix on a Shipped Line
 1. Fix on `main` first (`fix/<slug>` PR) and release the next PATCH when `main` is releasable.
 2. Only when an older line must be patched: `git switch -c release/<major>.<minor> vX.Y.Z`, `git cherry-pick -x <sha>`, tag the PATCH on that branch.
+
+### Workflow F: Stacked Pull Requests (`gh stack`)
+For multi-layer changes (> ~400 lines or distinct reviewable layers), stack PRs with `gh extension install github/gh-stack` (`gh stack init`, `gh stack add`, `gh stack submit`, `gh stack sync`, `gh stack merge`). See [Stacked PRs & PR Hygiene](./references/stacked-prs.md).
 ---
 
 ## 3. Best Practices
