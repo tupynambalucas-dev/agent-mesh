@@ -1,15 +1,11 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="bounded-context-rules" />
   <parent src="../../../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the @tupynambalucas-dev/mcp-firecrawl package context. If you have not read the parent mcp/AGENTS.md and root AGENTS.md in this session, read them first.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="bounded-context-rules" />
 </context-hierarchy>
 
-# Firecrawl MCP Server Agent Context (`@tupynambalucas-dev/mcp-firecrawl`)
+# Firecrawl MCP Server Agent Context Router (`@tupynambalucas-dev/mcp-firecrawl`)
 
-This bounded context encapsulates the in-house Model Context Protocol server providing deep web scraping, domain mapping, and crawl automation via Firecrawl.
-
+Layer-3 context router for `@tupynambalucas-dev/mcp-firecrawl`, the self-contained dual-transport MCP server providing web scraping, crawling, domain mapping, search, and structured extraction via Firecrawl.
 
 ## Verification Commands (Commands-First)
 
@@ -18,29 +14,27 @@ pnpm --filter @tupynambalucas-dev/mcp-firecrawl build
 pnpm --filter @tupynambalucas-dev/mcp-firecrawl typecheck
 ```
 
-## Directory Layout
+## Architectural Boundaries & Ubiquitous Language
 
-- [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign MCP launcher (`bin: mcp-firecrawl`) loading `.env` in cascade and executing `dist/bin.cjs` or routing to the Cortex Gateway.
-- [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio server configuration targeting `./scripts/launcher.cjs`.
-- [tsup.config.ts](./tsup.config.ts): Declarative `tsup` configuration bundling all dependencies (`noExternal`) into `dist/bin.cjs` and `dist/index.cjs`.
-- [src/bin.ts](./src/bin.ts): Stdio transport entrypoint executing the MCP server over standard input/output.
-- [src/index.ts](./src/index.ts): Fastify Streamable HTTP transport entrypoint serving `/mcp` on port `8080`.
-- [src/config.ts](./src/config.ts): Configuration and environment validation via Zod (`FIRECRAWL_API_KEY`).
-- [src/tools/scrape.tool.ts](./src/tools/scrape.tool.ts): `scrape` - Single URL markdown and HTML extractor.
-- [src/tools/crawl.tool.ts](./src/tools/crawl.tool.ts): `crawl` - Recursive subpage crawler.
-- [src/tools/search.tool.ts](./src/tools/search.tool.ts): `search` - Live web search with markdown page synthesis.
-- [src/tools/map.tool.ts](./src/tools/map.tool.ts): `map` - Domain sitemap and URL exploration.
-- [src/tools/extract.tool.ts](./src/tools/extract.tool.ts): `extract` - Structured schema-driven data extractor.
-- [src/tools/batch-scrape.tool.ts](./src/tools/batch-scrape.tool.ts): `batch_scrape` - Multi-URL parallel scraping.
-- [README.md](./README.md): Developer architecture, transport, and tools reference.
+- **Self-Contained Dual Transport**: Bundles `dist/bin.cjs` (Stdio) and `dist/index.cjs` (Fastify Streamable HTTP serving `/mcp` on `:8080`) via `tsup` (`noExternal`).
+- **Token-Efficient Scraping**: Defaults to `onlyMainContent: true` across scraping tools to strip navigation chrome and reduce downstream context bloat.
 
-## Operational Guardrails
+## Navigation Table
 
-- MUST route all logging to `process.stderr`. Never output debug information to `process.stdout`.
-- MUST enable `onlyMainContent: true` by default in scraping tools to strip headers and reduce token footprint.
-- MUST validate all incoming parameters with strict Zod schemas before issuing API calls.
+| Layer | Structural Unit | Documentation / Source | Responsibility |
+| :---: | :--- | :--- | :--- |
+| **3** | **Package Docs** | [`README.md`](./README.md) | Developer architecture, transport modes, and tool catalog. |
+| **Cfg** | **Launcher & Manifest** | [`scripts/launcher.cjs`](./scripts/launcher.cjs), [`mcp.json`](./mcp.json), [`tsup.config.ts`](./tsup.config.ts) | Sovereign `.env` cascade launcher, Agent Plugins 1.0.0 manifest, and `tsup` config. |
+| **Src** | **Transport Entrypoints** | [`src/bin.ts`](./src/bin.ts), [`src/index.ts`](./src/index.ts), [`src/config.ts`](./src/config.ts) | Stdio entrypoint, Fastify HTTP entrypoint (`:8080`), and Zod `FIRECRAWL_API_KEY` config. |
+| **Src** | **Extraction Tools** | [`src/tools/scrape.tool.ts`](./src/tools/scrape.tool.ts), [`src/tools/batch-scrape.tool.ts`](./src/tools/batch-scrape.tool.ts), [`src/tools/extract.tool.ts`](./src/tools/extract.tool.ts) | `scrape`, `batch_scrape`, and schema-driven `extract` handlers. |
+| **Src** | **Discovery Tools** | [`src/tools/crawl.tool.ts`](./src/tools/crawl.tool.ts), [`src/tools/search.tool.ts`](./src/tools/search.tool.ts), [`src/tools/map.tool.ts`](./src/tools/map.tool.ts) | `crawl`, `search`, and `map` handlers. |
+
+## Operational & Security Guardrails
+
+- **Stdio Stream Purity**: Route all logging to `process.stderr`; never write debug output to `process.stdout`.
+- **Main-Content Default**: Preserve `onlyMainContent: true` by default in scraping tools to protect agent token budgets.
+- **Strict Validation**: Validate all incoming tool parameters via Zod schemas before issuing Firecrawl API requests; never log `FIRECRAWL_API_KEY`.
 
 ## Required Skills
 
-- **`web-deep-researcher`**: Active when performing deep web crawling, site mapping, and research.
-- **`web-extractor`**: Active when scraping individual URLs into markdown format.
+- **Research & Web**: `web-deep-researcher`, `web-extractor`.
