@@ -1,4 +1,4 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 .pnpm-store/
 
@@ -29,3 +29,6 @@ pnpm-debug.log*
 # Agent Plans & Local References (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/
 .agents/references/
+
+# Local CLI Caches
+.cloudflare/
