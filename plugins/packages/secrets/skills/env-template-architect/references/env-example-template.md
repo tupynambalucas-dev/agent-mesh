@@ -15,6 +15,9 @@
 !.dev.vars.*.example
 *.pem
 *.key
+
+# Local CLI Caches
+.cloudflare/
 ```
 
 ## Enterprise `.env.example` Skeleton
