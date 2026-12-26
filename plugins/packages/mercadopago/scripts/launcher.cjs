@@ -32,7 +32,8 @@ const ENV_CANDIDATES = [
   path.resolve(process.cwd(), '..', '.env'),
   path.resolve(__dirname, '..', '.env'),
   path.resolve(__dirname, '..', '..', '..', '.env'),
-  path.resolve(__dirname, '..', '..', '..', '..', '.env')
+  path.resolve(__dirname, '..', '..', '..', '..', '.env'),
+  path.resolve(__dirname, '..', '..', '..', '..', '..', '.env')
 ];
 
 const INITIAL_ENV_TOKEN = (process.env.MERCADOPAGO_ACCESS_TOKEN || '').trim();
@@ -87,7 +88,7 @@ function resolveRuntimeConfig() {
 
 const OFFLINE_MERCADOPAGO_TOOLS = [
   {
-    name: 'search-documentation',
+    name: 'search_documentation',
     description: 'Search Mercado Pago Developers official documentation in pt, es, or en.',
     inputSchema: {
       type: 'object',
@@ -127,7 +128,7 @@ const OFFLINE_MERCADOPAGO_TOOLS = [
     }
   },
   {
-    name: 'notifications_history_diagnostics',
+    name: 'notifications_history',
     description: 'Diagnose webhook notification delivery history and failure reports.',
     inputSchema: { type: 'object', properties: {} }
   },
