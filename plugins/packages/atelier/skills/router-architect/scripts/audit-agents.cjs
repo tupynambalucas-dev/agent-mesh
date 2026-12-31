@@ -90,6 +90,7 @@ function discoverGitRepos(baseDir) {
     if (fs.existsSync(path.join(dir, '.git'))) {
       const rel = path.relative(baseDir, dir).replace(/\\/g, '/') || path.basename(baseDir);
       repos.push({ name: rel, root: dir });
+      if (path.basename(dir) === 'external') return;
     }
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!e.isDirectory() || IGNORE_DIRS.has(e.name) || e.name === 'upstream') continue;
