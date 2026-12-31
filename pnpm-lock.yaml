@@ -52,6 +52,9 @@ catalogs:
     playwright:
       specifier: ^1.51.0
       version: 1.66.1
+    ws:
+      specifier: ^8.22.1
+      version: 8.23.4
   shared:
     dotenv:
       specifier: ^16.4.7
@@ -654,6 +657,15 @@ importers:
         version: 6.0.3
 
   plugins/packages/meta: {}
+
+  plugins/packages/personas:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   plugins/packages/profile:
     devDependencies:
