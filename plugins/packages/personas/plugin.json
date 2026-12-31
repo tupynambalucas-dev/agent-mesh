@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "personas",
+  "version": "1.0.0",
+  "description": "Custom conversational personas, primary chat concierge, specialist sparring agents, and stylometric persona authoring.",
+  "author": {
+    "name": "Tupynamba Lucas Development Team",
+    "url": "https://tupynambalucas.dev"
+  },
+  "homepage": "https://docs.tupynambalucas.dev",
+  "repository": "https://github.com/tupynambalucas-dev/agent-mesh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "personas",
+    "custom-agents",
+    "chat",
+    "tone-of-voice",
+    "stylometry",
+    "antigravity"
+  ]
+}

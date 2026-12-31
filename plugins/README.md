@@ -33,6 +33,7 @@ Each domain plugin in `plugins/packages/*` is a self-contained unit bundling:
 | [packages/secrets/](./packages/secrets/README.md) | `@tupynambalucas-dev/plugin-secrets` | `infisical-vault-operator`<br>`secret-rotation-operator` | `infisical` (`mcp-infisical`) | Universal Auth identity, zero plaintext leakage, env isolation. |
 | [packages/web/](./packages/web/README.md) | `@tupynambalucas-dev/plugin-web` | `browser-operator`<br>`browser-auditor`<br>`web-extractor` | `playwright` (`mcp-playwright`)<br>`firecrawl` (`mcp-firecrawl`) | Dynamic browser modes (extension vs headless), ARIA snapshotting. |
 | [packages/profile/](./packages/profile/README.md) | `@tupynambalucas-dev/plugin-profile` | `developer-profile-architect`<br>`developer-advancement-strategist`<br>`linkedin-profile-architect`<br>`linkedin-job-operator`<br>`linkedin-application-auditor`<br>`linkedin-outreach-operator` | `linkedin` (`mcp-linkedin`) | Dual-presence cohesion, GitHub profile README architecture, resume isolation, and LinkedIn Easy Apply gating. |
+| [packages/personas/](./packages/personas/README.md) | `@tupynambalucas-dev/plugin-personas` | `persona-architect` *(+7 bundled custom agents in `agents/`)* | *(none)* | Primary chat concierge, specialist sparring personas, PII-safe chat export stylometry, and custom agent validation. |
 
 ---
 
