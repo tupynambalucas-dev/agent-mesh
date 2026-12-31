@@ -92,7 +92,7 @@ function discoverGitRepos(baseDir) {
       repos.push({ name: rel, root: dir });
     }
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (!e.isDirectory() || IGNORE_DIRS.has(e.name)) continue;
+      if (!e.isDirectory() || IGNORE_DIRS.has(e.name) || e.name === 'upstream') continue;
       walk(path.join(dir, e.name), depth + 1);
     }
   };
@@ -107,7 +107,7 @@ function walkRepoFiles(dir, repoRoot, acc, nestedRoots) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) {
       const norm = full.replace(/\\/g, '/');
-      if (full !== repoRoot && nestedRoots.has(norm)) continue;
+      if (full !== repoRoot && (nestedRoots.has(norm) || fs.existsSync(path.join(full, '.git')))) continue;
       walkRepoFiles(full, repoRoot, acc, nestedRoots);
     } else {
       acc.push(full);
