@@ -1,4 +1,4 @@
-# Agent Plugins Specification (agent-plugins.org v1.0.0)
+# Agent Plugins Specification (agent-plugins.org v1.1.0)
 
 Open, vendor-neutral standard for packaging portable AI agent plugins across major industry clients (Antigravity, Claude Code, Cursor, GitHub Copilot, OpenAI ChatGPT, VS Code).
 
@@ -16,8 +16,10 @@ Key principle: Extensions are packaged once and consumed seamlessly by any compl
 
 ```text
 <plugin-slug>/
-├── plugin.json         # Required: Portable plugin manifest
-├── mcp.json            # Optional: Model Context Protocol declarations
+├── plugin.json         # Required: Portable plugin manifest (1.1.0 $schema)
+├── mcp.json            # Optional: Model Context Protocol client bindings (1.1.0 $schema)
+├── hooks.json          # Optional: Portable lifecycle hooks (1.1.0 $schema)
+├── agents/             # Optional: Auto-discovered custom agents & personas (<name>.md)
 ├── skills/             # Optional: Standard Agent Skills directory
 │   └── <skill-name>/
 │       ├── SKILL.md    # YAML frontmatter + instructions
@@ -30,7 +32,7 @@ Key principle: Extensions are packaged once and consumed seamlessly by any compl
 
 ## 3. Manifest Specification (`plugin.json`)
 
-The root `plugin.json` uses a closed schema validated against `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`.
+The root `plugin.json` uses a closed schema validated against `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`. Any accompanying `mcp.json` and `hooks.json` MUST declare the matching `1.1.0` schema URL (`mcp.schema.json` and `hooks.schema.json`). Never declare an `agents` field inside `plugin.json` — agents are auto-discovered from `agents/*.md`.
 
 ### Required Fields
 - **`$schema`**: Schema URI reference.

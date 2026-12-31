@@ -27,16 +27,22 @@
       "defaultEnabled": false,
       "plugins": ["profile"]
     },
-    "preset-all": {
-      "description": "Complete organizational meta-pack combining all 18 plugins across all 5 domain packs.",
+    "preset-personas": {
+      "description": "Custom conversational personas, primary chat concierge, specialist sparring agents, and stylometric persona authoring.",
       "defaultEnabled": false,
-      "includes": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile"],
+      "plugins": ["personas"]
+    },
+    "preset-all": {
+      "description": "Complete organizational meta-pack combining all domain plugins across all packs.",
+      "defaultEnabled": false,
+      "includes": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile", "preset-personas"],
       "plugins": [
         "atelier", "secrets", "research",
         "github-flow", "github-repo", "github-actions", "github-releases", "github-org",
         "cloudflare", "gcp", "google-admin", "hostinger", "mercadopago", "identity",
         "appsheet", "gwork", "web", "docusaurus",
-        "profile"
+        "profile",
+        "personas"
       ]
     }
   }

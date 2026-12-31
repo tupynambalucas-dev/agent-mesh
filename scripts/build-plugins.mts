@@ -24,7 +24,7 @@ const repoRoot = path.resolve(import.meta.dirname, '..');
 const packagesDir = path.join(repoRoot, 'plugins', 'packages');
 const outRoot = path.join(repoRoot, 'dist-plugins');
 
-const OPT_IN_PLUGINS = new Set<string>(['cloudflare', 'appsheet', 'gwork', 'profile']);
+const OPT_IN_PLUGINS = new Set<string>(['cloudflare', 'appsheet', 'gwork', 'profile', 'personas']);
 
 function copyRecursive(src: string, dst: string): void {
   if (!fs.existsSync(src)) return;
@@ -32,7 +32,7 @@ function copyRecursive(src: string, dst: string): void {
   if (stat.isDirectory()) {
     fs.mkdirSync(dst, { recursive: true });
     for (const entry of fs.readdirSync(src)) {
-      if (entry === 'node_modules' || entry === '.turbo') continue;
+      if (entry === 'node_modules' || entry === '.turbo' || entry === 'active-default-persona.md') continue;
       copyRecursive(path.join(src, entry), path.join(dst, entry));
     }
   } else {
@@ -72,7 +72,7 @@ for (const plugin of fs.readdirSync(packagesDir).sort()) {
   const description = rootPlugin.description || pkgJson.description || `Enterprise ${name} plugin.`;
 
   writeJson(path.join(dstDir, 'plugin.json'), {
-    $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+    $schema: 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json',
     name,
     version,
     description,
@@ -111,7 +111,7 @@ for (const plugin of fs.readdirSync(packagesDir).sort()) {
       };
     }
     writeJson(path.join(dstDir, 'mcp.json'), {
-      $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+      $schema: 'https://agent-plugins.org/schemas/1.1.0/mcp.schema.json',
       mcpServers: specServers,
     });
   }
@@ -124,7 +124,7 @@ for (const plugin of fs.readdirSync(packagesDir).sort()) {
     writeJson(path.join(dstDir, 'hooks', 'hooks.json'), claudeHooks);
   }
 
-  for (const sub of ['rules', 'skills', 'scripts', 'README.md']) {
+  for (const sub of ['agents', 'rules', 'skills', 'scripts', 'README.md']) {
     copyRecursive(path.join(srcDir, sub), path.join(dstDir, sub));
   }
 

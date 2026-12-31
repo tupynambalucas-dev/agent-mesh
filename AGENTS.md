@@ -17,7 +17,7 @@ pnpm typecheck
 - **Repository Slug**: `tupynambalucas-dev/agent-mesh` (public umbrella package `@tupynambalucas-dev/agent-mesh`).
 - **Workspace Orchestrator**: [`package.json`](./package.json), [`pnpm-workspace.yaml`](./pnpm-workspace.yaml), and [`turbo.json`](./turbo.json).
 - **Catalog Dependencies**: Consume dependencies strictly via pnpm catalogs (`catalog:`, `catalog:shared`, `catalog:mcp-stack`) in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml).
-- **Subsystem Partitioning**: `mcp/` isolates executable servers (`servers/*`) and non-executable shared cores (`core/*`); `plugins/` houses 22 multi-harness domain plugins; `scripts/` owns build/audit/release automation; `references/` owns Diataxis documentation.
+- **Subsystem Partitioning**: `mcp/` isolates executable servers (`servers/*`) and non-executable shared cores (`core/*`); `plugins/` houses 23 multi-harness domain plugins; `scripts/` owns build/audit/release automation; `references/` owns Diataxis documentation.
 
 ## Bounded Context Navigation
 
@@ -25,7 +25,7 @@ pnpm typecheck
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Monorepo Root (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Umbrella package (`@tupynambalucas-dev/agent-mesh`), catalogs, and Turbo pipelines. |
 | **2** | **MCP Subsystem (`mcp/`)** | [`mcp/AGENTS.md`](./mcp/AGENTS.md) | [`mcp/README.md`](./mcp/README.md) | Self-contained dual-transport MCP servers (`servers/*`) and shared cores (`core/*`). |
-| **2** | **Domain Plugins (`plugins/`)** | [`plugins/AGENTS.md`](./plugins/AGENTS.md) | [`plugins/README.md`](./plugins/README.md) | 22 multi-harness domain plugins, atomic skills, conditional rules, and launchers. |
+| **2** | **Domain Plugins (`plugins/`)** | [`plugins/AGENTS.md`](./plugins/AGENTS.md) | [`plugins/README.md`](./plugins/README.md) | 23 multi-harness domain plugins, atomic skills, conditional rules, custom agents, and launchers. |
 | **2** | **Orchestration Scripts (`scripts/`)** | [`scripts/AGENTS.md`](./scripts/AGENTS.md) | [`scripts/README.md`](./scripts/README.md) | Token audit, multi-harness plugin compiler, pack installer, and root publisher. |
 | **2** | **Documentation Hub (`references/`)** | [`references/AGENTS.md`](./references/AGENTS.md) | [`references/README.md`](./references/README.md) | Diataxis documentation (`tutorials/`, `how-to-guides/`, `reference/`, `explanation/`). |
 

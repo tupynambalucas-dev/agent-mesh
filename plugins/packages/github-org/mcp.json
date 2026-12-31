@@ -1,9 +1,14 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
   "mcpServers": {
     "github-org": {
       "type": "stdio",
       "command": "node",
-      "args": ["./scripts/launcher.cjs", "github-governance", "--scope=org"]
+      "args": [
+        "./scripts/launcher.cjs",
+        "github-governance",
+        "--scope=org"
+      ]
     }
   }
 }

@@ -48,12 +48,20 @@
       "dependencies": ["profile"]
     },
     {
+      "name": "preset-personas",
+      "description": "Custom conversational personas, primary chat concierge, specialist sparring agents, and persona authoring pack.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/personas",
+      "dependencies": ["personas"]
+    },
+    {
       "name": "preset-all",
-      "description": "Complete organizational meta-pack installing all 16 plugins across all 5 domain packs.",
+      "description": "Complete organizational meta-pack installing all domain packs.",
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/atelier",
-      "dependencies": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile"]
+      "dependencies": ["preset-core", "preset-github", "preset-cloud", "preset-workspace", "preset-profile", "preset-personas"]
     },
     {
       "name": "github-org",
@@ -178,6 +186,13 @@
       "version": "1.0.0",
       "defaultEnabled": false,
       "source": "./plugins/packages/google-admin"
+    },
+    {
+      "name": "personas",
+      "description": "Custom conversational personas, primary chat concierge, specialist sparring agents, and stylometric persona authoring.",
+      "version": "1.0.0",
+      "defaultEnabled": false,
+      "source": "./plugins/packages/personas"
     }
   ]
 }

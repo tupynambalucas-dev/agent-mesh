@@ -1,11 +1,12 @@
 # Multi-Harness Manifest & Presets Reference
 
 ## 1. Cross-Harness File Placement Matrix
-| Component | Agent Plugins 1.0.0 | Google Antigravity | Claude Code |
+| Component | Agent Plugins 1.1.0 | Google Antigravity | Claude Code |
 | :--- | :--- | :--- | :--- |
-| Manifest | `plugin.json` (`$schema: https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`) | `.antigravity-plugin/plugin.json` (supports `"disabled": true`) | `.claude-plugin/plugin.json` (`userConfig`, `dependencies`) |
-| MCP Config | `mcp.json` (`$schema: .../mcp.schema.json`, explicit `type`) | `mcp_config.json` (`variables` per server) | `.mcp.json` (`${CLAUDE_PLUGIN_ROOT}`) |
-| Hooks | Reverse-namespace outside core 1.0.0 | Root `hooks.json` (`./scripts/...`, no `${PLUGIN_ROOT}`) | `hooks/hooks.json` (`${CLAUDE_PLUGIN_ROOT}`) |
+| Manifest | `plugin.json` (`$schema: https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`) | `.antigravity-plugin/plugin.json` (supports `"disabled": true`) | `.claude-plugin/plugin.json` (`userConfig`, `dependencies`) |
+| MCP Config | `mcp.json` (`$schema: .../1.1.0/mcp.schema.json`, explicit `type`) | `mcp_config.json` (`variables` per server) | `.mcp.json` (`${CLAUDE_PLUGIN_ROOT}`) |
+| Hooks | Root `hooks.json` (`$schema: .../1.1.0/hooks.schema.json`, `hooks` map, `${PLUGIN_ROOT}` in `args`) | Root `hooks.json` (native or 1.1.0 portable) | `hooks/hooks.json` (`${CLAUDE_PLUGIN_ROOT}`) |
+| Agents | Auto-discovered `agents/<name>.md` (never declared in `plugin.json`) | `agents/<name>.md` (`mainAgent`, `subagent`, `excludeDefaultComponents`) | `agents/<name>.md` |
 | Rules | `rules/<plugin>.md` | `rules/<plugin>.md` (`trigger: glob\|model_decision`; `AGENTS.md` only in `atelier`) | `.claude/rules/<plugin>.md` (`paths:` array) |
 
 ## 2. Four Installation & Activation Channels

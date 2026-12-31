@@ -4,7 +4,7 @@
 
 # Domain Plugins Subsystem Agent Context Router
 
-Layer-2 context router for all 22 Antigravity and Claude Code domain plugins in `plugins/packages/*`. Individual plugins are governed here and by their conditional `rules/<plugin>.md` files (no per-plugin `AGENTS.md`).
+Layer-2 context router for all 23 Antigravity and Claude Code domain plugins in `plugins/packages/*`. Individual plugins are governed here and by their conditional `rules/<plugin>.md` files (no per-plugin `AGENTS.md`).
 
 ## Verification Commands (Commands-First)
 
@@ -41,6 +41,7 @@ pnpm plugins:build
 | [`packages/identity/`](./packages/identity/) | `@tupynambalucas-dev/plugin-identity` | [`rules/identity.md`](./packages/identity/rules/identity.md) | [`README.md`](./packages/identity/README.md) | [`plugin.json`](./packages/identity/plugin.json) |
 | [`packages/mercadopago/`](./packages/mercadopago/) | `@tupynambalucas-dev/plugin-mercadopago` | [`rules/mercadopago.md`](./packages/mercadopago/rules/mercadopago.md) | [`README.md`](./packages/mercadopago/README.md) | [`plugin.json`](./packages/mercadopago/plugin.json) |
 | [`packages/meta/`](./packages/meta/) | `@tupynambalucas-dev/plugin-meta` | [`rules/meta.md`](./packages/meta/rules/meta.md) | [`README.md`](./packages/meta/README.md) | [`plugin.json`](./packages/meta/plugin.json) |
+| [`packages/personas/`](./packages/personas/) | `@tupynambalucas-dev/plugin-personas` | [`rules/personas.md`](./packages/personas/rules/personas.md) | [`README.md`](./packages/personas/README.md) | [`plugin.json`](./packages/personas/plugin.json) |
 | [`packages/profile/`](./packages/profile/) | `@tupynambalucas-dev/plugin-profile` | [`rules/profile.md`](./packages/profile/rules/profile.md) | [`README.md`](./packages/profile/README.md) | [`plugin.json`](./packages/profile/plugin.json) |
 | [`packages/research/`](./packages/research/) | `@tupynambalucas-dev/plugin-research` | [`rules/research.md`](./packages/research/rules/research.md) | [`README.md`](./packages/research/README.md) | [`plugin.json`](./packages/research/plugin.json) |
 | [`packages/secrets/`](./packages/secrets/) | `@tupynambalucas-dev/plugin-secrets` | [`rules/secrets.md`](./packages/secrets/rules/secrets.md) | [`README.md`](./packages/secrets/README.md) | [`plugin.json`](./packages/secrets/plugin.json) |

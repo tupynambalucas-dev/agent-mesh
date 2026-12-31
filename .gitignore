@@ -32,3 +32,7 @@ pnpm-debug.log*
 
 # Local CLI Caches
 .cloudflare/
+
+# Raw Personal Persona Exports & Active Local Default Persona Override
+personas/raw/
+plugins/packages/personas/rules/active-default-persona.md

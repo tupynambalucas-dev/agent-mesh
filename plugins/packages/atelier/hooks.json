@@ -1,14 +1,10 @@
 {
-  "enforce-atelier-governance": {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "PreToolUse": [
       {
-        "matcher": "write_file|write_to_file|edit_file|replace_file_content|multi_replace_file_content",
-        "hooks": [
-          {
-            "command": "node ./scripts/hooks/enforce-governance.cjs",
-            "timeout": 5
-          }
-        ]
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/hooks/enforce-governance.cjs"]
       }
     ]
   }

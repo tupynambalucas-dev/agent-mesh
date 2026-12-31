@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "gcp",
   "version": "1.0.0",
   "description": "Google Cloud Platform DDD hierarchy, group-based IAM auditing, OpenTofu IaC, hybrid Remote MCPs, and gcloud CLI Identity Pre-Flight.",
