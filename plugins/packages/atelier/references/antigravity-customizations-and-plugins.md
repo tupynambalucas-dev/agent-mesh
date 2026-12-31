@@ -14,6 +14,8 @@ plugins/<plugin_name>/
 ├── mcp_config.json     # Optional: Native Antigravity MCP servers
 ├── mcp.json            # Optional: Cross-vendor Agent Plugins 1.0.0 MCP servers
 ├── hooks.json          # Optional: Native lifecycle hooks
+├── agents/             # Optional: Custom agents & personas (mainAgent / subagent)
+│   └── <agent_name>.md
 ├── rules/              # Optional: Workspace rules (AGENTS.md recommended)
 │   └── AGENTS.md
 └── skills/             # Optional: Modular agent skills

@@ -1,20 +1,16 @@
 {
-  "enforce-research-mandate": {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "SessionStart": [
       {
-        "command": "node ./scripts/hooks/session-start.cjs",
-        "timeout": 5
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/hooks/session-start.cjs"]
       }
     ],
     "PreToolUse": [
       {
-        "matcher": "search_web|read_url_content|scrape|research_firecrawl_scrape",
-        "hooks": [
-          {
-            "command": "node ./scripts/hooks/pre-tool-use.cjs",
-            "timeout": 5
-          }
-        ]
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/hooks/pre-tool-use.cjs"]
       }
     ]
   }

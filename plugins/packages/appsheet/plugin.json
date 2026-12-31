@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "appsheet",
   "version": "1.0.0",
   "description": "Enterprise AppSheet application development: relational schema modeling, REST API v2 operations, UI architecture, and headless Playwright automation.",

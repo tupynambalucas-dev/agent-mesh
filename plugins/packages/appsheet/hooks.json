@@ -1,14 +1,10 @@
 {
-  "enforce-appsheet-invariants": {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mutate_records|appsheet_mutate_records",
-        "hooks": [
-          {
-            "command": "node ./scripts/hooks/enforce-appsheet-mutation.cjs",
-            "timeout": 5
-          }
-        ]
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/hooks/enforce-appsheet-mutation.cjs"]
       }
     ]
   }

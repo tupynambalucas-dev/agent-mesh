@@ -1,14 +1,21 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
   "mcpServers": {
     "context7": {
       "type": "stdio",
       "command": "node",
-      "args": ["./scripts/launcher.cjs", "context7"]
+      "args": [
+        "./scripts/launcher.cjs",
+        "context7"
+      ]
     },
     "firecrawl": {
       "type": "stdio",
       "command": "node",
-      "args": ["./scripts/launcher.cjs", "firecrawl"]
+      "args": [
+        "./scripts/launcher.cjs",
+        "firecrawl"
+      ]
     }
   }
 }

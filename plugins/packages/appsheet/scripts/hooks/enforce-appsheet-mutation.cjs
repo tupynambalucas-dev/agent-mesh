@@ -18,9 +18,10 @@ function main() {
       return;
     }
 
-    const toolName = payload.toolCall?.name || '';
+    const isPortable = Boolean(payload.hook_event_name || payload.tool_name);
+    const toolName = payload.toolCall?.name || payload.tool_name || '';
     if (toolName === 'mutate_records' || toolName === 'appsheet_mutate_records') {
-      const args = payload.toolCall?.args || {};
+      const args = payload.toolCall?.args || payload.tool_input || {};
       const action = args.Action || args.action || '';
       const rows = args.Rows || args.rows || [];
 
@@ -29,7 +30,7 @@ function main() {
           const hasKey = Object.keys(row).some(k => /(^id$|id$)/i.test(k));
           if (!hasKey) {
             process.stdout.write(JSON.stringify({
-              decision: 'ask',
+              decision: isPortable ? 'deny' : 'ask',
               reason: 'AppSheet Domain Invariant: Mutating records without a deterministic primary key (<Entity>Id or Id) risks duplicate insertion.'
             }));
             return;

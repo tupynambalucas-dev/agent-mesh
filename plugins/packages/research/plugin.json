@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "research",
   "version": "1.0.0",
   "description": "Enterprise autonomous technical research plugin utilizing Context7 for live official API/SDK documentation and Firecrawl for deep web exploration.",

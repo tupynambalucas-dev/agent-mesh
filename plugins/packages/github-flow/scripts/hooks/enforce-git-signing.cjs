@@ -26,9 +26,11 @@ function main() {
       return;
     }
 
-    const toolName = payload.toolCall?.name || '';
+    const isPortable = Boolean(payload.hook_event_name || payload.tool_name);
+    const toolName = payload.toolCall?.name || payload.tool_name || '';
     if (toolName === 'run_command') {
-      const cmd = payload.toolCall?.args?.CommandLine || '';
+      const args = payload.toolCall?.args || payload.tool_input || {};
+      const cmd = args.CommandLine || args.command || '';
 
       // 1. Direct pushes to main or master
       if (/git\s+push\s+(?:--\S+\s+)*(?:origin\s+)?\b(main|master)\b/.test(cmd)) {
@@ -43,7 +45,7 @@ function main() {
       if (/git\s+commit\b/.test(cmd)) {
         if (!/(-S|--gpg-sign)\b/.test(cmd)) {
           process.stdout.write(JSON.stringify({
-            decision: 'ask',
+            decision: isPortable ? 'deny' : 'ask',
             reason: 'Cryptographic Signature Invariant: All git commits must be signed with -S (e.g. git commit -S -m "...").'
           }));
           return;
@@ -82,14 +84,14 @@ function main() {
       // 6. Release Engineering: pushing version tags and mutating releases require human confirmation
       if (/git\s+push\b[^\n]*(?:\bv\d+\.\d+\.\d+\S*|--tags\b)/.test(cmd)) {
         process.stdout.write(JSON.stringify({
-          decision: 'ask',
+          decision: isPortable ? 'deny' : 'ask',
           reason: 'Release Confirmation Gate: pushing a version tag triggers production publication. Confirm version, commit range, and changelog first.'
         }));
         return;
       }
       if (/gh\s+release\s+(?:create|edit|delete|upload)\b/.test(cmd)) {
         process.stdout.write(JSON.stringify({
-          decision: 'ask',
+          decision: isPortable ? 'deny' : 'ask',
           reason: 'Release Confirmation Gate: creating, editing, deleting, or uploading to a GitHub Release is production-impacting. Confirm before proceeding.'
         }));
         return;

@@ -1,14 +1,10 @@
 {
-  "enforce-profile-safety-gates": {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "PreToolUse": [
       {
-        "matcher": "submit_easy_apply|get_easy_apply_form|connect_with_person|send_message|reply_to_conversation|call_mcp_tool",
-        "hooks": [
-          {
-            "command": "node ./scripts/hooks/confirm-application-submission.cjs",
-            "timeout": 5
-          }
-        ]
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/hooks/confirm-application-submission.cjs"]
       }
     ]
   }

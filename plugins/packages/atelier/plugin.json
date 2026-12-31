@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "atelier",
   "version": "1.0.0",
   "description": "Authoritative AI Agent Atelier for crafting context routers, architectural plans, modular skills, lifecycle hooks, rules, and plugin manifests.",

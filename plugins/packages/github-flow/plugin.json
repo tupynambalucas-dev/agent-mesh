@@ -1,5 +1,5 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "github-flow",
   "version": "1.1.0",
   "description": "Developer Git workflow automation, Single-Branch GitHub Flow, Conventional Commits, cryptographic SSH commit signing, and Pull Request lifecycle orchestration.",

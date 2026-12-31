@@ -7,20 +7,21 @@ description: "Authors multi-harness lifecycle hooks (root hooks.json for Antigra
 
 Specification for designing, authoring, and auditing lifecycle hooks across Google Antigravity and Claude Code.
 
-## 1. Multi-Harness Placement Invariant
+## 1. Multi-Harness Placement Invariant (Agent Plugins 1.1.0)
 
-- **Source & Antigravity (`plugins/packages/<plugin>/hooks.json`)**: MUST live at the plugin root using relative paths (`./scripts/...`, no `${PLUGIN_ROOT}`). Native Antigravity loaders ignore `hooks/hooks.json`.
+- **Portable `hooks.json` (`plugins/packages/<plugin>/hooks.json`)**: MUST live at the plugin root declaring `"$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json"` with top-level `"hooks": { ... }` (`command` + `args` using `${PLUGIN_ROOT}/scripts/...`, `snake_case` stdin/stdout, empty stdout for no-opinion).
+- **Dual-Mode Hook Scripts (`.cjs`)**: Scripts SHOULD accept both portable 1.1.0 `snake_case` (`hook_event_name`, `tool_name`, `tool_input`) and native Antigravity `camelCase` (`toolCall.name`, `toolCall.args`), emitting `additional_context` / `decision: allow|deny` in 1.1.0 mode.
 - **Claude Code (`dist-plugins/<plugin>/hooks/hooks.json`)**: Compiled automatically by `scripts/build-plugins.mts` with `${CLAUDE_PLUGIN_ROOT}` variable expansion.
 
 ## 2. Events & Schema
 
-| Event | Firing Trigger | Matcher | Structure |
-| :--- | :--- | :--- | :--- |
-| `SessionStart` | Session initialization | None | Flat handler list |
-| `PreToolUse` | Before tool call (non-zero blocks) | Tool name regex | Grouped (`matcher` + `hooks`) |
-| `PostToolUse` | After tool call | Tool name regex | Grouped (`matcher` + `hooks`) |
-| `PreInvocation` / `PostInvocation` | Around model turn | None | Flat handler list |
-| `Stop` | Session termination | None | Flat handler list |
+| Event | Firing Trigger | 1.1.0 Portable Output (`stdout`, exit `0`) |
+| :--- | :--- | :--- |
+| `SessionStart` | Session initialization | `{"additional_context": "..."}` |
+| `UserPromptSubmit` | Before user prompt reaches model | `{"additional_context": "..."}` or `{"decision": "deny", "reason": "..."}` |
+| `PreToolUse` | Before any tool executes | `{"decision": "allow"}` or `{"decision": "deny", "reason": "..."}` |
+| `PostToolUse` | After a tool completes | `{"additional_context": "..."}` |
+| `Stop` | On normal turn completion | `{"decision": "continue", "reason": "..."}` |
 
 ## 3. Guardrails & Token Hygiene
 
