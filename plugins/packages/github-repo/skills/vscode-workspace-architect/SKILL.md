@@ -33,7 +33,7 @@ Whenever a new sovereign repository is created, renamed, moved, or archived insi
   - In `org/tupynambalucas-dev.code-workspace`, keep `ecosystem/` and `user/` OUT of `files.exclude` (browsable on demand) and IN `search.exclude` (`"ecosystem/**": true`, `"user/**": true`) while excluding `"user/ssh": true` from Explorer.
   - In focused workspaces (`ecosystem`, `user`), exclude mounted child container directories (`"commercial": true`, `"internal": true`, `"clients": true` in `ecosystem`; `"profile": true`, `"academic-lab": true` in `user`) from `files.exclude` to prevent duplicate Explorer trees.
 - **External Mirror & Build Artifact Exclusions**:
-  - Always exclude `**/node_modules`, `**/.pnpm-store`, `**/.git`, `**/dist`, `**/.turbo`, `**/.next`, `**/.wrangler`, `**/.docusaurus`, and cloned external reference mirror trees (`external/microsoft/**`, `external/tools/**`) from both `search.exclude` and `files.watcherExclude`, keeping `external/*.{md,yaml,json}` searchable.
+  - Always exclude `**/node_modules`, `**/.pnpm-store`, `**/.git`, `**/dist`, `**/.turbo`, `**/.next`, `**/.wrangler`, `**/.docusaurus`, and cloned external reference mirror trees (`external/mirrors/**`) from both `search.exclude` and `files.watcherExclude`, keeping `external/*.{md,yaml,json}` searchable.
 - **Remote-WSL & Cross-OS Tasks**:
   - Include `"ms-vscode-remote.remote-wsl"` in `extensions.recommendations`.
   - Preserve `"version": "2.0.0"` with `shell` or `process` tasks providing both `"windows"` and `"linux"` definitions where platform launchers differ (`wt.exe` vs `agy`), using `${workspaceFolder:<Root Name>}`.
