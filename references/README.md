@@ -32,6 +32,7 @@ Task-focused runbooks and recipes to accomplish specific operational goals:
 - [Pairing Desktop Browsers with Playwright MCP](./how-to-guides/pairing-desktop-browser-with-playwright.md): Connecting to active developer browser sessions via CDP or extension bridge.
 - [Configuring Sovereign Launcher & Cluster Gateway Routing](./how-to-guides/configuring-smart-gateway-local-failover.md): Routing between local self-contained `dist/bin.cjs` bundles and the Kubernetes Envoy AgentGateway.
 - [Selecting Antigravity Models & Reasoning Effort](./how-to-guides/selecting-antigravity-models-and-reasoning-effort.md): Decision matrix, effort tiers, and concrete repository workload scenarios across the meta-repo.
+- [Configuring Antigravity Remote Control, Shared Servers & Multi-Device Access](./how-to-guides/configuring-antigravity-remote-control-and-servers.md): Operational recipes for custom Remote Control hostnames, local (`agy server`, `agy --hub`) vs. cloud (`--remote-agent`) servers, SSH tunneling, Android/iOS mobile pairing, and cross-computer access.
 
 ### 2.3 Technical Reference (Information-Oriented)
 Declarative specifications, catalogs, schemas, and matrices:
@@ -41,6 +42,7 @@ Declarative specifications, catalogs, schemas, and matrices:
 - [MCP Server Catalog](./reference/mcp-server-catalog.md): Technical breakdown of all 9 self-contained MCP servers (`dist/bin.cjs` + `scripts/launcher.cjs`) and 1 shared core library.
 - [GitHub App Permissions Matrix](./reference/github-app-permissions-matrix.md): Permission scopes, token lifecycles, and Infisical project mappings.
 - [Antigravity Models & Reasoning Reference](./reference/antigravity-models-and-reasoning-reference.md): Definitive catalog of Gemini 4, Claude 5.5, and Orchestrator models, context windows, CLI flags, dual quota pools, and thinking tiers.
+- [Antigravity Remote Control, Shared Servers & Connectivity Reference](./reference/antigravity-remote-control-and-shared-servers-reference.md): Technical specification for Remote Control interactive vs. headless daemon modes, `cliRemoteControlHostname` vs. `remoteControlHostname`, shared local CLI servers, `agy --hub`, cloud Remote Agents, Connect over SSH, and Antigravity Mobile.
 
 ### 2.4 Architecture Explanation (Understanding-Oriented)
 Deep architectural context, design tradeoffs, and system mechanics:
