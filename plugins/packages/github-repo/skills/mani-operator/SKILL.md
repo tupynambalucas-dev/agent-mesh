@@ -8,7 +8,7 @@ description: "Operates multi-repository workspaces via mani.yaml, 2-stage bootst
 Orchestrates sovereign multi-repository workspaces declaratively with `mani` (`>= 0.36.0` from `alajmo/mani`).
 
 ## 1. Critical Invariants
-1. **`sync_gitignore: false`**: Always set `sync_gitignore: false` at the top level of every `mani.yaml` (including `upstream/mani.yaml`). Never pass `--sync-gitignore` on the CLI, which would overwrite custom `!user/*` rules in `org/.gitignore`.
+1. **`sync_gitignore: false`**: Always set `sync_gitignore: false` at the top level of every `mani.yaml` (including `external/mani.yaml`). Never pass `--sync-gitignore` on the CLI, which would overwrite custom `!user/*` rules in `org/.gitignore`.
 2. **Search Indexing Pair**: Pair `mani.yaml` with `.ignore` and `.rgignore` negations (`!<repo>/`, `!<repo>/**`) so IDE search and `@` mentions work while keeping meta-repo Git status clean.
 3. **No Git Submodules**: Manage sovereign repositories via `mani`, never `160000` gitlinks. Verify with `mani run audit-mani`.
 4. **Strict Sync vs. Pull Separation**:
@@ -22,7 +22,7 @@ Orchestrates sovereign multi-repository workspaces declaratively with `mani` (`>
 - Update existing clones after remote PRs/releases/Dependabot: `mani run fetch && mani run pull`
 - Audit schema, `sync_gitignore: false`, parity, and zero `160000` gitlinks: `mani run audit-mani`
 - Batch status / dirty / overview: `mani run status` / `mani run dirty` / `mani run overview`
-- Read-only upstream references (from `org/` root, no `cd`): `mani run upstream-sync` / `mani run upstream-setup` / `mani run upstream-update` / `mani run upstream-overview`
+- Read-only external reference mirrors (`tupynambalucas-dev/external`, from `org/` root, no `cd`): `mani run external-sync` / `mani run external-setup` / `mani run external-update` / `mani run external-overview` / `mani run external-audit`
 - Ad-hoc command: `mani exec --tags core "<cmd>"`
 - Validate manifest: `mani check` / `mani list projects` / `mani describe projects`
 - **Safe Post-Merge Cleanup (Zero Data Loss)**:

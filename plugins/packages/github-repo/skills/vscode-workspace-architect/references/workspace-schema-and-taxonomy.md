@@ -30,7 +30,7 @@ Grounded in official VS Code Multi-Root Workspaces documentation (`https://code.
 3. **`files.exclude` vs. `search.exclude`**:
    - In `org/`, keep `ecosystem/` and `user/` visible in Explorer (NOT in `files.exclude`) and filter them in `search.exclude` (`"ecosystem/**": true`, `"user/**": true`) so `Ctrl+P` and `Ctrl+Shift+F` stay fast and Core-focused.
    - In focused workspaces (`ecosystem/`, `user/`), exclude mounted parent container directories (`commercial`, `internal`, `clients`, `profile`, `academic-lab`) in `files.exclude` to avoid duplicate trees.
-4. **`files.watcherExclude`**: Always exclude `**/.git/objects/**`, `**/.git/subtree-cache/**`, `**/node_modules/**`, `**/.pnpm-store/**`, `**/dist/**`, `**/.turbo/**`, `**/.next/**`, `**/.wrangler/**`, `**/.docusaurus/**`, and upstream mirrors (`**/upstream/tools/**`, `**/upstream/wsl/**`, `**/upstream/terminal/**`).
+4. **`files.watcherExclude`**: Always exclude `**/.git/objects/**`, `**/.git/subtree-cache/**`, `**/node_modules/**`, `**/.pnpm-store/**`, `**/dist/**`, `**/.turbo/**`, `**/.next/**`, `**/.wrangler/**`, `**/.docusaurus/**`, and cloned external reference mirrors (`external/microsoft/**`, `external/tools/**`).
 5. **`extensions.recommendations`**: Always include `"ms-vscode-remote.remote-wsl"` alongside core linters/formatters.
 6. **`tasks`**: Only `"type": "shell"` and `"type": "process"` tasks are valid inside `.code-workspace` (`"version": "2.0.0"`). Provide `"windows"` and `"linux"` overrides for cross-OS CLI launchers and scope variables with `${workspaceFolder:<exact folder name>}`.
 
