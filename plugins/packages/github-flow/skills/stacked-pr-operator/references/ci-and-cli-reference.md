@@ -20,9 +20,11 @@ gh extension upgrade stack
 | `gh stack rebase [--upstack\|--downstack]` | Run local SSH-signed cascading rebase (preferred over web Rebase stack). |
 | `gh stack push` | Safely force-push (`--force-with-lease`) rebased stack branches. |
 | `gh stack sync --prune` | Sync trunk, rebase remaining layers, and prune merged local branches. |
+| `gh stack link <pr1> <pr2> [...]` | Link existing PRs/branches into a native GitHub stack without local tracking (or `<stack-number> <new-pr>` to append). |
 | `gh stack modify` | Interactive TUI to reorder, fold, drop, insert, or rename layers. |
-| `gh stack merge` | Merge approved bottom-up PRs atomically. |
-| `gh stack up / down / top / bottom / trunk` | Navigate between stack layers. |
+| `gh stack unstack [<stack-number>]` | Dissolve unmerged PRs from a stack on GitHub and remove local tracking (`--local` for local-only). |
+| `gh stack merge [<stack\|pr>] --yes --squash` | Merge approved bottom-up PRs atomically (all-or-nothing). |
+| `gh stack checkout / up / down / top / bottom [--print-path]` | Navigate layers or print the owning Git worktree path without switching checkouts. |
 
 ---
 
