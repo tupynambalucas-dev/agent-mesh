@@ -71,4 +71,4 @@ Pre-fill GitHub's web PR creation form via compare URLs:
 https://github.com/<owner>/<repo>/compare/main...<branch>?quick_pull=1&template=feature.md&title=feat(scope):+Summary&labels=enhancement&assignees=<user>
 ```
 
-Supported parameters: `quick_pull=1`, `title`, `body`, `labels`, `milestone`, `assignees`, `projects`, `template` (resolves from `.github/PULL_REQUEST_TEMPLATE/`).
+Supported parameters: `quick_pull=1`, `title`, `body`, `labels`, `milestone`, `assignees`, `projects`, `template` (resolves from `.github/PULL_REQUEST_TEMPLATE/`, including `stacked.md` for stacked PRs).
