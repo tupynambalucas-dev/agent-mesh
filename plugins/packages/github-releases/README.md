@@ -45,12 +45,17 @@ plugins/packages/github-releases/
     │   ├── SKILL.md
     │   └── references/
     │       └── cliff-config-and-workflows.md
+    ├── distribution-release-operator/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── fanout-architecture.md
     ├── package-publish-operator/
     │   └── SKILL.md
     └── release-please-operator/
         ├── SKILL.md
         └── references/
-            └── manifest-and-workflows.md
+            ├── manifest-and-workflows.md
+            └── semver-2.0.0.md
 ```
 
 ---
