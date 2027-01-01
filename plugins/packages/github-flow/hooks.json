@@ -1,10 +1,16 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
-  "hooks": {
+  "github-flow-guard": {
+    "enabled": true,
     "PreToolUse": [
       {
-        "command": "node",
-        "args": ["${PLUGIN_ROOT}/scripts/hooks/enforce-git-signing.cjs"]
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/hooks/enforce-git-signing.cjs",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
