@@ -72,26 +72,26 @@ function main() {
         }
       }
 
-      // 5. Release Engineering: deleting or force-moving release tags is prohibited
+      // 5. Release Engineering: deleting or force-moving release tags requires explicit human confirmation
       if (/git\s+tag\s+(?:-\S+\s+)*(?:-d|--delete)\b/.test(cmd) && /\bv\d/.test(cmd)) {
         process.stdout.write(JSON.stringify({
-          decision: 'deny',
-          reason: 'Release Invariant: production tags are immutable. Roll forward with the next PATCH instead of deleting or moving a tag.'
+          decision: isPortable ? 'deny' : 'force_ask',
+          reason: 'Release Confirmation Gate: deleting a version tag is destructive. Prefer rolling forward unless performing an explicit Admin reset.'
         }));
         return;
       }
 
-      // 6. Release Engineering: pushing version tags and mutating releases require human confirmation
+      // 6. Release Engineering: pushing version tags and mutating releases require explicit human confirmation
       if (/git\s+push\b[^\n]*(?:\bv\d+\.\d+\.\d+\S*|--tags\b)/.test(cmd)) {
         process.stdout.write(JSON.stringify({
-          decision: isPortable ? 'deny' : 'ask',
+          decision: isPortable ? 'deny' : 'force_ask',
           reason: 'Release Confirmation Gate: pushing a version tag triggers production publication. Confirm version, commit range, and changelog first.'
         }));
         return;
       }
       if (/gh\s+release\s+(?:create|edit|delete|upload)\b/.test(cmd)) {
         process.stdout.write(JSON.stringify({
-          decision: isPortable ? 'deny' : 'ask',
+          decision: isPortable ? 'deny' : 'force_ask',
           reason: 'Release Confirmation Gate: creating, editing, deleting, or uploading to a GitHub Release is production-impacting. Confirm before proceeding.'
         }));
         return;
