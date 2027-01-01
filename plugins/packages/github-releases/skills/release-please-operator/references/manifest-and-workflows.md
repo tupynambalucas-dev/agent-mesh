@@ -82,3 +82,8 @@ When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Plea
   ]
 }
 ```
+
+## 5. Bootstrapping Strategy (`bootstrap-sha` vs. Empty Manifest `{}`)
+
+- **Clean First Release (`0.1.0` with full git history)**: Omit `bootstrap-sha` and commit an empty `.release-please-manifest.json` (`{}`). Release Please scans commit history from the repository's initial commit (up to `commit-search-depth`, default `500`), groups all historical conventional commits per workspace path, and opens the initial `0.1.0` Release PR with complete modular `CHANGELOG.md` files without rewriting any Git history.
+- **Migrating a Legacy Repo With Pre-Existing Releases**: Set `"bootstrap-sha": "<full-40-char-sha>"` (pointing to the last legacy release commit) plus existing versions in `.release-please-manifest.json`. Release Please stops scanning exclusively at `bootstrap-sha` so historical commits already documented in legacy changelogs are not duplicated. Once the first Release PR is merged, `bootstrap-sha` is permanently ignored and should be removed.
