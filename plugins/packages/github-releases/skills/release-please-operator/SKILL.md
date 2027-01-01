@@ -25,3 +25,4 @@ Orchestrates Google Release Please in Manifest Mode (`release-please-action@v5.0
 ## 3. References (Load on Demand)
 
 - [Manifest & Workflow Reference](./references/manifest-and-workflows.md): Canonical `release-please-config.json`, `.release-please-manifest.json`, workflow template, outputs (`releases_created`, `paths_released`), and recovery runbook.
+- [Semantic Versioning 2.0.0 Reference](./references/semver-2.0.0.md): Official SemVer 2.0.0 normative rules (1-11), `0.y.z` vs `1.0.0` production criteria, deprecation policy, and Conventional Commits bump matrix.
