@@ -1,6 +1,6 @@
 ---
 name: readme-architect
-description: "Authors and refactors enterprise README.md files using Archetypes A-D and recursive navigation."
+description: "Authors and refactors enterprise README.md and README.distribution.md files using Archetypes A-E and recursive navigation."
 ---
 
 # Enterprise README Architect (`readme-architect`)
@@ -19,3 +19,4 @@ Read [references/archetypes.md](./references/archetypes.md) to load the exact se
 - **Archetype B**: Monorepo, Product, or Service Root
 - **Archetype C**: Governance Repository (`.github`, `.github-private`)
 - **Archetype D**: Layer-2 Subsystem & Layer-3 Package
+- **Archetype E**: Thin Distribution Showcase (`README.distribution.md` synced 1:1 to public distribution repos such as `gh-*` extensions, strictly end-user usage with a pointer back to the monorepo development `README.md`)

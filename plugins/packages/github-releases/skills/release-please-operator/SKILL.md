@@ -5,7 +5,7 @@ description: "Configures Google Release Please Manifest Mode, reusable workflows
 
 # Release Please Manifest Operator (`release-please-operator`)
 
-Orchestrates Google Release Please in Manifest Mode (`release-please-action@v5.0.4`, `release-please@17.13.1`) for multi-workspace monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`), replacing legacy Changesets pipelines.
+Orchestrates Google Release Please in Manifest Mode (`release-please-action@v5.0.4`, `release-please@17.13.1`) for multi-workspace monorepos (`agent-mesh`, `foundation`, `platform`, `elo-organico`, `tupijara`), replacing legacy Changesets and `git-cliff` pipelines.
 
 ## 1. Core Invariants
 
@@ -13,6 +13,7 @@ Orchestrates Google Release Please in Manifest Mode (`release-please-action@v5.0
 2. **Required Workflow Permissions**: Calling `.github/workflows/release-please.yml` MUST declare `contents: write`, `issues: write` (required for `autorelease: pending` -> `autorelease: tagged` label transitions), and `pull-requests: write`, plus `workflow_dispatch:`.
 3. **Reusable Workflow & Overflow Guard**: Delegate to `tupynambalucas-dev/.github/.github/workflows/reusable-release-please.yml@main` with `cancel-in-progress: false`. Never delete `release-please--branches--main--release-notes` while any PR still carries `autorelease: pending`.
 4. **One Engine Only**: Never mix `@changesets/cli`, `.changeset/`, or `git-cliff` with Release Please in the same monorepo.
+5. **Selective GitHub Releases (`skip-github-release`)**: When a monorepo hosts a primary `/releases/latest` asset channel (such as WSL2 `DistributionInfo.json` in `foundation`) alongside independent workspaces or cross-repo extensions, set `"skip-github-release": true` on non-primary packages so their modular `CHANGELOG.md` and SemVer bumps never overwrite `/releases/latest`. Pair with `distribution-release-operator` for cross-repo fan-out.
 
 ## 2. Operational Workflow
 
