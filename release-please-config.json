@@ -1,7 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "group-pull-request-title-pattern": "chore(release): release main",
-  "pull-request-title-pattern": "chore(release): release ${component} ${version}",
   "changelog-sections": [
     { "type": "feat", "section": "Features", "hidden": false },
     { "type": "fix", "section": "Bug Fixes", "hidden": false },
@@ -18,7 +16,6 @@
   "include-commit-authors": true,
   "component-no-space": true,
   "sequential-calls": true,
-  "always-link-local": false,
   "make-latest": false,
   "packages": {
     ".": {
@@ -165,7 +162,10 @@
     }
   },
   "plugins": [
-    "node-workspace",
+    {
+      "type": "node-workspace",
+      "always-link-local": false
+    },
     "sentence-case"
   ]
 }
