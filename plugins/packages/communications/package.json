@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/plugin-communications",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Enterprise communications, Discord control-plane, and Edge Notifications plugin for tupynambalucas.dev.",
   "author": "Tupynamba Lucas Development Team <contact@tupynambalucas.dev>",
   "license": "Apache-2.0",
