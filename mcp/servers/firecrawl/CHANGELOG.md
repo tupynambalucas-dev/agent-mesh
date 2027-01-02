@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.5.0](https://github.com/tupynambalucas-dev/agent-mesh/compare/mcp-firecrawl-v1.4.0...mcp-firecrawl-v1.5.0) (2027-01-02)
+
+
+### Features
+
+* **atelier:** Add audit-agents.cjs and standardize agent-mesh routers ([#120](https://github.com/tupynambalucas-dev/agent-mesh/issues/120)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([d1a8b63](https://github.com/tupynambalucas-dev/agent-mesh/commit/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7))
+* **mcp:** Implement sovereign launchers and self-contained bundling ([#52](https://github.com/tupynambalucas-dev/agent-mesh/issues/52)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([320fab4](https://github.com/tupynambalucas-dev/agent-mesh/commit/320fab447dc1304caafc86973bca91682d17f528))
+* **mcp:** Migrate mcp-firecrawl to Firecrawl v2 API and modernize AGENTS.md and identity skills ([#117](https://github.com/tupynambalucas-dev/agent-mesh/issues/117)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([2f6e7b7](https://github.com/tupynambalucas-dev/agent-mesh/commit/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c))
+* **mcp:** Partition into mcp/servers and mcp/core with scoped github-org and github-flow servers ([#40](https://github.com/tupynambalucas-dev/agent-mesh/issues/40)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([42ed739](https://github.com/tupynambalucas-dev/agent-mesh/commit/42ed739c5220b663e50d95876f73470bd083dd84))
+* **mesh:** Modularize skills, cut always-on tokens 94%, add multi-harness build ([#90](https://github.com/tupynambalucas-dev/agent-mesh/issues/90)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([e19c7a0](https://github.com/tupynambalucas-dev/agent-mesh/commit/e19c7a0d91f6907b65ae166bc9e7de584a2fd6ba))
+* **profile:** Implement developer profile and career advancement plugin with linkedin mcp ([#64](https://github.com/tupynambalucas-dev/agent-mesh/issues/64)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([e3d6ac4](https://github.com/tupynambalucas-dev/agent-mesh/commit/e3d6ac424d6631466e3017d3b8dcb8df5b9febfe))
+* **release:** Support guardian tier and docusaurus changelog format ([#75](https://github.com/tupynambalucas-dev/agent-mesh/issues/75)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([c2a1d3e](https://github.com/tupynambalucas-dev/agent-mesh/commit/c2a1d3e0048b0eac5cfaba06b07612b4189610ef))
+
+
+### Bug Fixes
+
+* **mcp:** Persist minified self-contained bundles for git package distribution ([#53](https://github.com/tupynambalucas-dev/agent-mesh/issues/53)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([2e85aba](https://github.com/tupynambalucas-dev/agent-mesh/commit/2e85aba5247cf82ace4271829150249a254c0285))
+
+
+### Documentation
+
+* **changelog:** Standardize changelog author attribution and monorepo hierarchy ([#71](https://github.com/tupynambalucas-dev/agent-mesh/issues/71)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([986fa71](https://github.com/tupynambalucas-dev/agent-mesh/commit/986fa71917b301712ce160987a7b8724fb154670))
+* **mesh:** Align docs with umbrella package and sovereign launchers ([#55](https://github.com/tupynambalucas-dev/agent-mesh/issues/55)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([a33b2f6](https://github.com/tupynambalucas-dev/agent-mesh/commit/a33b2f6d71340b63e018d1023ba9006fa01d4194))
+* Standardize AGENTS.md context routers and sibling README.md files ([#142](https://github.com/tupynambalucas-dev/agent-mesh/issues/142)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([1f3ba24](https://github.com/tupynambalucas-dev/agent-mesh/commit/1f3ba24c5170821e77c047be4cbedbb981f700d0))
+
 ## [1.4.0](https://github.com/tupynambalucas-dev/agent-mesh/compare/mcp-firecrawl-v1.3.0...mcp-firecrawl-v1.4.0) (2027-01-01)
 
 
