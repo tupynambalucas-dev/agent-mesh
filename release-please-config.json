@@ -17,11 +17,15 @@
   ],
   "include-commit-authors": true,
   "component-no-space": true,
+  "sequential-calls": true,
+  "always-link-local": false,
+  "make-latest": false,
   "packages": {
     ".": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/agent-mesh",
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "make-latest": true
     },
     "plugins/packages/appsheet": {
       "release-type": "node",
@@ -161,6 +165,7 @@
     }
   },
   "plugins": [
-    "node-workspace"
+    "node-workspace",
+    "sentence-case"
   ]
 }
