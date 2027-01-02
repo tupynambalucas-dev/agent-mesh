@@ -50,15 +50,15 @@ When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Plea
 - **Recovery** if a merged Release PR aborts with `Bad pull request title` (caused by custom `group-pull-request-title-pattern` / `pull-request-title-pattern` missing `${branch}` / `${scope}`):
   ```bash
   # 1. Remove custom title patterns from release-please-config.json on main
-  # 2. Rename the merged Release PR to match the default grouped pattern
-  gh pr edit <pr-number> --repo tupynambalucas-dev/<repo> --title "chore(main): release"
+  # 2. Rename the merged Release PR to match the default grouped pattern (`chore: release ${branch}`)
+  gh pr edit <pr-number> --repo tupynambalucas-dev/<repo> --title "chore: release main"
   # 3. Re-run release-please.yml to publish tags/releases and transition to autorelease: tagged
   gh workflow run release-please.yml --repo tupynambalucas-dev/<repo>
   ```
 
 ## 4. Canonical `release-please-config.json`
 
-Omit `group-pull-request-title-pattern` and `pull-request-title-pattern` so Release Please uses its parser-safe defaults (`chore(${branch}): release` and `chore${scope}: release${component} ${version}`). Place `always-link-local: false` inside the `node-workspace` plugin object (never at the root level).
+Omit `group-pull-request-title-pattern` and `pull-request-title-pattern` so Release Please uses its parser-safe defaults (`chore: release ${branch}` per `src/manifest.ts` and `chore${scope}: release${component} ${version}`). Place `always-link-local: false` inside the `node-workspace` plugin object (never at the root level).
 
 ```json
 {

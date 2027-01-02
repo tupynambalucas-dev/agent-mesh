@@ -22,6 +22,14 @@ Activate this skill when:
 
 ## 2. Operational Workflows
 
+### Choosing the Right Workflow (Standard PR vs. Stacked PR vs. Worktree)
+
+| Scenario | Workflow | Commit & PR Title Contract (Release Please) |
+| :--- | :--- | :--- |
+| **Default (~85-90% of work)**: isolated fix, docs, chore, or focused feature (`<= ~400` lines) | **Standard GitHub Flow** (1 branch -> 1 PR -> `gh pr merge --squash --delete-branch`) | Atomic SSH-signed Conventional Commits (`git commit -S`); PR title MUST be `<type>(<scope>): <description>` (becomes the squashed commit on `main`). |
+| **Large multi-layer feature** (`> ~400` lines with dependent layers, e.g. core -> API -> docs) | **Stacked PRs** ([`stacked-pr-operator`](../stacked-pr-operator/SKILL.md): `gh stack`, local SSH-signed `gh stack rebase`, `gh stack merge --squash`) | Each stack layer PR is squashed individually onto `main` in bottom-up order; **every layer's PR title** MUST follow Conventional Commits so Release Please computes exact SemVer bumps and changelogs. |
+| **Parallel independent work** (urgent hotfix during dirty tree, or concurrent agents) | **Git Worktrees** ([`git-worktree-operator`](../git-worktree-operator/SKILL.md): `git worktree add`) | Same commit and PR title rules per independent branch; never mix commits across worktrees. |
+
 ### Workflow A: Atomic Conventional Commits
 1. Stage changes by logical concern (avoid monolithic commits mixing schema, code, tests, and docs):
    ```bash
