@@ -6,8 +6,8 @@ All commits across `tupynambalucas-dev` must strictly conform to Conventional Co
 
 ## 1. Commit Structure
 
-```
-<type>(<scope>): <description>
+```text
+<type>[optional (<scope>)][!]: <description>
 
 [optional body]
 
@@ -16,31 +16,41 @@ All commits across `tupynambalucas-dev` must strictly conform to Conventional Co
 
 ### Constraints
 - Zero emojis permitted in type, scope, subject, body, or footer.
-- The description must be in lowercase, imperative mood ("add", "fix", not "added", "fixes").
+- The description must be in `en-US`, lowercase, imperative mood ("add", "fix", not "added", "fixes").
 - Subject line must not end with a period.
-- Maximum subject line length: 72 characters.
+- Target subject line length: `<= 72` characters (`<= 100` hard max).
 
 ---
 
-## 2. Permitted Types
+## 2. Permitted Types & SemVer Impact (Release Please)
 
-| Type | Purpose | Example |
-| :--- | :--- | :--- |
-| `feat` | A new user-facing or agent capability | `feat(auth): add universal auth token renewal` |
-| `fix` | A bug fix | `fix(router): resolve timeout probe race condition` |
-| `docs` | Documentation only changes | `docs(readme): update mani workspace instructions` |
-| `style` | Formatting, missing semi-colons, no code logic change | `style(linter): format yaml indentation` |
-| `refactor` | Code change that neither fixes a bug nor adds a feature | `refactor(plugins): extract shared catalog deps` |
-| `perf` | Code change that improves performance | `perf(turborepo): cache build output artifacts` |
-| `test` | Adding missing tests or correcting existing tests | `test(mcp): add integration test for failover probe` |
-| `build` | Changes affecting build system or external dependencies | `build(deps): bump pnpm catalog version` |
-| `ci` | Changes to CI configuration files and scripts | `ci(workflows): add ssh signature verification check` |
-| `chore` | Other changes that don't modify src or test files | `chore(mani): update workspace orchestration manifest` |
-| `revert` | Reverts a previous commit | `revert(mcp): revert commit abc1234` |
+| Type | SemVer Bump | Purpose | Example |
+| :--- | :---: | :--- | :--- |
+| `feat` | `MINOR` | A new user-facing or agent capability | `feat(auth): add universal auth token renewal` |
+| `fix` | `PATCH` | A bug fix | `fix(router): resolve timeout probe race condition` |
+| `perf` | `PATCH` | Code change that improves performance | `perf(turborepo): cache build output artifacts` |
+| `docs` | None | Documentation only changes | `docs(readme): update mani workspace instructions` |
+| `style` | None | Formatting, missing semi-colons, no code logic change | `style(linter): format yaml indentation` |
+| `refactor` | None | Code change that neither fixes a bug nor adds a feature | `refactor(plugins): extract shared catalog deps` |
+| `test` | None | Adding missing tests or correcting existing tests | `test(mcp): add integration test for failover probe` |
+| `build` | None | Changes affecting build system or external dependencies | `build(deps): bump pnpm catalog version` |
+| `ci` | None | Changes to CI configuration files and scripts | `ci(workflows): add ssh signature verification check` |
+| `chore` | None | Other changes that don't modify src or test files | `chore(mani): update workspace orchestration manifest` |
+| `revert` | Varies | Reverts a previous commit | `revert(mcp): revert commit abc1234` |
 
 ---
 
-## 3. Cryptographic SSH Signature
+## 3. Breaking Changes (`MAJOR`) & Squash-Merge PR Titles
+
+- **Breaking Change (`!` or footer)**: Append `!` right before `:` and/or add a `BREAKING CHANGE:` footer to trigger a `MAJOR` SemVer bump in Release Please:
+  ```bash
+  git commit -S -m "feat(api)!: remove legacy v1 token endpoint" -m "BREAKING CHANGE: clients must migrate to /v2/tokens."
+  ```
+- **Squash-Merge PR Title Invariant**: When merging Pull Requests into `main` with `--squash`, the **PR title becomes the commit subject read by Release Please**. Always format PR titles strictly as `<type>(<scope>): <description>` (or with `!` for breaking changes).
+
+---
+
+## 4. Cryptographic SSH Signature
 
 All commits must include the `-S` flag:
 ```bash
