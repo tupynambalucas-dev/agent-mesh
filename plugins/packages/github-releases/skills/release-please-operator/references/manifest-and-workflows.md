@@ -14,12 +14,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release-please:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     uses: tupynambalucas-dev/.github/.github/workflows/reusable-release-please.yml@main
     secrets: inherit
 ```
@@ -45,14 +47,22 @@ When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Plea
   gh pr edit <pr-number> --repo tupynambalucas-dev/<repo> --remove-label "autorelease: pending"
   gh run rerun <run-id> --repo tupynambalucas-dev/<repo>
   ```
+- **Recovery** if a merged Release PR aborts with `Bad pull request title` (caused by custom `group-pull-request-title-pattern` / `pull-request-title-pattern` missing `${branch}` / `${scope}`):
+  ```bash
+  # 1. Remove custom title patterns from release-please-config.json on main
+  # 2. Rename the merged Release PR to match the default grouped pattern
+  gh pr edit <pr-number> --repo tupynambalucas-dev/<repo> --title "chore(main): release"
+  # 3. Re-run release-please.yml to publish tags/releases and transition to autorelease: tagged
+  gh workflow run release-please.yml --repo tupynambalucas-dev/<repo>
+  ```
 
 ## 4. Canonical `release-please-config.json`
+
+Omit `group-pull-request-title-pattern` and `pull-request-title-pattern` so Release Please uses its parser-safe defaults (`chore(${branch}): release` and `chore${scope}: release${component} ${version}`). Place `always-link-local: false` inside the `node-workspace` plugin object (never at the root level).
 
 ```json
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "group-pull-request-title-pattern": "chore(release): release main",
-  "pull-request-title-pattern": "chore(release): release ${component} ${version}",
   "changelog-sections": [
     { "type": "feat", "section": "Features", "hidden": false },
     { "type": "fix", "section": "Bug Fixes", "hidden": false },
@@ -68,17 +78,22 @@ When a monorepo Release PR body exceeds GitHub's 65,536-byte limit, Release Plea
   ],
   "include-commit-authors": true,
   "component-no-space": true,
+  "sequential-calls": true,
+  "make-latest": false,
   "packages": {
     ".": {
       "release-type": "node",
       "package-name": "@org/root",
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "make-latest": true
     }
   },
   "plugins": [
     {
-      "type": "node-workspace"
-    }
+      "type": "node-workspace",
+      "always-link-local": false
+    },
+    "sentence-case"
   ]
 }
 ```
