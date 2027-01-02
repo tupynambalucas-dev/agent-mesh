@@ -68,31 +68,14 @@ When operating across repositories in the `org` workspace:
    - `mani run fetch` + `mani run pull`: prunes deleted remote branches (`--prune`) and fast-forwards `main` (`--ff-only`) across all cloned repositories without losing local work.
 3. Work directly on sovereign feature branches (`feat/<slug>`, `fix/<slug>`) within each repository, merge with `--delete-branch`, then run `mani run fetch` + `mani run pull` and prune only confirmed-merged local branches.
 
-### Workflow D: Preparing and Cutting a Release
-Follow the [Release Engineering Standard](./references/release-engineering.md). Release from a signed tag on `main`; do not create a release branch unless maintaining an already-shipped line.
-1. Discover context and audit state:
-   ```bash
-   git fetch origin --tags && git switch main && git pull --ff-only
-   git status --short
-   gh run list --branch main --limit 3
-   gh release list --limit 5
-   git log "$(git describe --tags --abbrev=0)..HEAD" --oneline
-   ```
-2. Open the release PR (`chore/release-vX.Y.Z`, commit `chore(release): vX.Y.Z`) bumping version literals and `CHANGELOG.md`; merge it.
-3. Present the release summary and obtain explicit user confirmation, then tag and push:
-   ```bash
-   git tag -s -a vX.Y.Z -m "release: vX.Y.Z"
-   git tag -v vX.Y.Z
-   git push origin vX.Y.Z
-   ```
-4. Hand off to `github-actions-operator` Workflow C to monitor and verify the release pipeline.
+### Workflow D: Releases, Stacked PRs & Parallel Worktrees (Delegation)
+- **Automated Releases**: Delegate manifest releases and changelogs to `release-please-operator` (or `changelog-cliff-operator` for tag-driven repos). See [Release Engineering Standard](./references/release-engineering.md) for manual SemVer tag fallbacks.
+- **Stacked Pull Requests (`gh stack`)**: Delegate multi-layer dependent features (> ~400 lines), SSH-signed cascading rebases, and CI stack optimization (`github.event.pull_request.stack`) to [`stacked-pr-operator`](../stacked-pr-operator/SKILL.md).
+- **Parallel Branches (`git worktree`)**: Delegate concurrent independent branches, urgent hotfixes alongside dirty trees, and parallel agent work to [`git-worktree-operator`](../git-worktree-operator/SKILL.md).
 
 ### Workflow E: Hotfix on a Shipped Line
 1. Fix on `main` first (`fix/<slug>` PR) and release the next PATCH when `main` is releasable.
 2. Only when an older line must be patched: `git switch -c release/<major>.<minor> vX.Y.Z`, `git cherry-pick -x <sha>`, tag the PATCH on that branch.
-
-### Workflow F: Stacked Pull Requests (`gh stack`)
-For multi-layer changes (> ~400 lines or distinct reviewable layers), stack PRs with `gh extension install github/gh-stack` (`gh stack init`, `gh stack add`, `gh stack submit`, `gh stack sync`, `gh stack merge`). See [Stacked PRs & PR Hygiene](./references/stacked-prs.md).
 ---
 
 ## 3. Best Practices

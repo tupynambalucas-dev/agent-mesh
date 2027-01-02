@@ -16,6 +16,8 @@
     "github-flow",
     "conventional-commits",
     "ssh-signing",
-    "pull-requests"
+    "pull-requests",
+    "stacked-prs",
+    "worktrees"
   ]
 }

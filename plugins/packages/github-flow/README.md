@@ -15,15 +15,19 @@ Enterprise Antigravity and Claude Code domain plugin for single-branch Git devel
 | Skill | Primary Focus | Tools & Targets |
 | :--- | :--- | :--- |
 | [**`github-flow-operator`**](./skills/github-flow-operator/SKILL.md) | Guides and assists developers with Git workflows, branch conventions, Conventional Commits, Pull Request creation, and safe merges. | `git`, `gh pr`, GitHub REST/GraphQL APIs. |
+| [**`stacked-pr-operator`**](./skills/stacked-pr-operator/SKILL.md) | Manages native GitHub Stacked PRs (`gh stack`), SSH-signed cascading rebases, linear history, and CI optimization (`github.event.pull_request.stack`). | `gh stack`, `git`, GitHub Actions. |
+| [**`git-worktree-operator`**](./skills/git-worktree-operator/SKILL.md) | Manages parallel Git worktrees for isolated concurrent branches, urgent hotfixes, and multi-agent sessions without `git stash`. | `git worktree`, `infisical`. |
 
 ---
 
 ## 3. Directory Layout
 
 - [plugin.json](./plugin.json): Agent Plugins 1.0.0 manifest declaring identity, version, author, and keywords.
-- [rules/github-flow.md](./rules/github-flow.md): Active domain rules, SSH signing requirements, Conventional Commits standards, branching strategies, and Autonomous Domain Mandate.
+- [rules/github-flow.md](./rules/github-flow.md): Active domain rules, SSH signing requirements, Conventional Commits standards, branching, stacked PRs, and worktrees.
 - [scripts/launcher.cjs](./scripts/launcher.cjs): Sovereign plugin MCP launcher resolving `@tupynambalucas-dev/mcp-github-flow`.
 - [skills/github-flow-operator/SKILL.md](./skills/github-flow-operator/SKILL.md): Git workflow execution, Conventional Commits, SSH signing, and pull requests.
+- [skills/stacked-pr-operator/SKILL.md](./skills/stacked-pr-operator/SKILL.md): Native GitHub Stacked PRs (`gh stack`) and CI stack optimization.
+- [skills/git-worktree-operator/SKILL.md](./skills/git-worktree-operator/SKILL.md): Parallel Git worktree isolation and cleanup.
 - [mcp.json](./mcp.json): Agent Plugins 1.0.0 stdio bindings for `@tupynambalucas-dev/mcp-github-flow`.
 - [mcp_config.json](./mcp_config.json): Native Antigravity MCP router bindings targeting `./scripts/launcher.cjs`.
 

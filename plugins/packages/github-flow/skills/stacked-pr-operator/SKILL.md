@@ -56,14 +56,29 @@ gh stack push                              # safe --force-with-lease push
 gh stack top                               # return to top of stack
 ```
 
-### Workflow C: Post-Merge Sync & Cleanup
+### Workflow C: Linking Existing PRs or Branches (`gh stack link`)
+Link already-open PRs or externally managed branches into a native GitHub Stack without creating local tracking state (bottom-to-top order):
+```bash
+# Link existing PRs by number or URL
+gh stack link 151 152
+
+# Append a new PR/branch to an existing stack by stack number
+gh stack link <stack-number> <pr-or-branch>
+
+# Push branches, open ready-for-review PRs, and link as a native stack
+gh stack link --base main --open feat/layer-1 feat/layer-2
+```
+
+### Workflow D: Post-Merge Sync & Cleanup
 ```bash
 gh stack sync --prune
 ```
 Fetches `origin`, fast-forwards `main`, rebases remaining layers, pushes updated branches, and prunes merged local branches.
 
-### Workflow D: Restructuring a Stack
-Ensure a clean working tree and linear history, then run `gh stack modify` (`x` drop, `d`/`u` fold, `i`/`I` insert, `r` rename, `Shift+Up/Down` reorder, `Ctrl+S` save), followed by `gh stack submit`.
+### Workflow E: Restructuring & Atomic Merging
+- **Restructure**: Ensure a clean working tree and linear history, then run `gh stack modify` (`x` drop, `d`/`u` fold, `i`/`I` insert, `r` rename, `Shift+Up/Down` reorder, `Ctrl+S` save), followed by `gh stack submit`. Use `gh stack unstack` to dissolve unmerged layers.
+- **Merge**: Run `gh stack merge --yes --squash` (or `gh stack merge <pr-number>`) for an atomic all-or-nothing bottom-up merge.
+- **Worktree Interop**: `gh stack` natively supports stack branches distributed across Git worktrees; pass `--print-path` to `checkout`, `up`, `down`, `top`, or `bottom` to print the owning worktree path without switching checkouts.
 
 ---
 
