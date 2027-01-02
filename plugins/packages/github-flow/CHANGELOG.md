@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/tupynambalucas-dev/agent-mesh/compare/plugin-github-flow-v1.5.0...plugin-github-flow-v1.5.1) (2027-01-02)
+
+
+### Documentation
+
+* **github-releases:** Align default grouped release title example with upstream ([#161](https://github.com/tupynambalucas-dev/agent-mesh/issues/161)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([c422d34](https://github.com/tupynambalucas-dev/agent-mesh/commit/c422d349731ba8ee72a4595d58f428d6a24e7336))
+
 ## [1.5.0](https://github.com/tupynambalucas-dev/agent-mesh/compare/plugin-github-flow-v1.4.0...plugin-github-flow-v1.5.0) (2027-01-02)
 
 

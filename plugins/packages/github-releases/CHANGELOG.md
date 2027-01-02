@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.1](https://github.com/tupynambalucas-dev/agent-mesh/compare/plugin-github-releases-v1.5.0...plugin-github-releases-v1.5.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **release:** Use default release-please title patterns and plugin config ([#159](https://github.com/tupynambalucas-dev/agent-mesh/issues/159)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([782e4c8](https://github.com/tupynambalucas-dev/agent-mesh/commit/782e4c8efd32aa6e706ed110b3bcc3148bba48bb))
+
+
+### Documentation
+
+* **github-releases:** Align default grouped release title example with upstream ([#161](https://github.com/tupynambalucas-dev/agent-mesh/issues/161)) ([@tupynambalucas](https://github.com/tupynambalucas)) ([c422d34](https://github.com/tupynambalucas-dev/agent-mesh/commit/c422d349731ba8ee72a4595d58f428d6a24e7336))
+
 ## [1.5.0](https://github.com/tupynambalucas-dev/agent-mesh/compare/plugin-github-releases-v1.4.0...plugin-github-releases-v1.5.0) (2027-01-02)
 
 
